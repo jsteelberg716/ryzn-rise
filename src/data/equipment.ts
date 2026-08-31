@@ -1745,6 +1745,34 @@ export const EQUIPMENT: Equipment[] = [
 export const getEquipment = (slug: string | undefined): Equipment | undefined =>
   EQUIPMENT.find((e) => e.slug === slug);
 
+/** Every movement RYZN has, flattened for the /exercises library:
+    single-machine guides count as one exercise; stations contribute each
+    of theirs. */
+export interface LibraryExercise extends Exercise {
+  equipmentSlug: string;
+  equipmentName: string;
+}
+
+export const ALL_EXERCISES: LibraryExercise[] = EQUIPMENT.flatMap((eq) =>
+  eq.exercises?.length
+    ? eq.exercises.map((x) => ({ ...x, equipmentSlug: eq.slug, equipmentName: eq.name }))
+    : [
+        {
+          slug: eq.slug,
+          name: eq.name,
+          tagline: eq.tagline,
+          muscles: eq.muscles,
+          steps: eq.steps,
+          mistakes: eq.mistakes,
+          setupNote: eq.setupNote,
+          videoUrl: eq.videoUrl,
+          posterUrl: eq.posterUrl,
+          equipmentSlug: eq.slug,
+          equipmentName: eq.name,
+        },
+      ],
+).sort((a, b) => a.name.localeCompare(b.name));
+
 export const MUSCLE_LABELS: Record<string, string> = {
   chest: "Chest",
   "front-delts": "Front Delts",

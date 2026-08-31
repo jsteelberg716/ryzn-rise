@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import RyznWordLogo from "@/components/RyznWordLogo";
 import { CATEGORY_LABELS, EQUIPMENT, MUSCLE_LABELS } from "@/data/equipment";
 
 // Browse-all view: the fallback when someone lands without a tag,
@@ -18,7 +19,7 @@ const EquipmentIndex = () => {
     <main className="min-h-screen bg-background text-foreground">
       <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 pt-6">
         <Link to="/" aria-label="RYZN home" className="-m-2 p-2">
-          <img src="/ryzn-word-white.svg" alt="RYZN" className="h-8 w-auto opacity-90 md:h-10" />
+          <RyznWordLogo height={28} />
         </Link>
       </header>
 

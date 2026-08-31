@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import RyznWordLogo from "@/components/RyznWordLogo";
 import EquipmentMuscleMap from "@/components/equipment/EquipmentMuscleMap";
 import {
   CATEGORY_LABELS,
@@ -19,13 +20,18 @@ import {
 
 const APP_STORE_URL = "https://apps.apple.com/us/app/ryzn/id6761982333";
 
+/* Retheme for MoveKit demo clips (gray figure / white bg / red highlight).
+   "Green swap" — red→green, light bg kept — per Jack while the dark
+   variants get dialed in at /video-lab. */
+const CLIP_FILTER = "hue-rotate(120deg)";
+
 const revealStyle = (i: number) =>
   ({ animationDelay: `${Math.min(i * 0.08, 0.5)}s` }) as React.CSSProperties;
 
 const TagHeader = ({ gym }: { gym: string | null }) => (
   <header className="mx-auto flex w-full max-w-xl items-center md:max-w-2xl justify-between px-6 pt-6">
     <Link to="/" aria-label="RYZN home" className="-m-2 p-2">
-      <img src="/ryzn-word-white.svg" alt="RYZN" className="h-8 w-auto opacity-90 md:h-10" />
+      <RyznWordLogo height={28} />
     </Link>
     {gym && (
       <span className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground sm:text-[0.8125rem]">
@@ -47,6 +53,7 @@ const DemoSlot = ({ content }: { content: ExerciseContent }) => {
         <video
           key={content.videoUrl}
           className="aspect-video w-full object-cover"
+          style={{ filter: CLIP_FILTER }}
           src={content.videoUrl}
           poster={content.posterUrl}
           muted

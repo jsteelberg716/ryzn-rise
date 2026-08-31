@@ -113,8 +113,12 @@ export type MusclePath = { id: string; d: string; region?: string };
 export const pathRegion = (p: MusclePath) => p.region ?? regionOf(p.id);
 
 const COLOR_NONE = "rgba(140,146,164,0.18)";
-const COLOR_SECONDARY = "rgba(34,197,94,0.30)";
-const COLOR_PRIMARY = "rgba(34,197,94,0.9)";
+export const DEFAULT_ACCENT = "#22C55E";
+
+const hexToRgba = (hex: string, alpha: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+};
 
 const pathRole = (
   regions: ViewMapping,
@@ -137,19 +141,22 @@ const Silhouette = ({
   roles,
   label,
   viewBox,
+  primary,
+  secondary,
 }: {
   paths: MusclePath[];
   regions: ViewMapping;
   roles: Map<string, "primary" | "secondary">;
   label: string;
   viewBox: string;
+  primary: string;
+  secondary: string;
 }) => (
   <div className="flex flex-col items-center">
     <svg viewBox={viewBox} className="h-auto w-full max-w-[150px] sm:max-w-[180px]">
       {paths.map((m) => {
         const role = pathRole(regions, m, roles);
-        const fill =
-          role === "primary" ? COLOR_PRIMARY : role === "secondary" ? COLOR_SECONDARY : COLOR_NONE;
+        const fill = role === "primary" ? primary : role === "secondary" ? secondary : COLOR_NONE;
         return (
           <path
             key={m.id}
@@ -159,7 +166,7 @@ const Silhouette = ({
             strokeWidth="0.75"
             style={{
               transition: "fill 0.6s ease",
-              filter: role === "primary" ? `drop-shadow(0 0 6px ${COLOR_PRIMARY})` : "none",
+              filter: role === "primary" ? `drop-shadow(0 0 6px ${primary})` : "none",
             }}
           />
         );
@@ -172,11 +179,16 @@ const Silhouette = ({
 const EquipmentMuscleMap = ({
   muscles,
   mapping = DEFAULT_MAPPING,
+  accent = DEFAULT_ACCENT,
 }: {
   muscles: EquipmentMuscle[];
   mapping?: MuscleMapping;
+  /** Highlight color (hex) — the library's color picker retints the map. */
+  accent?: string;
 }) => {
   const roles = new Map(muscles.map((m) => [m.muscle, m.role]));
+  const primary = hexToRgba(accent, 0.9);
+  const secondary = hexToRgba(accent, 0.3);
   return (
     <div>
       <div className="flex items-start justify-center gap-6 sm:gap-10">
@@ -186,6 +198,8 @@ const EquipmentMuscleMap = ({
           roles={roles}
           label="Front"
           viewBox={FRONT_VIEWBOX}
+          primary={primary}
+          secondary={secondary}
         />
         <Silhouette
           paths={BACK_PATHS}
@@ -193,18 +207,20 @@ const EquipmentMuscleMap = ({
           roles={roles}
           label="Back"
           viewBox={BACK_VIEWBOX}
+          primary={primary}
+          secondary={secondary}
         />
       </div>
       <div className="mt-3 flex items-center justify-center gap-5 text-xs text-muted-foreground">
         <span className="flex items-center gap-1.5">
           <span
             className="h-2.5 w-2.5 rounded-full"
-            style={{ backgroundColor: COLOR_PRIMARY, boxShadow: `0 0 6px ${COLOR_PRIMARY}` }}
+            style={{ backgroundColor: primary, boxShadow: `0 0 6px ${primary}` }}
           />
           Primary
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: COLOR_SECONDARY }} />
+          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: secondary }} />
           Secondary
         </span>
       </div>

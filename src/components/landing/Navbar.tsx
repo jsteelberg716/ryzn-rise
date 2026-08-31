@@ -6,7 +6,13 @@ import RyznWordLogo from '@/components/RyznWordLogo';
 import RyznIconLogo from '@/components/RyznIconLogo';
 import { useIsWildcats } from '@/hooks/useIsWildcats';
 
-const navLinks = ['Features', 'How It Works', 'Pricing', 'FAQ'];
+const navLinks = [
+  { label: 'Features', href: '#features' },
+  { label: 'How It Works', href: '#how-it-works' },
+  { label: 'Exercises', href: '/exercises' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'FAQ', href: '#faq' },
+];
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -26,11 +32,11 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
-              key={link}
-              href={`#${link.toLowerCase().replace(/\s/g, '-')}`}
+              key={link.label}
+              href={link.href}
               className="text-muted-foreground text-[0.875rem] font-medium tracking-wide hover:text-foreground transition-colors duration-200 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
             >
-              {link}
+              {link.label}
             </a>
           ))}
         </div>
@@ -60,15 +66,15 @@ const Navbar = () => {
             </button>
             {navLinks.map((link, i) => (
               <motion.a
-                key={link}
-                href={`#${link.toLowerCase().replace(/\s/g, '-')}`}
+                key={link.label}
+                href={link.href}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1, ease: EASING.smooth }}
                 className="text-2xl font-semibold text-foreground"
                 onClick={() => setMobileOpen(false)}
               >
-                {link}
+                {link.label}
               </motion.a>
             ))}
             <div className="mb-4">

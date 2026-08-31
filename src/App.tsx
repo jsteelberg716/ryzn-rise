@@ -17,6 +17,10 @@ const Privacy = lazy(() => import("./pages/Privacy.tsx"));
 const Equipment = lazy(() => import("./pages/Equipment.tsx"));
 const EquipmentIndex = lazy(() => import("./pages/EquipmentIndex.tsx"));
 const MuscleMapper = lazy(() => import("./pages/MuscleMapper.tsx"));
+const VideoLab = lazy(() => import("./pages/VideoLab.tsx"));
+const ExerciseLibrary = lazy(() => import("./pages/ExerciseLibrary.tsx"));
+const TagSetup = lazy(() => import("./pages/TagSetup.tsx"));
+const TagAdmin = lazy(() => import("./pages/TagAdmin.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 const queryClient = new QueryClient();
@@ -43,6 +47,10 @@ const App = () => {
               <Route path="/equipment" element={<EquipmentIndex />} />
               <Route path="/equipment/:slug" element={<Equipment />} />
               <Route path="/muscle-mapper" element={<MuscleMapper />} />
+              <Route path="/video-lab" element={<VideoLab />} />
+              <Route path="/exercises" element={<ExerciseLibrary />} />
+              <Route path="/tag-setup" element={<TagSetup />} />
+              <Route path="/tag-admin" element={<TagAdmin />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

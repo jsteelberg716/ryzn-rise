@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import RyznWordLogo from "@/components/RyznWordLogo";
 import {
   BACK_PATHS,
   BACK_VIEWBOX,
@@ -145,7 +146,7 @@ const MuscleMapper = () => {
     <main className="min-h-screen bg-background pb-20 text-foreground">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 pt-6">
         <Link to="/" aria-label="RYZN home" className="-m-2 p-2">
-          <img src="/ryzn-word-white.svg" alt="RYZN" className="h-8 w-auto opacity-90 md:h-10" />
+          <RyznWordLogo height={28} />
         </Link>
         <span className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
           Muscle Mapper · internal

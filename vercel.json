@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/t/:code", "destination": "/api/tag?code=:code" },
     { "source": "/(.*)", "destination": "/" }
   ]
 }
