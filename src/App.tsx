@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import { BrowserRouter, Route, Routes } from "react-router-dom";
@@ -6,13 +7,22 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AnalyticsTracker } from "@/lib/analytics";
 import { useLenis } from "@/lib/useLenis";
-import Index from "./pages/Index.tsx";
-import Validation from "./pages/Validation.tsx";
-import Analytics from "./pages/Analytics.tsx";
-import Privacy from "./pages/Privacy.tsx";
-import NotFound from "./pages/NotFound.tsx";
+
+// Every route is lazy so light routes (equipment tag pages) never download
+// the marketing bundle. Keep new pages lazy too.
+const Index = lazy(() => import("./pages/Index.tsx"));
+const Validation = lazy(() => import("./pages/Validation.tsx"));
+const Analytics = lazy(() => import("./pages/Analytics.tsx"));
+const Privacy = lazy(() => import("./pages/Privacy.tsx"));
+const Equipment = lazy(() => import("./pages/Equipment.tsx"));
+const EquipmentIndex = lazy(() => import("./pages/EquipmentIndex.tsx"));
+const MuscleMapper = lazy(() => import("./pages/MuscleMapper.tsx"));
+const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 const queryClient = new QueryClient();
+
+// Blank dark screen while a route chunk loads — avoids a white flash.
+const RouteFallback = () => <div className="min-h-screen bg-background" />;
 
 const App = () => {
   useLenis();
@@ -23,15 +33,20 @@ const App = () => {
         <Sonner />
         <BrowserRouter>
           <AnalyticsTracker />
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/wildcats" element={<Index />} />
-            <Route path="/validation" element={<Validation />} />
-            <Route path="/analytics" element={<Analytics />} />
-            <Route path="/privacy" element={<Privacy />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/wildcats" element={<Index />} />
+              <Route path="/validation" element={<Validation />} />
+              <Route path="/analytics" element={<Analytics />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/equipment" element={<EquipmentIndex />} />
+              <Route path="/equipment/:slug" element={<Equipment />} />
+              <Route path="/muscle-mapper" element={<MuscleMapper />} />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
