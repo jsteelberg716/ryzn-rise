@@ -78,6 +78,7 @@ const ExercisePage = () => {
           {ex.videoUrl ? (
             <div className="glass-card overflow-hidden rounded-2xl">
               <video
+                ref={(el) => { if (el) { el.muted = true; el.play().catch(() => {}); } }}
                 className="aspect-video w-full bg-[#EFEFF1] object-contain"
                 style={{ filter: CLIP_FILTER }}
                 src={ex.videoUrl}

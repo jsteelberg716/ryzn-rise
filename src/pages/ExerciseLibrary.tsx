@@ -38,6 +38,7 @@ const GalleryVideo = ({ src, poster, className }: { src: string; poster: string;
     <div ref={wrapRef}>
       {live ? (
         <video
+          ref={(el) => { if (el) { el.muted = true; el.play().catch(() => {}); } }}
           className={cls}
           style={{ filter: CLIP_FILTER }}
           src={src}

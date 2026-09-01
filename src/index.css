@@ -74,10 +74,15 @@
 
   html {
     scroll-behavior: smooth;
+    background-color: hsl(var(--background));
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-background text-foreground;
+    overflow-x: hidden;
+    overflow-x: clip;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
