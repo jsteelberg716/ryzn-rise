@@ -23,7 +23,7 @@ const CLIP_FILTER = "hue-rotate(120deg)";
 const Detail = ({ ex }: { ex: LibraryExercise }) => (
   <div className="glass-card rounded-2xl p-5 md:p-8">
     <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
-      {/* Left: title + the explanation */}
+      {/* Left: title + muscle map + the explanation */}
       <div>
         {ex.equipmentName !== ex.name && (
           <p className="text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">
@@ -33,19 +33,9 @@ const Detail = ({ ex }: { ex: LibraryExercise }) => (
         <h2 className="mt-1 text-3xl font-bold md:text-4xl">{ex.name}</h2>
         <p className="mt-2 text-muted-foreground">{ex.tagline}</p>
 
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {ex.muscles.map(({ muscle, role }) => (
-            <span
-              key={muscle}
-              className={
-                role === "primary"
-                  ? "rounded-full bg-primary px-3 py-1 text-xs font-semibold text-black"
-                  : "rounded-full border border-primary/25 px-3 py-1 text-xs font-medium text-muted-foreground"
-              }
-            >
-              {MUSCLE_LABELS[muscle] ?? muscle}
-            </span>
-          ))}
+        {/* Muscle map right under the name */}
+        <div className="mt-5 max-w-[340px]">
+          <EquipmentMuscleMap muscles={ex.muscles} />
         </div>
 
         <p className="mt-5 text-sm text-muted-foreground">
@@ -83,28 +73,34 @@ const Detail = ({ ex }: { ex: LibraryExercise }) => (
         </ul>
       </div>
 
-      {/* Right: the animation (muscle map until its clip exists) */}
-      <div className="order-first lg:order-none lg:self-start">
-        {ex.videoUrl ? (
-          <div className="overflow-hidden rounded-xl border border-white/5">
-            <video
-              key={ex.videoUrl}
-              className="aspect-video w-full object-cover lg:aspect-auto"
-              style={{ filter: CLIP_FILTER }}
-              src={ex.videoUrl}
-              poster={ex.posterUrl}
-              muted
-              autoPlay
-              loop
-              playsInline
-            />
+      {/* Right: the animation */}
+      {ex.videoUrl ? (
+        <div className="order-first overflow-hidden rounded-xl border border-white/5 lg:order-none lg:self-start">
+          <video
+            key={ex.videoUrl}
+            className="aspect-video w-full object-cover lg:aspect-auto"
+            style={{ filter: CLIP_FILTER }}
+            src={ex.videoUrl}
+            poster={ex.posterUrl}
+            muted
+            autoPlay
+            loop
+            playsInline
+          />
+        </div>
+      ) : (
+        <div className="relative hidden self-start overflow-hidden rounded-xl border border-white/5 bg-black/20 lg:block">
+          <div className="hero-grid" aria-hidden />
+          <div className="relative flex aspect-video w-full flex-col items-center justify-center gap-3">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-primary/25 bg-primary/10 equipment-pulse">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path d="M8 5.5v13l11-6.5-11-6.5z" fill="hsl(var(--primary))" />
+              </svg>
+            </div>
+            <p className="text-sm text-muted-foreground">Demo animation coming soon</p>
           </div>
-        ) : (
-          <div className="relative overflow-hidden rounded-xl border border-white/5 bg-black/20 px-4 pb-3 pt-5">
-            <EquipmentMuscleMap muscles={ex.muscles} />
-          </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   </div>
 );
@@ -113,19 +109,32 @@ const ExerciseLibrary = () => {
   const [search, setSearch] = useSearchParams();
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<MuscleGroup | "all">("all");
+  const [equip, setEquip] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = "Exercise Library | RYZN";
   }, []);
+
+  /* Machines/stations that train the selected group — the second row of
+     the drill-down. "All" shows nothing here. */
+  const equipmentOptions = useMemo(() => {
+    if (group === "all") return [];
+    const seen = new Map<string, string>();
+    for (const ex of ALL_EXERCISES) {
+      if (exerciseGroups(ex).includes(group)) seen.set(ex.equipmentSlug, ex.equipmentName);
+    }
+    return [...seen.entries()].map(([slug, name]) => ({ slug, name }));
+  }, [group]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return ALL_EXERCISES.filter(
       (ex) =>
         (group === "all" || exerciseGroups(ex).includes(group)) &&
+        (!equip || ex.equipmentSlug === equip) &&
         (!q || ex.name.toLowerCase().includes(q) || ex.equipmentName.toLowerCase().includes(q)),
     );
-  }, [query, group]);
+  }, [query, group, equip]);
 
   const selectedSlug = search.get("x");
   const selected =
@@ -175,12 +184,16 @@ const ExerciseLibrary = () => {
           />
         </div>
 
+        {/* Drill-down row 1: muscle groups */}
         <div className="-mx-6 mt-4 overflow-x-auto px-6 equipment-reveal">
           <div className="flex w-max gap-2">
             {(["all", ...Object.keys(GROUP_LABELS)] as (MuscleGroup | "all")[]).map((g) => (
               <button
                 key={g}
-                onClick={() => setGroup(g)}
+                onClick={() => {
+                  setGroup(g);
+                  setEquip(null);
+                }}
                 className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                   group === g
                     ? "bg-primary text-black"
@@ -192,6 +205,30 @@ const ExerciseLibrary = () => {
             ))}
           </div>
         </div>
+
+        {/* Drill-down row 2: the machines that train that group */}
+        {equipmentOptions.length > 0 && (
+          <div className="-mx-6 mt-3 overflow-x-auto px-6 equipment-reveal" key={group}>
+            <div className="flex w-max gap-2">
+              {equipmentOptions.map((eq) => {
+                const active = equip === eq.slug;
+                return (
+                  <button
+                    key={eq.slug}
+                    onClick={() => setEquip(active ? null : eq.slug)}
+                    className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                      active
+                        ? "border border-primary bg-primary/15 text-primary"
+                        : "border border-white/10 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                    }`}
+                  >
+                    {eq.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Selected exercise: text left, animation right */}
         <div className="mt-6 scroll-mt-20" ref={detailRef}>
