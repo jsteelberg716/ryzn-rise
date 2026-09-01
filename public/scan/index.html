@@ -106,6 +106,23 @@
         .gal h1 { font-size: clamp(2rem, 8vw, 2.8rem); font-weight: 800; margin: 14px 0 10px; }
         .gal .tagline { color: var(--muted); font-size: 0.98rem; line-height: 1.5; margin-bottom: 26px; }
         .gal h2.group { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: hsl(var(--primary)); margin: 26px 0 10px; }
+        /* Muscle-group accordion — big galleries collapse into tappable
+           sections so 45 rows don't wall the visitor. grid-template-rows
+           0fr→1fr is the smooth-height trick (no fixed max-height jank). */
+        .gal .acc { margin-bottom: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+        .gal .acc-head { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; background: none; border: 0; color: var(--fg); font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .gal .acc-head .left { display: flex; align-items: center; gap: 10px; }
+        .gal .acc-head .gdot { width: 7px; height: 7px; border-radius: 50%; background: hsl(var(--primary)); box-shadow: 0 0 10px hsl(var(--primary) / 0.9); flex: none; }
+        .gal .acc-head .count { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+        .gal .acc-head .chev { display: flex; flex: none; opacity: 0.5; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+        .gal .acc.open .acc-head .chev { transform: rotate(90deg); }
+        .gal .acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+        .gal .acc.open .acc-body { grid-template-rows: 1fr; }
+        .gal .acc-inner { min-height: 0; overflow: hidden; }
+        .gal .acc-pad { padding: 2px 10px 12px; }
+        .gal .acc-pad a.row { margin-bottom: 6px; background: hsla(0, 0%, 100%, 0.03); }
+        .gal .acc-pad a.row:last-child { margin-bottom: 0; }
+        .gal .acc-pad a.row:hover { background: hsla(0, 0%, 100%, 0.07); }
         .gal a.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; margin-bottom: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; color: var(--fg); font-weight: 600; font-size: 0.95rem; transition: border-color 0.2s ease, background 0.2s ease; }
         .gal a.row:hover { border-color: hsl(var(--primary) / 0.5); background: hsla(0, 0%, 100%, 0.07); }
         .gal a.row svg { flex: none; opacity: 0.45; }
@@ -200,10 +217,14 @@
                 ['quads', 'Quads'], ['hamstrings', 'Hamstrings'], ['glutes', 'Glutes'],
                 ['calves', 'Calves'], ['core', 'Core'], ['cardio', 'Cardio']
             ];
-            var gymParam = (function () {
-                var g = new URLSearchParams(location.search).get('g');
-                return g ? '?g=' + encodeURIComponent(g) : '';
-            })();
+            var _qs = new URLSearchParams(location.search);
+            var gymRaw = _qs.get('g');
+            var gymParam = gymRaw ? '?g=' + encodeURIComponent(gymRaw) : '';
+            // Gallery rows carry a return path so the exercise page's back
+            // link leads back HERE (this tag's gallery), not the homepage.
+            var backTarget = '/scan?id=' + encodeURIComponent(_qs.get('id') || '') +
+                (gymRaw ? '&g=' + encodeURIComponent(gymRaw) : '');
+            var rowSuffix = (gymParam ? gymParam + '&' : '?') + 'back=' + encodeURIComponent(backTarget);
 
             function afterHold(fn) {
                 var wait = Math.max(0, MIN_HOLD - (Date.now() - start));
@@ -229,22 +250,45 @@
 
             function renderGallery(title, items) {
                 if (!items.length) { showFallback(); return; }
+                var chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+                function rowHtml(x) {
+                    return '<a class="row" href="/exercise/' + encodeURIComponent(x.id) + rowSuffix + '">' + esc(x.name) + chev + '</a>';
+                }
+                var sections = [];
+                GROUPS.forEach(function (grp) {
+                    var rows = items.filter(function (x) { return x.muscleGroup === grp[0]; });
+                    if (rows.length) sections.push({ label: grp[1], rows: rows });
+                });
+                // Long lists collapse into a muscle-group accordion; short
+                // ones (subset tags like Smith Machine) stay expanded — a
+                // six-row list behind extra taps would just be friction.
+                var accordion = items.length > 10 && sections.length > 1;
                 var html = '<a href="/" aria-label="RYZN home"><div class="top-mark">' + markSvg + '</div></a>' +
                     '<span class="eyebrow-line"><span class="dot"></span>Equipment tag</span>' +
                     '<h1>' + esc(title) + '</h1>' +
-                    '<p class="tagline">Tap any exercise to see how it’s done — or get RYZN to log it automatically.</p>';
-                var chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
-                GROUPS.forEach(function (grp) {
-                    var rows = items.filter(function (x) { return x.muscleGroup === grp[0]; });
-                    if (!rows.length) return;
-                    html += '<h2 class="group">' + grp[1] + '</h2>';
-                    rows.forEach(function (x) {
-                        html += '<a class="row" href="/exercise/' + encodeURIComponent(x.id) + gymParam + '">' + esc(x.name) + chev + '</a>';
-                    });
+                    '<p class="tagline">' + (accordion
+                        ? 'What are you working? Pick a muscle group.'
+                        : 'Tap any exercise to see how it’s done — or get RYZN to log it automatically.') + '</p>';
+                sections.forEach(function (s) {
+                    if (accordion) {
+                        html += '<section class="acc"><button type="button" class="acc-head">' +
+                            '<span class="left"><span class="gdot"></span>' + s.label +
+                            '<span class="count">' + s.rows.length + '</span></span>' +
+                            '<span class="chev">' + chev + '</span></button>' +
+                            '<div class="acc-body"><div class="acc-inner"><div class="acc-pad">' +
+                            s.rows.map(rowHtml).join('') + '</div></div></div></section>';
+                    } else {
+                        html += '<h2 class="group">' + s.label + '</h2>' + s.rows.map(rowHtml).join('');
+                    }
                 });
                 html += '<a href="/" class="home">Back to ryznrise.com</a>';
                 afterHold(function () {
-                    document.getElementById('gal').innerHTML = html;
+                    var gal = document.getElementById('gal');
+                    gal.innerHTML = html;
+                    gal.addEventListener('click', function (e) {
+                        var head = e.target && e.target.closest ? e.target.closest('.acc-head') : null;
+                        if (head) head.parentNode.classList.toggle('open');
+                    });
                     document.getElementById('boot').classList.add('gone');
                     // body class drives .gal visibility; html class unlocks
                     // the root scroller (see the scroll-lock CSS note).

@@ -50,11 +50,11 @@ const TagHeader = ({ gym }: { gym: string | null }) => (
 const DemoSlot = ({ content }: { content: ExerciseContent }) => {
   if (content.videoUrl) {
     return (
-      <div className="glass-card overflow-hidden rounded-2xl">
+      <div className="glass-card overflow-hidden rounded-xl md:rounded-2xl">
         <video
           key={content.videoUrl}
           ref={(el) => { if (el) { el.muted = true; el.play().catch(() => {}); } }}
-          className="aspect-video w-full rounded-2xl bg-[#EFEFF1] object-contain"
+          className="aspect-video w-full rounded-xl bg-[#EFEFF1] object-contain md:rounded-2xl"
           style={{ filter: CLIP_FILTER }}
           src={content.videoUrl}
           poster={content.posterUrl}

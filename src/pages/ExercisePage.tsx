@@ -27,6 +27,14 @@ const ExercisePage = () => {
   const [search] = useSearchParams();
   const gym = search.get("g");
   const ex = getAppExercise(slug);
+  /* Equipment-tag galleries append ?back=/scan?id=… so this page can send
+     the visitor back to THAT gallery instead of the homepage. Strictly
+     validated to a same-origin /scan path — anything else is ignored. */
+  const backRaw = search.get("back");
+  const galleryBack =
+    backRaw && /^\/scan\?id=[A-Za-z0-9-]+(&g=[A-Za-z0-9_-]+)?$/.test(backRaw)
+      ? backRaw
+      : null;
 
   useEffect(() => {
     document.title = ex ? `${ex.name} | RYZN` : "RYZN";
@@ -54,13 +62,24 @@ const ExercisePage = () => {
       <div className="mx-auto max-w-xl px-6 pb-16 pt-6 md:max-w-2xl">
         {/* Back to RYZN + gym co-brand */}
         <div className="flex items-center justify-between equipment-reveal">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft size={16} />
-            Back to RYZN
-          </Link>
+          {galleryBack ? (
+            /* Plain anchor — /scan is a static page outside the SPA router. */
+            <a
+              href={galleryBack}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <ArrowLeft size={16} />
+              Back to exercises
+            </a>
+          ) : (
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <ArrowLeft size={16} />
+              Back to RYZN
+            </Link>
+          )}
           {gym && (
             <span className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
               at {prettyGymName(gym)}
@@ -76,10 +95,12 @@ const ExercisePage = () => {
         {/* Centerpiece: the animation (muscle map until its clip exists) */}
         <div className="mt-5 equipment-reveal" style={revealStyle(1)}>
           {ex.videoUrl ? (
-            <div className="glass-card overflow-hidden rounded-2xl">
+            /* 40px (rounded-2xl) reads elegant at desktop width but swallows
+               the corners of a ~360px phone video — step down to 24px there. */
+            <div className="glass-card overflow-hidden rounded-xl md:rounded-2xl">
               <video
                 ref={(el) => { if (el) { el.muted = true; el.play().catch(() => {}); } }}
-                className="aspect-video w-full rounded-2xl bg-[#EFEFF1] object-contain"
+                className="aspect-video w-full rounded-xl bg-[#EFEFF1] object-contain md:rounded-2xl"
                 style={{ filter: CLIP_FILTER }}
                 src={ex.videoUrl}
                 poster={ex.posterUrl}
