@@ -21,6 +21,7 @@ const VideoLab = lazy(() => import("./pages/VideoLab.tsx"));
 const ExerciseLibrary = lazy(() => import("./pages/ExerciseLibrary.tsx"));
 const ExercisePage = lazy(() => import("./pages/ExercisePage.tsx"));
 const TagSetup = lazy(() => import("./pages/TagSetup.tsx"));
+const Scan = lazy(() => import("./pages/Scan.tsx"));
 const TagAdmin = lazy(() => import("./pages/TagAdmin.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
@@ -52,6 +53,7 @@ const App = () => {
               <Route path="/exercises" element={<ExerciseLibrary />} />
               <Route path="/exercise/:slug" element={<ExercisePage />} />
               <Route path="/tag-setup" element={<TagSetup />} />
+              <Route path="/scan" element={<Scan />} />
               <Route path="/tag-admin" element={<TagAdmin />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
