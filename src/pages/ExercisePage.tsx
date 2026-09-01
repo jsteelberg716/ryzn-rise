@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import AppStoreBadge from "@/components/AppStoreBadge";
 import EquipmentMuscleMap from "@/components/equipment/EquipmentMuscleMap";
 import { MUSCLE_LABELS, prettyGymName } from "@/data/equipment";
 import { getAppExercise } from "@/data/appExercises";
@@ -159,21 +160,21 @@ const ExercisePage = () => {
           </ul>
         </section>
 
-        {/* One soft CTA, bottom */}
+        {/* One soft CTA, bottom — the whole card is the tap target */}
         <section className="mt-10 equipment-reveal" style={revealStyle(5)}>
-          <div className="glass-card rounded-2xl p-6 text-center md:p-8">
+          <a
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="glass-card block rounded-2xl p-6 text-center transition-transform hover:-translate-y-0.5 md:p-8"
+          >
             <img src="/favicon.svg" alt="" className="mx-auto h-10 w-10" aria-hidden />
             <h2 className="mt-4 text-xl font-bold">Track this exercise.</h2>
             <p className="mt-1 text-muted-foreground">Watch your muscles light up.</p>
-            <a
-              href={APP_STORE_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="cta-primary mt-5 block w-full rounded-lg bg-primary px-6 py-3.5 font-semibold text-black sm:inline-block sm:w-auto"
-            >
-              Get RYZN on the App Store
-            </a>
-          </div>
+            <span className="mt-5 inline-block">
+              <AppStoreBadge />
+            </span>
+          </a>
         </section>
 
         <footer
