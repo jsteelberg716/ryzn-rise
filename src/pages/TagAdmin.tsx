@@ -28,8 +28,8 @@ const DESTINATIONS = [
     label: `${eq.name}${eq.exercises?.length ? ` (station · ${eq.exercises.length} exercises)` : " (machine)"}`,
   })),
   ...ALL_EXERCISES.map((ex) => ({
-    value: `/exercises?x=${ex.slug}`,
-    label: `${ex.name} — library`,
+    value: `/exercise/${ex.slug}`,
+    label: `${ex.name} — exercise page`,
   })),
 ];
 
