@@ -137,11 +137,13 @@ const RyznTagSection = () => {
           ))}
 
           <div className="pt-2">
+            {/* The standalone /scan demo page is gone — the library is
+                now the "see it for yourself" destination. */}
             <a
-              href="/scan"
+              href="/exercises"
               className="dmd-convex inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-foreground hover:text-primary transition-colors"
             >
-              See the full demo
+              Browse the exercise library
               <span aria-hidden="true">→</span>
             </a>
           </div>

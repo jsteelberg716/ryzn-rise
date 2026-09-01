@@ -18,12 +18,14 @@ const hashLinks = [
   { label: 'FAQ', href: '/#faq' },
 ];
 
-type PageKey = 'coaches' | 'reviews' | 'scan';
+type PageKey = 'coaches' | 'reviews' | 'scan' | 'exercises';
 
+// Mirrors the homepage Navbar (Scan removed, Reviews hidden per Jack
+// 2026-09-01). PageKey keeps 'reviews'/'scan' so existing pages'
+// `current` props stay valid — they just have no link to highlight.
 const routeLinks: { label: string; to: string; external: boolean; key: PageKey }[] = [
-  { label: 'Scan', to: '/scan/', external: true, key: 'scan' },
+  { label: 'Exercises', to: '/exercises', external: false, key: 'exercises' },
   { label: 'For Coaches', to: '/coaches', external: false, key: 'coaches' },
-  { label: 'Reviews', to: '/reviews', external: false, key: 'reviews' },
 ];
 
 interface SubpageNavProps {

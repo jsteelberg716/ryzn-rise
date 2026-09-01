@@ -8,24 +8,16 @@ import RyznIconLogo from '@/components/RyznIconLogo';
 import { useIsWildcats } from '@/hooks/useIsWildcats';
 
 // Hash-anchor links jump to in-page sections; route links navigate to
-// dedicated pages. Reviews lives on its own page so it can host the
-// live-from-Supabase grid + realtime subscription without bloating
-// the homepage.
+// dedicated pages and sit to their right.
 const hashLinks = ['Features', 'How It Works', 'Pricing', 'FAQ'];
-// Order matters — sits left-to-right in the rendered nav. Scan
-// goes between the hash anchors and Reviews so users discover the
-// RyznTag info page in the obvious "see what else this product
-// has" path. Reviews stays anchored far-right per Jack's spec.
-// `external: true` means the destination is a static file served by
-// Vercel (e.g. public/scan/index.html), not a React Router route.
-// React Router would otherwise client-side-navigate to /scan, miss
-// the route table, and render NotFound (404). Use a plain anchor so
-// the browser does a full page load and hits the static file.
+// Trimmed per Jack 2026-09-01: Scan is no longer a page (tag taps hit
+// the /scan resolver directly — nothing to browse) and Reviews is
+// hidden for now (route still live at /reviews, just unlinked).
+// `external: true` = static file / hash target outside the React
+// Router table — must be a plain anchor so the browser full-loads it.
 const routeLinks = [
   { label: 'Exercises',   to: '/exercises', external: false },
-  { label: 'Scan',        to: '/#ryzn-tag', external: true },
   { label: 'For Coaches', to: '/coaches', external: false },
-  { label: 'Reviews',     to: '/reviews', external: false },
 ];
 
 const Navbar = () => {
