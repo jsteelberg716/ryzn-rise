@@ -147,8 +147,6 @@ const ExerciseLibrary = () => {
     ? (APP_EXERCISES.find((ex) => ex.slug === selectedSlug) ?? null)
     : null;
 
-  const detailRef = useRef<HTMLDivElement>(null);
-
   const setSlug = (slug: string | null) =>
     setSearch(
       (prev) => {
@@ -159,14 +157,23 @@ const ExerciseLibrary = () => {
       { replace: true },
     );
 
-  const pick = (slug: string) => {
-    if (selected?.slug === slug) {
-      setSlug(null);
-      return;
-    }
-    setSlug(slug);
-    setTimeout(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-  };
+  const pick = (slug: string) => setSlug(selected?.slug === slug ? null : slug);
+
+  /* Lightbox open: lock page scroll, close on Escape. */
+  useEffect(() => {
+    if (!selected) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSlug(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected?.slug]);
 
   /* Changing filters clears the expanded card so the big view never shows
      something outside the current tab. */
@@ -254,14 +261,6 @@ const ExerciseLibrary = () => {
           </div>
         )}
 
-        {/* Expanded exercise (only when a card is clicked) */}
-        <div className="scroll-mt-20" ref={detailRef}>
-          {selected && (
-            <div key={selected.slug} className="mt-6 equipment-reveal">
-              <Detail ex={selected} onClose={() => setSlug(null)} />
-            </div>
-          )}
-        </div>
 
         {/* Gallery — every card's animation plays while on screen */}
         <p className="mt-6 text-sm text-muted-foreground">
@@ -294,6 +293,21 @@ const ExerciseLibrary = () => {
           })}
         </div>
       </div>
+
+      {/* Lightbox — the gallery stays exactly where you left it */}
+      {selected && (
+        <div
+          className="fixed inset-0 z-[1100] overflow-y-auto bg-black/75 p-4 pt-10 backdrop-blur-sm md:flex md:items-center md:justify-center md:pt-4"
+          onClick={() => setSlug(null)}
+        >
+          <div
+            className="mx-auto w-full max-w-4xl rounded-2xl bg-[#101014] equipment-reveal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Detail ex={selected} onClose={() => setSlug(null)} />
+          </div>
+        </div>
+      )}
     </main>
   );
 };
