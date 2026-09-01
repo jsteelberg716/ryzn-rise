@@ -112,12 +112,12 @@ export const DEFAULT_MAPPING: MuscleMapping = {
 export type MusclePath = { id: string; d: string; region?: string };
 export const pathRegion = (p: MusclePath) => p.region ?? regionOf(p.id);
 
-const COLOR_NONE = "#2B2E36"; /* pre-blended: opaque so glass never bleeds through */
+const COLOR_NONE = "#454B59"; /* pre-blended: opaque so glass never bleeds through */
 export const DEFAULT_ACCENT = "#22C55E";
 
 const blendOnDark = (hex: string, alpha: number) => {
   // Pre-blend accent onto the dark panel base so fills stay fully opaque.
-  const base = [22, 23, 28];
+  const base = [42, 46, 56];
   const n = parseInt(hex.slice(1), 16);
   const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c, i) =>
     Math.round(c * alpha + base[i] * (1 - alpha)),
@@ -167,7 +167,7 @@ const Silhouette = ({
             key={m.id}
             d={m.d}
             fill={fill}
-            stroke="rgba(255,255,255,0.12)"
+            stroke="rgba(255,255,255,0.2)"
             strokeWidth="0.75"
             style={{
               transition: "fill 0.6s ease",
