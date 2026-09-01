@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { EASING, DURATION } from '@/lib/animations';
@@ -53,6 +54,7 @@ const Navbar = () => {
         </button>
       </div>
 
+      {createPortal(
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -91,7 +93,9 @@ const Navbar = () => {
             </motion.button>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+        document.body,
+      )}
     </nav>
   );
 };

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/landing/Navbar";
@@ -118,7 +118,9 @@ const ExerciseLibrary = () => {
   const selected =
     ALL_EXERCISES.find((ex) => ex.slug === selectedSlug) ?? visible[0] ?? ALL_EXERCISES[0];
 
-  const pick = (slug: string) =>
+  const detailRef = useRef<HTMLDivElement>(null);
+
+  const pick = (slug: string) => {
     setSearch(
       (prev) => {
         prev.set("x", slug);
@@ -126,6 +128,15 @@ const ExerciseLibrary = () => {
       },
       { replace: true },
     );
+    // On phones the detail sits above the list — bring it into view so the
+    // tap visibly does something.
+    if (window.innerWidth < 1024) {
+      setTimeout(
+        () => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+        60,
+      );
+    }
+  };
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -221,7 +232,7 @@ const ExerciseLibrary = () => {
             </ul>
           </div>
 
-          <div className="order-1 lg:order-2">
+          <div className="order-1 scroll-mt-20 lg:order-2" ref={detailRef}>
             {selected && (
               <div className="lg:sticky lg:top-24" key={selected.slug}>
                 <Detail ex={selected} />
