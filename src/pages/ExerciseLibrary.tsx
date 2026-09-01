@@ -33,11 +33,6 @@ const Detail = ({ ex }: { ex: LibraryExercise }) => (
         <h2 className="mt-1 text-3xl font-bold md:text-4xl">{ex.name}</h2>
         <p className="mt-2 text-muted-foreground">{ex.tagline}</p>
 
-        {/* Muscle map right under the name */}
-        <div className="mt-5 max-w-[340px]">
-          <EquipmentMuscleMap muscles={ex.muscles} />
-        </div>
-
         <p className="mt-5 text-sm text-muted-foreground">
           <span className="font-semibold text-foreground">Set up first:</span> {ex.setupNote}
         </p>
@@ -73,34 +68,39 @@ const Detail = ({ ex }: { ex: LibraryExercise }) => (
         </ul>
       </div>
 
-      {/* Right: the animation */}
-      {ex.videoUrl ? (
-        <div className="order-first overflow-hidden rounded-xl border border-white/5 lg:order-none lg:self-start">
-          <video
-            key={ex.videoUrl}
-            className="aspect-video w-full object-cover lg:aspect-auto"
-            style={{ filter: CLIP_FILTER }}
-            src={ex.videoUrl}
-            poster={ex.posterUrl}
-            muted
-            autoPlay
-            loop
-            playsInline
-          />
-        </div>
-      ) : (
-        <div className="relative hidden self-start overflow-hidden rounded-xl border border-white/5 bg-black/20 lg:block">
-          <div className="hero-grid" aria-hidden />
-          <div className="relative flex aspect-video w-full flex-col items-center justify-center gap-3">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-primary/25 bg-primary/10 equipment-pulse">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path d="M8 5.5v13l11-6.5-11-6.5z" fill="hsl(var(--primary))" />
-              </svg>
-            </div>
-            <p className="text-sm text-muted-foreground">Demo animation coming soon</p>
+      {/* Right: graphics — animation on top, muscle map beneath */}
+      <div className="order-first flex flex-col gap-4 lg:order-none lg:self-start">
+        {ex.videoUrl ? (
+          <div className="overflow-hidden rounded-xl border border-white/5">
+            <video
+              key={ex.videoUrl}
+              className="aspect-video w-full object-cover"
+              style={{ filter: CLIP_FILTER }}
+              src={ex.videoUrl}
+              poster={ex.posterUrl}
+              muted
+              autoPlay
+              loop
+              playsInline
+            />
           </div>
+        ) : (
+          <div className="relative hidden overflow-hidden rounded-xl border border-white/5 bg-black/20 lg:block">
+            <div className="hero-grid" aria-hidden />
+            <div className="relative flex aspect-video w-full flex-col items-center justify-center gap-3">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-primary/25 bg-primary/10 equipment-pulse">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <path d="M8 5.5v13l11-6.5-11-6.5z" fill="hsl(var(--primary))" />
+                </svg>
+              </div>
+              <p className="text-sm text-muted-foreground">Demo animation coming soon</p>
+            </div>
+          </div>
+        )}
+        <div className="rounded-xl border border-white/5 bg-black/20 px-4 pb-3 pt-5">
+          <EquipmentMuscleMap muscles={ex.muscles} />
         </div>
-      )}
+      </div>
     </div>
   </div>
 );
