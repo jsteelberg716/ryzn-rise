@@ -30,6 +30,8 @@ interface ChatMessage {
 
 const PRESET_QUESTIONS = [
   'What does RYZN do?',
+  "What's in the exercise library?",
+  'How does RYZN work for coaches?',
   'How does the calorie engine work?',
   'How much does Pro cost?',
   'Does it work with Apple Watch?',
@@ -122,11 +124,17 @@ const ChatBubble = () => {
   // anchor; otherwise, route to home with the hash so it scrolls
   // after mount.
   const handleNavigate = (slug: string) => {
-    const anchorTargets = ['features', 'how-it-works', 'pricing', 'faq'];
+    const anchorTargets = ['features', 'how-it-works', 'pricing', 'faq', 'ryzn-tag'];
     if (anchorTargets.includes(slug)) {
       if (location.pathname === '/') {
         const el = document.getElementById(slug);
-        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (el) {
+          // Scroll through Lenis when it's driving (desktop) — its raf
+          // loop overrides native scrollIntoView every frame.
+          const lenis = (window as unknown as { __lenis?: { scrollTo: (t: Element, o?: object) => void } }).__lenis;
+          if (lenis) lenis.scrollTo(el, { offset: -84 });
+          else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       } else {
         navigate(`/#${slug}`);
       }

@@ -39,6 +39,37 @@ interface Entry {
 }
 
 const ENTRIES: Entry[] = [
+  // NOTE: ties go to the EARLIER entry (scores must strictly beat the
+  // incumbent), so the library + coach entries sit above the generic
+  // what-is entry — "explain the coach system" must win on 'coach',
+  // not lose the tie to what-is's 'explain'.
+
+  // ── Exercise library ────────────────────────────────────────────
+  {
+    keywords: [
+      'exercise library', 'library', 'exercises', 'exercise',
+      'demos', 'animation', 'animations', 'movements', 'movement',
+      'how to do', 'form guide', 'guides', 'browse', 'catalog',
+      'bench press', 'squat', 'deadlift', 'curl',
+    ],
+    reply:
+      "The Exercise Library has every one of the 239 movements RYZN tracks — each with a live animated demo, step-by-step setup, quick form cues, and front/back muscle maps showing exactly what it works. Filter by muscle group, then by equipment, or just search. It's free for anyone, no app needed — and it even matches whatever theme color you've picked on the site.",
+    navigate: 'exercises',
+  },
+
+  // ── Coach system ────────────────────────────────────────────────
+  {
+    keywords: [
+      'coach', 'coaches', 'coaching', 'coach system', 'team', 'roster',
+      'athlete', 'athletes', 'trainer', 'trainers', 'staff', 'players',
+      'leaderboard', 'assign macros', 'become a coach', 'clients',
+      'school', 'my team',
+    ],
+    reply:
+      "RYZN for Coaches gives your whole roster to you in one dashboard: every athlete's workouts, nutrition, muscle-focus map, and strength trends — pulled straight from their logs, never self-reported, so nobody can game it. You get auto-verified leaderboards, one-tap calorie & macro assignments, and weekly reports. Athletes get RYZN Pro included. It's invite-only right now — the For Coaches page has the details and the 'Become a Coach' button.",
+    navigate: 'coaches',
+  },
+
   // ── What is RYZN ────────────────────────────────────────────────
   {
     keywords: [
@@ -134,8 +165,8 @@ const ENTRIES: Entry[] = [
       'scan tag', 'machine', 'puck',
     ],
     reply:
-      "RYZN Tags are small NFC stickers placed on machines, racks, or benches. Tap your phone to a tag and the app opens straight to that exercise with last session's weight + sets prefilled — no menus, no typing. Try the live demo at ryznrise.com/scan.",
-    navigate: 'scan',
+      "RYZN Tags are small NFC stickers placed on machines, racks, or benches. With the app, a tap opens straight to that exercise with last session's weight + sets prefilled. Without the app, the same tap pulls up a free animated guide for that exact machine — or a whole gallery for dumbbells, cables, and the like.",
+    navigate: 'ryzn-tag',
   },
 
   // ── vs MyFitnessPal / competition ───────────────────────────────
@@ -243,19 +274,18 @@ const ENTRIES: Entry[] = [
     navigate: 'faq',
   },
 
-  // ── Reviews ─────────────────────────────────────────────────────
+  // ── Reviews (page hidden for now — don't link it) ───────────────
   {
     keywords: ['review', 'reviews', 'testimonial', 'rating', 'feedback from'],
     reply:
-      "Reviews from early testers are at ryznrise.com/reviews. We're collecting more during the beta — if you want to leave one yourself, ryznrise.com/feedback.",
-    navigate: 'reviews',
+      "We're collecting reviews from early testers during the beta right now. If you'd like to share your own experience, drop it at ryznrise.com/feedback — Jack reads every one.",
   },
 
   // ── Greetings ───────────────────────────────────────────────────
   {
     keywords: ['hello', 'hi', 'hey', 'yo', 'sup', 'howdy', 'greetings'],
     reply:
-      "Hey! I'm RYZN's assistant — I can answer questions about the app: calorie engine, pricing, Apple Watch, voice food logging, NFC tags, anything. What's up?",
+      "Hey! I'm RYZN's assistant — I can answer questions about the app (calorie engine, pricing, Apple Watch, voice logging, NFC tags), walk you through the Exercise Library, or explain how RYZN works for coaches and teams. What's up?",
     boost: -1, // lose ties to topic-specific entries
   },
 
@@ -270,7 +300,7 @@ const ENTRIES: Entry[] = [
 
 const FALLBACK: LocalAgentReply = {
   text:
-    "Honest answer — I don't have a great match for that one. I cover the basics (pricing, Apple Watch, calorie engine, NFC tags, voice logging, muscle maps, cancel policy, privacy) pretty well. For anything else, email Jack at jackwork716@gmail.com — he replies same-day.",
+    "Honest answer — I don't have a great match for that one. I cover the basics (pricing, Apple Watch, calorie engine, NFC tags, voice logging, muscle maps, the exercise library, coaching, cancel policy, privacy) pretty well. For anything else, email Jack at jackwork716@gmail.com — he replies same-day.",
   navigate: null,
   confidence: 0,
 };
