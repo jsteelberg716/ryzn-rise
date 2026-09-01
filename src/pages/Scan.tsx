@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import AppStoreBadge from "@/components/AppStoreBadge";
 import RyznWordLogo from "@/components/RyznWordLogo";
 import { getAppExercise } from "@/data/appExercises";
 
@@ -8,10 +9,10 @@ import { getAppExercise } from "@/data/appExercises";
    exercise page. Pairings live app-side; this page just resolves them.
 
    CONFIG — fill these in (anon key is the public client key, safe here): */
-const SUPABASE_URL = ""; // e.g. https://xxxx.supabase.co
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://lollolmpbrlmxjkokjkp.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_bneD2hPf9w9NhQFIkwNdaQ_lPexoml-"; // publishable key — safe in frontend
 const RPC_NAME = "get_tag_exercise_public";
-const RPC_PARAM = "tag_id"; // confirm exact parameter name
+const RPC_PARAM = "p_id";
 
 type State = "resolving" | "unpaired";
 
@@ -93,16 +94,29 @@ const Scan = () => {
         </Link>
       </header>
       <div className="flex flex-1 items-center justify-center px-6 pb-16">
-        <div className="glass-card w-full max-w-md rounded-2xl p-8 text-center equipment-reveal">
-          <h1 className="text-2xl font-bold">This tag isn&apos;t paired yet</h1>
-          <p className="mt-3 text-muted-foreground">
-            Pair it in the RYZN app, or browse every exercise guide right here.
-          </p>
+        <div className="w-full max-w-md text-center equipment-reveal">
+          <a
+            href="https://apps.apple.com/us/app/ryzn/id6761982333"
+            target="_blank"
+            rel="noreferrer"
+            className="glass-card block rounded-2xl p-8 transition-transform hover:-translate-y-0.5"
+          >
+            <span className="text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-primary">
+              RyznScan
+            </span>
+            <h1 className="mt-3 text-2xl font-bold">Tag detected</h1>
+            <p className="mt-3 text-muted-foreground">
+              Get RYZN to pair this tag and track every rep on it.
+            </p>
+            <span className="mt-6 inline-block">
+              <AppStoreBadge />
+            </span>
+          </a>
           <Link
             to="/exercises"
-            className="cta-primary mt-6 inline-block rounded-lg bg-primary px-6 py-3 font-semibold text-black"
+            className="mt-5 inline-block text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
           >
-            Browse the exercise library
+            or browse every exercise guide free
           </Link>
         </div>
       </div>
