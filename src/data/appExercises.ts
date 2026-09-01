@@ -4,6 +4,8 @@ import type { EquipmentMuscle } from "./equipment";
 
 export interface AppExercise {
   slug: string;
+  /** Stable iOS app id — the join key; URLs by appId never break on rename. */
+  appId: string;
   name: string;
   group: string;
   equipment: string;
@@ -32,6 +34,7 @@ export const APP_GROUPS = [
 export const APP_EXERCISES: AppExercise[] = [
   {
     slug: "barbell-bench-press",
+    appId: "barbell_bench_press",
     name: "Barbell Bench Press",
     group: "Chest",
     equipment: "Barbell",
@@ -70,6 +73,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "barbell-floor-press",
+    appId: "barbell_floor_press",
     name: "Barbell Floor Press",
     group: "Chest",
     equipment: "Barbell",
@@ -107,6 +111,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-chest-press",
+    appId: "cable_chest_press",
     name: "Cable Chest Press",
     group: "Chest",
     equipment: "Cable",
@@ -144,6 +149,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-fly",
+    appId: "cable_fly",
     name: "Cable Fly",
     group: "Chest",
     equipment: "Cable",
@@ -181,6 +187,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-low-to-high-fly",
+    appId: "cable_low_to_high_fly",
     name: "Cable Low-to-High Fly",
     group: "Chest",
     equipment: "Cable",
@@ -214,6 +221,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "chest-dip",
+    appId: "chest_dip",
     name: "Chest Dip",
     group: "Chest",
     equipment: "Bodyweight",
@@ -250,6 +258,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "decline-bench-press",
+    appId: "decline_bench_press",
     name: "Decline Bench Press",
     group: "Chest",
     equipment: "Barbell",
@@ -287,6 +296,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "decline-dumbbell-bench-press",
+    appId: "decline_db_bench_press",
     name: "Decline Dumbbell Bench Press",
     group: "Chest",
     equipment: "Dumbbell",
@@ -324,6 +334,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "decline-dumbbell-fly",
+    appId: "db_decline_fly",
     name: "Decline Dumbbell Fly",
     group: "Chest",
     equipment: "Dumbbell",
@@ -357,6 +368,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "decline-machine-chest-press",
+    appId: "machine_decline_press",
     name: "Decline Machine Chest Press",
     group: "Chest",
     equipment: "Machine",
@@ -394,6 +406,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "decline-push-up",
+    appId: "decline_push_up",
     name: "Decline Push-Up",
     group: "Chest",
     equipment: "Bodyweight",
@@ -435,6 +448,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dumbbell-bench-press",
+    appId: "dumbbell_bench_press",
     name: "Dumbbell Bench Press",
     group: "Chest",
     equipment: "Dumbbell",
@@ -472,6 +486,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dumbbell-floor-press",
+    appId: "db_floor_press",
     name: "Dumbbell Floor Press",
     group: "Chest",
     equipment: "Dumbbell",
@@ -509,6 +524,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dumbbell-fly",
+    appId: "dumbbell_fly",
     name: "Dumbbell Fly",
     group: "Chest",
     equipment: "Dumbbell",
@@ -546,6 +562,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "high-cable-crossover",
+    appId: "cable_crossover_high",
     name: "High Cable Crossover",
     group: "Chest",
     equipment: "Cable",
@@ -579,6 +596,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "incline-barbell-bench-press",
+    appId: "incline_barbell_bench",
     name: "Incline Barbell Bench Press",
     group: "Chest",
     equipment: "Barbell",
@@ -617,6 +635,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "incline-dumbbell-fly",
+    appId: "db_incline_fly",
     name: "Incline Dumbbell Fly",
     group: "Chest",
     equipment: "Dumbbell",
@@ -654,6 +673,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "incline-dumbbell-press",
+    appId: "incline_dumbbell_press",
     name: "Incline Dumbbell Press",
     group: "Chest",
     equipment: "Dumbbell",
@@ -691,6 +711,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "incline-push-up",
+    appId: "incline_push_up",
     name: "Incline Push-Up",
     group: "Chest",
     equipment: "Bodyweight",
@@ -732,6 +753,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "landmine-press",
+    appId: "landmine_press",
     name: "Landmine Press",
     group: "Chest",
     equipment: "Barbell",
@@ -773,6 +795,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-chest-press",
+    appId: "machine_chest_press",
     name: "Machine Chest Press",
     group: "Chest",
     equipment: "Machine",
@@ -810,6 +833,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-dips",
+    appId: "machine_dips",
     name: "Machine Dips",
     group: "Chest",
     equipment: "Machine",
@@ -847,6 +871,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-fly",
+    appId: "machine_fly",
     name: "Machine Fly",
     group: "Chest",
     equipment: "Machine",
@@ -884,6 +909,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-incline-press",
+    appId: "machine_incline_press",
     name: "Machine Incline Press",
     group: "Chest",
     equipment: "Machine",
@@ -921,6 +947,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "pec-deck",
+    appId: "pec_deck",
     name: "Pec Deck",
     group: "Chest",
     equipment: "Machine",
@@ -954,6 +981,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "push-up",
+    appId: "push_up",
     name: "Push-Up",
     group: "Chest",
     equipment: "Bodyweight",
@@ -995,6 +1023,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "smith-machine-bench-press",
+    appId: "smith_bench_press",
     name: "Smith Machine Bench Press",
     group: "Chest",
     equipment: "Machine",
@@ -1032,6 +1061,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "smith-machine-incline-bench-press",
+    appId: "smith_incline_bench_press",
     name: "Smith Machine Incline Bench Press",
     group: "Chest",
     equipment: "Machine",
@@ -1069,6 +1099,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "band-assisted-pull-up",
+    appId: "band_assisted_pull_up",
     name: "Band Assisted Pull-Up",
     group: "Back",
     equipment: "Resistance Band",
@@ -1110,6 +1141,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "barbell-row",
+    appId: "barbell_row",
     name: "Barbell Row",
     group: "Back",
     equipment: "Barbell",
@@ -1156,6 +1188,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "barbell-shrugs",
+    appId: "barbell_shrugs",
     name: "Barbell Shrugs",
     group: "Back",
     equipment: "Barbell",
@@ -1192,6 +1225,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "behind-the-back-barbell-shrug",
+    appId: "barbell_behind_back_shrug",
     name: "Behind-the-Back Barbell Shrug",
     group: "Back",
     equipment: "Barbell",
@@ -1228,6 +1262,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-30-degree-shrug",
+    appId: "cable_30_degree_shrug",
     name: "Cable 30-Degree Shrug",
     group: "Back",
     equipment: "Cable",
@@ -1265,6 +1300,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-pullover",
+    appId: "cable_pullover",
     name: "Cable Pullover",
     group: "Back",
     equipment: "Cable",
@@ -1302,6 +1338,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "chest-supported-row",
+    appId: "chest_supported_row",
     name: "Chest-Supported Row",
     group: "Back",
     equipment: "Machine",
@@ -1347,6 +1384,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "chin-up",
+    appId: "chin_up",
     name: "Chin-Up",
     group: "Back",
     equipment: "Bodyweight",
@@ -1391,6 +1429,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "deadlift",
+    appId: "deadlift",
     name: "Deadlift",
     group: "Back",
     equipment: "Barbell",
@@ -1441,6 +1480,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dumbbell-pullover",
+    appId: "dumbbell_pullover",
     name: "Dumbbell Pullover",
     group: "Back",
     equipment: "Dumbbell",
@@ -1481,6 +1521,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dumbbell-row",
+    appId: "dumbbell_row",
     name: "Dumbbell Row",
     group: "Back",
     equipment: "Dumbbell",
@@ -1526,6 +1567,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dumbbell-shrugs",
+    appId: "dumbbell_shrugs",
     name: "Dumbbell Shrugs",
     group: "Back",
     equipment: "Dumbbell",
@@ -1562,6 +1604,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "face-pull",
+    appId: "face_pull",
     name: "Face Pull",
     group: "Back",
     equipment: "Cable",
@@ -1599,6 +1642,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "hammer-strength-iso-lateral-row",
+    appId: "hammer_iso_row",
     name: "Hammer Strength Iso-Lateral Row",
     group: "Back",
     equipment: "Machine",
@@ -1644,6 +1688,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "inverted-row",
+    appId: "inverted_row",
     name: "Inverted Row",
     group: "Back",
     equipment: "Bodyweight",
@@ -1685,6 +1730,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "kettlebell-gorilla-row",
+    appId: "kettlebell_gorilla_row",
     name: "Kettlebell Gorilla Row",
     group: "Back",
     equipment: "Kettlebell",
@@ -1730,6 +1776,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "kettlebell-row",
+    appId: "kettlebell_row",
     name: "Kettlebell Row",
     group: "Back",
     equipment: "Kettlebell",
@@ -1771,6 +1818,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "lat-pulldown",
+    appId: "lat_pulldown",
     name: "Lat Pulldown",
     group: "Back",
     equipment: "Cable",
@@ -1812,6 +1860,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-assisted-pull-up",
+    appId: "machine_assisted_pull_up",
     name: "Machine Assisted Pull-Up",
     group: "Back",
     equipment: "Machine",
@@ -1853,6 +1902,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-back-extension",
+    appId: "machine_back_extension",
     name: "Machine Back Extension",
     group: "Back",
     equipment: "Machine",
@@ -1890,6 +1940,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-lat-pulldown",
+    appId: "machine_lat_pulldown",
     name: "Machine Lat Pulldown",
     group: "Back",
     equipment: "Machine",
@@ -1927,6 +1978,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-lat-pullover",
+    appId: "machine_lat_pullover",
     name: "Machine Lat Pullover",
     group: "Back",
     equipment: "Machine",
@@ -1964,6 +2016,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-row",
+    appId: "machine_row",
     name: "Machine Row",
     group: "Back",
     equipment: "Machine",
@@ -2005,6 +2058,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "meadows-row",
+    appId: "meadows_row",
     name: "Meadows Row",
     group: "Back",
     equipment: "Barbell",
@@ -2050,6 +2104,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "neutral-grip-pull-up",
+    appId: "neutral_grip_pull_up",
     name: "Neutral-Grip Pull-Up",
     group: "Back",
     equipment: "Bodyweight",
@@ -2091,6 +2146,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "one-arm-dumbbell-row",
+    appId: "one_arm_db_row",
     name: "One-Arm Dumbbell Row",
     group: "Back",
     equipment: "Dumbbell",
@@ -2132,6 +2188,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "pendlay-row",
+    appId: "pendlay_row",
     name: "Pendlay Row",
     group: "Back",
     equipment: "Barbell",
@@ -2177,6 +2234,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "pull-up",
+    appId: "pull_up",
     name: "Pull-Up",
     group: "Back",
     equipment: "Bodyweight",
@@ -2217,6 +2275,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "rack-pull",
+    appId: "rack_pull",
     name: "Rack Pull",
     group: "Back",
     equipment: "Barbell",
@@ -2267,6 +2326,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "reverse-hyperextension",
+    appId: "reverse_hyperextension",
     name: "Reverse Hyperextension",
     group: "Back",
     equipment: "Machine",
@@ -2304,6 +2364,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "seal-row",
+    appId: "seal_row",
     name: "Seal Row",
     group: "Back",
     equipment: "Barbell",
@@ -2349,6 +2410,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "seated-cable-row",
+    appId: "seated_cable_row",
     name: "Seated Cable Row",
     group: "Back",
     equipment: "Cable",
@@ -2395,6 +2457,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "smith-machine-bent-over-row",
+    appId: "smith_bent_over_row",
     name: "Smith Machine Bent-Over Row",
     group: "Back",
     equipment: "Machine",
@@ -2440,6 +2503,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "straight-arm-pulldown",
+    appId: "straight_arm_pulldown",
     name: "Straight-Arm Pulldown",
     group: "Back",
     equipment: "Cable",
@@ -2477,6 +2541,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "t-bar-row",
+    appId: "tbar_row",
     name: "T-Bar Row",
     group: "Back",
     equipment: "Barbell",
@@ -2522,6 +2587,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "trap-bar-deadlift",
+    appId: "trap_bar_deadlift",
     name: "Trap Bar Deadlift",
     group: "Back",
     equipment: "Barbell",
@@ -2572,6 +2638,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "trap-bar-shrug",
+    appId: "trap_bar_shrug",
     name: "Trap Bar Shrug",
     group: "Back",
     equipment: "Barbell",
@@ -2608,6 +2675,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "wide-grip-pull-up",
+    appId: "wide_grip_pull_up",
     name: "Wide-Grip Pull-Up",
     group: "Back",
     equipment: "Bodyweight",
@@ -2650,6 +2718,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "yates-row",
+    appId: "yates_row",
     name: "Yates Row",
     group: "Back",
     equipment: "Barbell",
@@ -2695,6 +2764,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "arnold-press",
+    appId: "arnold_press",
     name: "Arnold Press",
     group: "Shoulders",
     equipment: "Dumbbell",
@@ -2732,6 +2802,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "band-external-rotation",
+    appId: "band_external_rotation",
     name: "Band External Rotation",
     group: "Shoulders",
     equipment: "Resistance Band",
@@ -2765,6 +2836,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "behind-the-neck-press",
+    appId: "behind_neck_press",
     name: "Behind-the-Neck Press",
     group: "Shoulders",
     equipment: "Barbell",
@@ -2806,6 +2878,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-external-rotation",
+    appId: "cable_external_rotation",
     name: "Cable External Rotation",
     group: "Shoulders",
     equipment: "Cable",
@@ -2839,6 +2912,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-front-raise",
+    appId: "cable_front_raise",
     name: "Cable Front Raise",
     group: "Shoulders",
     equipment: "Cable",
@@ -2876,13 +2950,14 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-lateral-raise",
+    appId: "cable_lateral_raise",
     name: "Cable Lateral Raise",
     group: "Shoulders",
     equipment: "Cable",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-low-single-arm-lateral-raise.mp4",
-    posterUrl: "/video/exercises/cable-low-single-arm-lateral-raise-poster.webp",
+    videoUrl: "/video/exercises/leaning-cable-lateral-raise.mp4",
+    posterUrl: "/video/exercises/leaning-cable-lateral-raise-poster.webp",
     tagline: "Constant-tension raise for wider-looking shoulders",
     muscles: [
       {
@@ -2913,6 +2988,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-rear-delt-fly",
+    appId: "cable_rear_delt_fly",
     name: "Cable Rear Delt Fly",
     group: "Shoulders",
     equipment: "Cable",
@@ -2950,6 +3026,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-shoulder-press",
+    appId: "cable_shoulder_press",
     name: "Cable Shoulder Press",
     group: "Shoulders",
     equipment: "Cable",
@@ -2987,6 +3064,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cuban-press",
+    appId: "cuban_press",
     name: "Cuban Press",
     group: "Shoulders",
     equipment: "Dumbbell",
@@ -3028,6 +3106,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dumbbell-shoulder-press",
+    appId: "dumbbell_shoulder_press",
     name: "Dumbbell Shoulder Press",
     group: "Shoulders",
     equipment: "Dumbbell",
@@ -3064,6 +3143,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "front-raise",
+    appId: "front_raise",
     name: "Front Raise",
     group: "Shoulders",
     equipment: "Dumbbell",
@@ -3100,6 +3180,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "kettlebell-push-press",
+    appId: "kettlebell_push_press",
     name: "Kettlebell Push Press",
     group: "Shoulders",
     equipment: "Kettlebell",
@@ -3145,6 +3226,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "lateral-raise",
+    appId: "lateral_raise",
     name: "Lateral Raise",
     group: "Shoulders",
     equipment: "Dumbbell",
@@ -3182,6 +3264,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-lateral-raise",
+    appId: "machine_lateral_raise",
     name: "Machine Lateral Raise",
     group: "Shoulders",
     equipment: "Machine",
@@ -3219,6 +3302,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-shoulder-press",
+    appId: "machine_shoulder_press",
     name: "Machine Shoulder Press",
     group: "Shoulders",
     equipment: "Machine",
@@ -3255,6 +3339,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "overhead-press",
+    appId: "overhead_press",
     name: "Overhead Press",
     group: "Shoulders",
     equipment: "Barbell",
@@ -3296,6 +3381,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "plate-front-raise",
+    appId: "plate_front_raise",
     name: "Plate Front Raise",
     group: "Shoulders",
     equipment: "Other",
@@ -3332,13 +3418,14 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "reverse-fly",
+    appId: "reverse_fly",
     name: "Reverse Fly",
     group: "Shoulders",
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-rear-delt-fly.mp4",
-    posterUrl: "/video/exercises/dumbbell-rear-delt-fly-poster.webp",
+    videoUrl: "/video/exercises/dumbbell-laying-reverse-fly.mp4",
+    posterUrl: "/video/exercises/dumbbell-laying-reverse-fly-poster.webp",
     tagline: "Targets the small muscles on the back of shoulders",
     muscles: [
       {
@@ -3368,6 +3455,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "reverse-machine-fly",
+    appId: "reverse_machine_fly",
     name: "Reverse Machine Fly",
     group: "Shoulders",
     equipment: "Machine",
@@ -3404,6 +3492,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "seated-rear-delt-fly",
+    appId: "db_seated_rear_delt_fly",
     name: "Seated Rear Delt Fly",
     group: "Shoulders",
     equipment: "Dumbbell",
@@ -3440,6 +3529,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "single-arm-dumbbell-overhead-press",
+    appId: "single_arm_db_ohp",
     name: "Single-Arm Dumbbell Overhead Press",
     group: "Shoulders",
     equipment: "Dumbbell",
@@ -3481,6 +3571,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "single-arm-landmine-press",
+    appId: "single_arm_landmine_press",
     name: "Single-Arm Landmine Press",
     group: "Shoulders",
     equipment: "Barbell",
@@ -3522,6 +3613,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "smith-machine-seated-overhead-press",
+    appId: "smith_seated_ohp",
     name: "Smith Machine Seated Overhead Press",
     group: "Shoulders",
     equipment: "Machine",
@@ -3559,6 +3651,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "upright-row",
+    appId: "upright_row",
     name: "Upright Row",
     group: "Shoulders",
     equipment: "Barbell",
@@ -3600,6 +3693,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "z-press",
+    appId: "z_press",
     name: "Z Press",
     group: "Shoulders",
     equipment: "Dumbbell",
@@ -3640,6 +3734,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "band-curl",
+    appId: "band_curl",
     name: "Band Curl",
     group: "Arms",
     equipment: "Resistance Band",
@@ -3672,6 +3767,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "barbell-curl",
+    appId: "barbell_curl",
     name: "Barbell Curl",
     group: "Arms",
     equipment: "Barbell",
@@ -3704,6 +3800,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "barbell-drag-curl",
+    appId: "barbell_drag_curl",
     name: "Barbell Drag Curl",
     group: "Arms",
     equipment: "Barbell",
@@ -3736,6 +3833,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "bayesian-curl",
+    appId: "bayesian_curl",
     name: "Bayesian Curl",
     group: "Arms",
     equipment: "Cable",
@@ -3769,6 +3867,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "bench-dip",
+    appId: "bench_dip",
     name: "Bench Dip",
     group: "Arms",
     equipment: "Bodyweight",
@@ -3806,6 +3905,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-curl",
+    appId: "cable_curl",
     name: "Cable Curl",
     group: "Arms",
     equipment: "Cable",
@@ -3839,6 +3939,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-hammer-curl",
+    appId: "cable_hammer_curl",
     name: "Cable Hammer Curl",
     group: "Arms",
     equipment: "Cable",
@@ -3875,6 +3976,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-overhead-tricep-extension",
+    appId: "cable_overhead_tricep",
     name: "Cable Overhead Tricep Extension",
     group: "Arms",
     equipment: "Cable",
@@ -3908,6 +4010,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "close-grip-bench-press",
+    appId: "close_grip_bench",
     name: "Close-Grip Bench Press",
     group: "Arms",
     equipment: "Barbell",
@@ -3944,6 +4047,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "close-grip-push-up",
+    appId: "close_grip_push_up",
     name: "Close-Grip Push-Up",
     group: "Arms",
     equipment: "Bodyweight",
@@ -3984,6 +4088,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "concentration-curl",
+    appId: "concentration_curl",
     name: "Concentration Curl",
     group: "Arms",
     equipment: "Dumbbell",
@@ -4017,6 +4122,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cross-body-hammer-curl",
+    appId: "cross_body_hammer_curl",
     name: "Cross-Body Hammer Curl",
     group: "Arms",
     equipment: "Dumbbell",
@@ -4053,6 +4159,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "diamond-push-up",
+    appId: "diamond_push_up",
     name: "Diamond Push-Up",
     group: "Arms",
     equipment: "Bodyweight",
@@ -4093,6 +4200,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dumbbell-curl",
+    appId: "dumbbell_curl",
     name: "Dumbbell Curl",
     group: "Arms",
     equipment: "Dumbbell",
@@ -4125,13 +4233,14 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "ez-bar-curl",
+    appId: "ez_bar_curl",
     name: "EZ-Bar Curl",
     group: "Arms",
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-bar-curl.mp4",
-    posterUrl: "/video/exercises/cable-bar-curl-poster.webp",
+    videoUrl: "/video/exercises/close-grip-barbell-curl.mp4",
+    posterUrl: "/video/exercises/close-grip-barbell-curl-poster.webp",
     tagline: "Builds your biceps with a wrist-friendly bar",
     muscles: [
       {
@@ -4158,6 +4267,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "farmers-carry",
+    appId: "farmers_carry",
     name: "Farmer's Carry",
     group: "Arms",
     equipment: "Dumbbell",
@@ -4198,6 +4308,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "hammer-curl",
+    appId: "hammer_curl",
     name: "Hammer Curl",
     group: "Arms",
     equipment: "Dumbbell",
@@ -4230,6 +4341,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "incline-dumbbell-curl",
+    appId: "incline_dumbbell_curl",
     name: "Incline Dumbbell Curl",
     group: "Arms",
     equipment: "Dumbbell",
@@ -4263,6 +4375,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "incline-hammer-curl",
+    appId: "db_incline_hammer_curl",
     name: "Incline Hammer Curl",
     group: "Arms",
     equipment: "Dumbbell",
@@ -4296,6 +4409,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "jm-press",
+    appId: "jm_press",
     name: "JM Press",
     group: "Arms",
     equipment: "Barbell",
@@ -4333,13 +4447,14 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "lying-dumbbell-tricep-extension",
+    appId: "lying_db_tricep_extension",
     name: "Lying Dumbbell Tricep Extension",
     group: "Arms",
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-skullcrusher.mp4",
-    posterUrl: "/video/exercises/dumbbell-skullcrusher-poster.webp",
+    videoUrl: "/video/exercises/dumbbell-decline-skullcrusher.mp4",
+    posterUrl: "/video/exercises/dumbbell-decline-skullcrusher-poster.webp",
     tagline: "Works the back of your arms from a bench",
     muscles: [
       {
@@ -4365,6 +4480,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-preacher-curl",
+    appId: "machine_preacher_curl",
     name: "Machine Preacher Curl",
     group: "Arms",
     equipment: "Machine",
@@ -4397,6 +4513,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-tricep-extension",
+    appId: "machine_tricep_extension",
     name: "Machine Tricep Extension",
     group: "Arms",
     equipment: "Machine",
@@ -4430,6 +4547,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "overhead-tricep-extension",
+    appId: "overhead_tricep_extension",
     name: "Overhead Tricep Extension",
     group: "Arms",
     equipment: "Dumbbell",
@@ -4462,6 +4580,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "plate-pinch-hold",
+    appId: "plate_pinch",
     name: "Plate Pinch Hold",
     group: "Arms",
     equipment: "Other",
@@ -4498,6 +4617,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "preacher-curl",
+    appId: "preacher_curl",
     name: "Preacher Curl",
     group: "Arms",
     equipment: "Barbell",
@@ -4531,6 +4651,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "reverse-curl",
+    appId: "reverse_curl",
     name: "Reverse Curl",
     group: "Arms",
     equipment: "Barbell",
@@ -4563,6 +4684,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "reverse-wrist-curl",
+    appId: "reverse_wrist_curl",
     name: "Reverse Wrist Curl",
     group: "Arms",
     equipment: "Barbell",
@@ -4592,6 +4714,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "reverse-grip-pushdown",
+    appId: "reverse_grip_pushdown",
     name: "Reverse-Grip Pushdown",
     group: "Arms",
     equipment: "Cable",
@@ -4626,6 +4749,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "rope-tricep-pushdown",
+    appId: "rope_pushdown",
     name: "Rope Tricep Pushdown",
     group: "Arms",
     equipment: "Cable",
@@ -4659,6 +4783,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "single-arm-overhead-cable-extension",
+    appId: "single_arm_overhead_cable_ext",
     name: "Single-Arm Overhead Cable Extension",
     group: "Arms",
     equipment: "Cable",
@@ -4696,6 +4821,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "skull-crusher",
+    appId: "skull_crusher",
     name: "Skull Crusher",
     group: "Arms",
     equipment: "Barbell",
@@ -4729,6 +4855,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "spider-curl",
+    appId: "spider_curl",
     name: "Spider Curl",
     group: "Arms",
     equipment: "Dumbbell",
@@ -4762,6 +4889,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "tate-press",
+    appId: "tate_press",
     name: "Tate Press",
     group: "Arms",
     equipment: "Dumbbell",
@@ -4799,13 +4927,14 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "tricep-dip",
+    appId: "tricep_dip",
     name: "Tricep Dip",
     group: "Arms",
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/bench-dips.mp4",
-    posterUrl: "/video/exercises/bench-dips-poster.webp",
+    videoUrl: "/video/exercises/parralel-bar-dips.mp4",
+    posterUrl: "/video/exercises/parralel-bar-dips-poster.webp",
     tagline: "Uses your bodyweight to build triceps anywhere",
     muscles: [
       {
@@ -4837,6 +4966,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "tricep-kickback",
+    appId: "tricep_kickback",
     name: "Tricep Kickback",
     group: "Arms",
     equipment: "Dumbbell",
@@ -4870,13 +5000,14 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "tricep-pushdown",
+    appId: "tricep_pushdown",
     name: "Tricep Pushdown",
     group: "Arms",
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-rope-pushdown.mp4",
-    posterUrl: "/video/exercises/cable-rope-pushdown-poster.webp",
+    videoUrl: "/video/exercises/cable-bar-pushdown.mp4",
+    posterUrl: "/video/exercises/cable-bar-pushdown-poster.webp",
     tagline: "The classic cable move for the back of your arms",
     muscles: [
       {
@@ -4903,6 +5034,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "wrist-curl",
+    appId: "wrist_curl",
     name: "Wrist Curl",
     group: "Arms",
     equipment: "Barbell",
@@ -4936,6 +5068,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "wrist-roller",
+    appId: "wrist_roller",
     name: "Wrist Roller",
     group: "Arms",
     equipment: "Other",
@@ -4969,6 +5102,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "zottman-curl",
+    appId: "zottman_curl",
     name: "Zottman Curl",
     group: "Arms",
     equipment: "Dumbbell",
@@ -5006,6 +5140,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "b-stance-hip-thrust",
+    appId: "b_stance_hip_thrust",
     name: "B-Stance Hip Thrust",
     group: "Legs",
     equipment: "Barbell",
@@ -5043,6 +5178,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "back-extension",
+    appId: "back_extension",
     name: "Back Extension",
     group: "Legs",
     equipment: "Bodyweight",
@@ -5080,6 +5216,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "barbell-back-squat",
+    appId: "barbell_squat",
     name: "Barbell Back Squat",
     group: "Legs",
     equipment: "Barbell",
@@ -5126,6 +5263,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "barbell-glute-bridge",
+    appId: "glute_bridge",
     name: "Barbell Glute Bridge",
     group: "Legs",
     equipment: "Barbell",
@@ -5163,6 +5301,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "barbell-split-squat",
+    appId: "barbell_split_squat",
     name: "Barbell Split Squat",
     group: "Legs",
     equipment: "Barbell",
@@ -5204,6 +5343,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "bodyweight-squat",
+    appId: "bodyweight_squat",
     name: "Bodyweight Squat",
     group: "Legs",
     equipment: "Bodyweight",
@@ -5249,6 +5389,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "box-jump",
+    appId: "box_jump",
     name: "Box Jump",
     group: "Legs",
     equipment: "Bodyweight",
@@ -5290,6 +5431,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "box-squat",
+    appId: "box_squat",
     name: "Box Squat",
     group: "Legs",
     equipment: "Barbell",
@@ -5331,13 +5473,14 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "bulgarian-split-squat",
+    appId: "bulgarian_split_squat",
     name: "Bulgarian Split Squat",
     group: "Legs",
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-bulgarian-split-squat.mp4",
-    posterUrl: "/video/exercises/dumbbell-bulgarian-split-squat-poster.webp",
+    videoUrl: "/video/exercises/bulgarian-split-squat.mp4",
+    posterUrl: "/video/exercises/bulgarian-split-squat-poster.webp",
     tagline: "Single-leg squat with your back foot raised",
     muscles: [
       {
@@ -5372,6 +5515,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-glute-kickback",
+    appId: "cable_kickback",
     name: "Cable Glute Kickback",
     group: "Legs",
     equipment: "Cable",
@@ -5405,6 +5549,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-pull-through",
+    appId: "cable_pull_through",
     name: "Cable Pull-Through",
     group: "Legs",
     equipment: "Cable",
@@ -5442,6 +5587,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "calf-press",
+    appId: "calf_press",
     name: "Calf Press",
     group: "Legs",
     equipment: "Machine",
@@ -5475,6 +5621,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "calf-raise",
+    appId: "calf_raise",
     name: "Calf Raise",
     group: "Legs",
     equipment: "Machine",
@@ -5508,13 +5655,14 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "clamshell",
+    appId: "clamshell",
     name: "Clamshell",
     group: "Legs",
     equipment: "Resistance Band",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/bodyweight-hip-abduction.mp4",
-    posterUrl: "/video/exercises/bodyweight-hip-abduction-poster.webp",
+    videoUrl: "/video/exercises/band-hip-abduction.mp4",
+    posterUrl: "/video/exercises/band-hip-abduction-poster.webp",
     tagline: "Wakes up the small glute muscles on your side",
     muscles: [
       {
@@ -5545,6 +5693,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "donkey-calf-raise",
+    appId: "donkey_calf_raise",
     name: "Donkey Calf Raise",
     group: "Legs",
     equipment: "Machine",
@@ -5578,6 +5727,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dumbbell-front-squat",
+    appId: "db_front_squat",
     name: "Dumbbell Front Squat",
     group: "Legs",
     equipment: "Dumbbell",
@@ -5619,6 +5769,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dumbbell-lateral-lunge",
+    appId: "db_lateral_lunge",
     name: "Dumbbell Lateral Lunge",
     group: "Legs",
     equipment: "Dumbbell",
@@ -5664,6 +5815,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dumbbell-sumo-squat",
+    appId: "db_sumo_squat",
     name: "Dumbbell Sumo Squat",
     group: "Legs",
     equipment: "Dumbbell",
@@ -5705,6 +5857,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "forward-lunge",
+    appId: "forward_lunge",
     name: "Forward Lunge",
     group: "Legs",
     equipment: "Bodyweight",
@@ -5750,6 +5903,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "frog-pump",
+    appId: "frog_pump",
     name: "Frog Pump",
     group: "Legs",
     equipment: "Bodyweight",
@@ -5787,6 +5941,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "front-squat",
+    appId: "front_squat",
     name: "Front Squat",
     group: "Legs",
     equipment: "Barbell",
@@ -5828,6 +5983,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "front-foot-elevated-split-squat",
+    appId: "ffe_split_squat",
     name: "Front-Foot-Elevated Split Squat",
     group: "Legs",
     equipment: "Dumbbell",
@@ -5869,6 +6025,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "glute-bridge",
+    appId: "bodyweight_glute_bridge",
     name: "Glute Bridge",
     group: "Legs",
     equipment: "Bodyweight",
@@ -5905,6 +6062,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "glute-ham-raise",
+    appId: "glute_ham_raise",
     name: "Glute-Ham Raise",
     group: "Legs",
     equipment: "Machine",
@@ -5946,6 +6104,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "goblet-squat",
+    appId: "goblet_squat",
     name: "Goblet Squat",
     group: "Legs",
     equipment: "Dumbbell",
@@ -5987,6 +6146,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "good-morning",
+    appId: "good_morning",
     name: "Good Morning",
     group: "Legs",
     equipment: "Barbell",
@@ -6024,6 +6184,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "hack-squat",
+    appId: "hack_squat",
     name: "Hack Squat",
     group: "Legs",
     equipment: "Machine",
@@ -6065,6 +6226,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "hip-abduction",
+    appId: "hip_abduction",
     name: "Hip Abduction",
     group: "Legs",
     equipment: "Machine",
@@ -6102,6 +6264,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "hip-thrust",
+    appId: "hip_thrust",
     name: "Hip Thrust",
     group: "Legs",
     equipment: "Barbell",
@@ -6139,6 +6302,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "horizontal-leg-press",
+    appId: "machine_horizontal_leg_press",
     name: "Horizontal Leg Press",
     group: "Legs",
     equipment: "Machine",
@@ -6179,6 +6343,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "jump-squat",
+    appId: "jump_squat",
     name: "Jump Squat",
     group: "Legs",
     equipment: "Bodyweight",
@@ -6220,6 +6385,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "kettlebell-romanian-deadlift",
+    appId: "kettlebell_rdl",
     name: "Kettlebell Romanian Deadlift",
     group: "Legs",
     equipment: "Kettlebell",
@@ -6261,6 +6427,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "leg-curl",
+    appId: "leg_curl",
     name: "Leg Curl",
     group: "Legs",
     equipment: "Machine",
@@ -6293,6 +6460,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "leg-extension",
+    appId: "leg_extension",
     name: "Leg Extension",
     group: "Legs",
     equipment: "Machine",
@@ -6325,6 +6493,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "leg-press",
+    appId: "leg_press",
     name: "Leg Press",
     group: "Legs",
     equipment: "Machine",
@@ -6365,6 +6534,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "lying-leg-curl",
+    appId: "lying_leg_curl",
     name: "Lying Leg Curl",
     group: "Legs",
     equipment: "Machine",
@@ -6401,6 +6571,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-glute-kickback",
+    appId: "machine_glute_kickback",
     name: "Machine Glute Kickback",
     group: "Legs",
     equipment: "Machine",
@@ -6434,6 +6605,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-hip-adduction",
+    appId: "machine_hip_adduction",
     name: "Machine Hip Adduction",
     group: "Legs",
     equipment: "Machine",
@@ -6466,6 +6638,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-hip-thrust",
+    appId: "machine_hip_thrust",
     name: "Machine Hip Thrust",
     group: "Legs",
     equipment: "Machine",
@@ -6502,6 +6675,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "nordic-curl",
+    appId: "nordic_curl",
     name: "Nordic Curl",
     group: "Legs",
     equipment: "Bodyweight",
@@ -6539,6 +6713,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "pendulum-squat",
+    appId: "pendulum_squat",
     name: "Pendulum Squat",
     group: "Legs",
     equipment: "Machine",
@@ -6579,6 +6754,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "reverse-hack-squat",
+    appId: "reverse_hack_squat",
     name: "Reverse Hack Squat",
     group: "Legs",
     equipment: "Machine",
@@ -6620,6 +6796,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "reverse-lunge",
+    appId: "reverse_lunge",
     name: "Reverse Lunge",
     group: "Legs",
     equipment: "Bodyweight",
@@ -6661,6 +6838,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "romanian-deadlift",
+    appId: "romanian_deadlift",
     name: "Romanian Deadlift",
     group: "Legs",
     equipment: "Barbell",
@@ -6702,6 +6880,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "seated-calf-raise",
+    appId: "seated_calf_raise",
     name: "Seated Calf Raise",
     group: "Legs",
     equipment: "Machine",
@@ -6735,13 +6914,14 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "single-leg-calf-raise",
+    appId: "single_leg_calf_raise",
     name: "Single-Leg Calf Raise",
     group: "Legs",
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-single-leg-calf-raise.mp4",
-    posterUrl: "/video/exercises/dumbbell-single-leg-calf-raise-poster.webp",
+    videoUrl: "/video/exercises/single-leg-standing-calf-raise.mp4",
+    posterUrl: "/video/exercises/single-leg-standing-calf-raise-poster.webp",
     tagline: "Fixes strength gaps one calf at a time",
     muscles: [
       {
@@ -6767,6 +6947,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "single-leg-glute-bridge",
+    appId: "single_leg_glute_bridge",
     name: "Single-Leg Glute Bridge",
     group: "Legs",
     equipment: "Bodyweight",
@@ -6804,6 +6985,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "single-leg-hip-thrust",
+    appId: "single_leg_hip_thrust",
     name: "Single-Leg Hip Thrust",
     group: "Legs",
     equipment: "Bodyweight",
@@ -6841,6 +7023,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "single-leg-romanian-deadlift",
+    appId: "single_leg_rdl",
     name: "Single-Leg Romanian Deadlift",
     group: "Legs",
     equipment: "Dumbbell",
@@ -6882,6 +7065,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "single-leg-step-down",
+    appId: "single_leg_step_down",
     name: "Single-Leg Step-Down",
     group: "Legs",
     equipment: "Bodyweight",
@@ -6923,6 +7107,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "sissy-squat",
+    appId: "sissy_squat",
     name: "Sissy Squat",
     group: "Legs",
     equipment: "Bodyweight",
@@ -6960,6 +7145,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "smith-machine-calf-raise",
+    appId: "smith_calf_raise",
     name: "Smith Machine Calf Raise",
     group: "Legs",
     equipment: "Machine",
@@ -6993,6 +7179,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "smith-machine-squat",
+    appId: "smith_squat",
     name: "Smith Machine Squat",
     group: "Legs",
     equipment: "Machine",
@@ -7034,6 +7221,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "stability-ball-leg-curl",
+    appId: "stability_ball_leg_curl",
     name: "Stability Ball Leg Curl",
     group: "Legs",
     equipment: "Bodyweight",
@@ -7071,6 +7259,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "standing-cable-hip-abduction",
+    appId: "standing_cable_hip_abduction",
     name: "Standing Cable Hip Abduction",
     group: "Legs",
     equipment: "Cable",
@@ -7108,6 +7297,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "standing-calf-raise",
+    appId: "standing_calf_raise",
     name: "Standing Calf Raise",
     group: "Legs",
     equipment: "Machine",
@@ -7141,6 +7331,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "static-split-squat",
+    appId: "static_split_squat",
     name: "Static Split Squat",
     group: "Legs",
     equipment: "Dumbbell",
@@ -7183,6 +7374,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "stiff-leg-deadlift",
+    appId: "stiff_leg_deadlift",
     name: "Stiff-Leg Deadlift",
     group: "Legs",
     equipment: "Barbell",
@@ -7225,6 +7417,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "sumo-deadlift",
+    appId: "sumo_deadlift",
     name: "Sumo Deadlift",
     group: "Legs",
     equipment: "Barbell",
@@ -7274,6 +7467,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "tibialis-raise",
+    appId: "tibialis_raise",
     name: "Tibialis Raise",
     group: "Legs",
     equipment: "Bodyweight",
@@ -7306,6 +7500,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "walking-lunge",
+    appId: "walking_lunge",
     name: "Walking Lunge",
     group: "Legs",
     equipment: "Dumbbell",
@@ -7351,6 +7546,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "wall-sit",
+    appId: "wall_sit",
     name: "Wall Sit",
     group: "Legs",
     equipment: "Bodyweight",
@@ -7387,6 +7583,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "weighted-step-up",
+    appId: "weighted_step_up",
     name: "Weighted Step-Up",
     group: "Legs",
     equipment: "Dumbbell",
@@ -7432,6 +7629,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "zercher-squat",
+    appId: "zercher_squat",
     name: "Zercher Squat",
     group: "Legs",
     equipment: "Barbell",
@@ -7477,6 +7675,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "bicycle-crunch",
+    appId: "bicycle_crunch",
     name: "Bicycle Crunch",
     group: "Core",
     equipment: "Bodyweight",
@@ -7514,6 +7713,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "bird-dog",
+    appId: "bird_dog",
     name: "Bird Dog",
     group: "Core",
     equipment: "Bodyweight",
@@ -7555,6 +7755,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-crunch",
+    appId: "cable_crunch",
     name: "Cable Crunch",
     group: "Core",
     equipment: "Cable",
@@ -7588,6 +7789,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "cable-side-bend",
+    appId: "cable_side_bend",
     name: "Cable Side Bend",
     group: "Core",
     equipment: "Cable",
@@ -7625,6 +7827,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "captains-chair-knee-raise",
+    appId: "captains_chair_knee_raise",
     name: "Captain's Chair Knee Raise",
     group: "Core",
     equipment: "Bodyweight",
@@ -7661,6 +7864,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dead-bug",
+    appId: "dead_bug",
     name: "Dead Bug",
     group: "Core",
     equipment: "Bodyweight",
@@ -7697,6 +7901,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "decline-sit-up",
+    appId: "decline_sit_up",
     name: "Decline Sit-Up",
     group: "Core",
     equipment: "Bodyweight",
@@ -7734,6 +7939,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "dumbbell-side-bend",
+    appId: "db_side_bend",
     name: "Dumbbell Side Bend",
     group: "Core",
     equipment: "Dumbbell",
@@ -7771,6 +7977,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "hanging-leg-raise",
+    appId: "hanging_leg_raise",
     name: "Hanging Leg Raise",
     group: "Core",
     equipment: "Bodyweight",
@@ -7811,6 +8018,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "high-to-low-cable-chop",
+    appId: "high_cable_chop",
     name: "High-to-Low Cable Chop",
     group: "Core",
     equipment: "Cable",
@@ -7848,6 +8056,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "kettlebell-windmill",
+    appId: "kettlebell_windmill",
     name: "Kettlebell Windmill",
     group: "Core",
     equipment: "Kettlebell",
@@ -7893,6 +8102,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "machine-ab-crunch",
+    appId: "machine_ab_crunch",
     name: "Machine Ab Crunch",
     group: "Core",
     equipment: "Machine",
@@ -7925,6 +8135,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "mountain-climber",
+    appId: "mountain_climber",
     name: "Mountain Climber",
     group: "Core",
     equipment: "Bodyweight",
@@ -7965,6 +8176,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "pallof-press",
+    appId: "pallof_press",
     name: "Pallof Press",
     group: "Core",
     equipment: "Cable",
@@ -8002,6 +8214,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "plank",
+    appId: "plank",
     name: "Plank",
     group: "Core",
     equipment: "Bodyweight",
@@ -8043,6 +8256,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "russian-twist",
+    appId: "russian_twist",
     name: "Russian Twist",
     group: "Core",
     equipment: "Bodyweight",
@@ -8080,6 +8294,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "side-plank",
+    appId: "side_plank",
     name: "Side Plank",
     group: "Core",
     equipment: "Bodyweight",
@@ -8117,6 +8332,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "superman",
+    appId: "superman",
     name: "Superman",
     group: "Core",
     equipment: "Bodyweight",
@@ -8157,6 +8373,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "toes-to-bar",
+    appId: "toes_to_bar",
     name: "Toes-to-Bar",
     group: "Core",
     equipment: "Bodyweight",
@@ -8198,6 +8415,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "v-up",
+    appId: "v_up",
     name: "V-Up",
     group: "Core",
     equipment: "Bodyweight",
@@ -8235,13 +8453,14 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "woodchop",
+    appId: "woodchop",
     name: "Woodchop",
     group: "Core",
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-wood-chopper.mp4",
-    posterUrl: "/video/exercises/cable-wood-chopper-poster.webp",
+    videoUrl: "/video/exercises/cable-standing-low-to-high-wood-chopper.mp4",
+    posterUrl: "/video/exercises/cable-standing-low-to-high-wood-chopper-poster.webp",
     tagline: "Pull the cable across your body like chopping wood",
     muscles: [
       {
@@ -8276,6 +8495,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "burpee",
+    appId: "burpee",
     name: "Burpee",
     group: "Full Body",
     equipment: "Bodyweight",
@@ -8325,6 +8545,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "clean-and-press",
+    appId: "clean_and_press",
     name: "Clean and Press",
     group: "Full Body",
     equipment: "Barbell",
@@ -8375,6 +8596,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "kettlebell-swing",
+    appId: "kettlebell_swing",
     name: "Kettlebell Swing",
     group: "Full Body",
     equipment: "Kettlebell",
@@ -8421,6 +8643,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "push-jerk",
+    appId: "push_jerk",
     name: "Push Jerk",
     group: "Full Body",
     equipment: "Barbell",
@@ -8467,6 +8690,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "thruster",
+    appId: "thruster",
     name: "Thruster",
     group: "Full Body",
     equipment: "Barbell",
@@ -8513,6 +8737,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "wall-ball",
+    appId: "wall_ball",
     name: "Wall Ball",
     group: "Full Body",
     equipment: "Other",
@@ -8562,6 +8787,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "assault-bike",
+    appId: "assault_bike",
     name: "Assault Bike",
     group: "Cardio",
     equipment: "Cardio",
@@ -8607,6 +8833,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "battle-ropes",
+    appId: "battle_ropes",
     name: "Battle Ropes",
     group: "Cardio",
     equipment: "Cardio",
@@ -8652,6 +8879,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "elliptical",
+    appId: "elliptical",
     name: "Elliptical",
     group: "Cardio",
     equipment: "Cardio",
@@ -8697,6 +8925,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "hiit-intervals",
+    appId: "hiit_intervals",
     name: "HIIT Intervals",
     group: "Cardio",
     equipment: "Cardio",
@@ -8742,6 +8971,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "jump-rope",
+    appId: "jump_rope",
     name: "Jump Rope",
     group: "Cardio",
     equipment: "Cardio",
@@ -8783,6 +9013,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "outdoor-run",
+    appId: "outdoor_run",
     name: "Outdoor Run",
     group: "Cardio",
     equipment: "Cardio",
@@ -8832,6 +9063,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "rower",
+    appId: "rower",
     name: "Rower",
     group: "Cardio",
     equipment: "Cardio",
@@ -8881,6 +9113,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "shuttle-run",
+    appId: "shuttle_run",
     name: "Shuttle Run",
     group: "Cardio",
     equipment: "Cardio",
@@ -8926,6 +9159,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "ski-erg",
+    appId: "ski_erg",
     name: "Ski Erg",
     group: "Cardio",
     equipment: "Cardio",
@@ -8975,6 +9209,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "sled-pull",
+    appId: "sled_pull",
     name: "Sled Pull",
     group: "Cardio",
     equipment: "Cardio",
@@ -9020,6 +9255,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "sled-push",
+    appId: "sled_push",
     name: "Sled Push",
     group: "Cardio",
     equipment: "Cardio",
@@ -9065,6 +9301,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "sprints",
+    appId: "sprints",
     name: "Sprints",
     group: "Cardio",
     equipment: "Cardio",
@@ -9114,6 +9351,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "stairmaster",
+    appId: "stairmaster",
     name: "Stairmaster",
     group: "Cardio",
     equipment: "Cardio",
@@ -9159,6 +9397,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "stationary-bike",
+    appId: "stationary_bike",
     name: "Stationary Bike",
     group: "Cardio",
     equipment: "Cardio",
@@ -9200,6 +9439,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "swim",
+    appId: "swim",
     name: "Swim",
     group: "Cardio",
     equipment: "Cardio",
@@ -9250,6 +9490,7 @@ export const APP_EXERCISES: AppExercise[] = [
   },
   {
     slug: "treadmill",
+    appId: "treadmill",
     name: "Treadmill",
     group: "Cardio",
     equipment: "Cardio",
@@ -9296,5 +9537,5 @@ export const APP_EXERCISES: AppExercise[] = [
   }
 ];
 
-export const getAppExercise = (slug: string | undefined): AppExercise | undefined =>
-  APP_EXERCISES.find((e) => e.slug === slug);
+export const getAppExercise = (key: string | undefined): AppExercise | undefined =>
+  APP_EXERCISES.find((e) => e.slug === key || e.appId === key);
