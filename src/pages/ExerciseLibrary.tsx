@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, X } from "lucide-react";
 import Navbar from "@/components/landing/Navbar";
 import EquipmentMuscleMap from "@/components/equipment/EquipmentMuscleMap";
 import { APP_EXERCISES, APP_GROUPS, type AppExercise } from "@/data/appExercises";
 
-// Public Exercise Library — every exercise in the RYZN app, browsable by
-// muscle group → equipment → exercise. Words left, graphics right.
+// Public Exercise Library — gallery of live-playing animations. Tabs filter
+// by muscle group, then equipment. Click a card to expand its guide.
+// Videos only play while on screen so 239 clips stay smooth.
 
 const CLIP_FILTER = "hue-rotate(120deg)";
 
@@ -16,8 +17,46 @@ const DIFF_LABEL: Record<string, string> = {
   advanced: "Advanced",
 };
 
-const Detail = ({ ex }: { ex: AppExercise }) => (
-  <div className="glass-card rounded-2xl p-5 md:p-8">
+/* Plays while visible, pauses off-screen; loads nothing until near view. */
+const GalleryVideo = ({ src, poster, className }: { src: string; poster: string; className?: string }) => {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      },
+      { rootMargin: "150px" },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <video
+      ref={ref}
+      className={className ?? "aspect-video w-full object-cover"}
+      style={{ filter: CLIP_FILTER }}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="none"
+    />
+  );
+};
+
+const Detail = ({ ex, onClose }: { ex: AppExercise; onClose: () => void }) => (
+  <div className="glass-card relative rounded-2xl p-5 md:p-8">
+    <button
+      onClick={onClose}
+      aria-label="Close"
+      className="absolute right-4 top-4 rounded-full border border-white/10 p-1.5 text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+    >
+      <X size={16} />
+    </button>
     <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
       {/* Left: words */}
       <div>
@@ -25,7 +64,7 @@ const Detail = ({ ex }: { ex: AppExercise }) => (
           {ex.equipment} · {DIFF_LABEL[ex.difficulty] ?? ex.difficulty}
           {ex.isTimer && " · timed hold"}
         </p>
-        <h2 className="mt-1 text-3xl font-bold md:text-4xl">{ex.name}</h2>
+        <h2 className="mt-1 pr-8 text-3xl font-bold md:text-4xl">{ex.name}</h2>
         <p className="mt-2 text-muted-foreground">{ex.tagline}</p>
 
         <p className="mt-5 text-sm text-muted-foreground">
@@ -63,20 +102,10 @@ const Detail = ({ ex }: { ex: AppExercise }) => (
         </ul>
       </div>
 
-      {/* Right: graphics — animation on top, muscle map beneath */}
+      {/* Right: graphics */}
       <div className="order-first flex flex-col gap-4 lg:order-none lg:self-start">
         <div className="overflow-hidden rounded-xl border border-white/5">
-          <video
-            key={ex.videoUrl}
-            className="aspect-video w-full object-cover"
-            style={{ filter: CLIP_FILTER }}
-            src={ex.videoUrl}
-            poster={ex.posterUrl}
-            muted
-            autoPlay
-            loop
-            playsInline
-          />
+          <GalleryVideo key={ex.videoUrl} src={ex.videoUrl} poster={ex.posterUrl} />
         </div>
         {ex.muscles.length > 0 && (
           <div className="rounded-xl border border-white/5 bg-black/20 px-4 pb-3 pt-5">
@@ -98,7 +127,6 @@ const ExerciseLibrary = () => {
     document.title = "Exercise Library | RYZN";
   }, []);
 
-  /* Equipment types available inside the selected group. */
   const equipmentOptions = useMemo(() => {
     if (group === "all") return [];
     return [...new Set(APP_EXERCISES.filter((ex) => ex.group === group).map((ex) => ex.equipment))].sort();
@@ -115,20 +143,41 @@ const ExerciseLibrary = () => {
   }, [query, group, equip]);
 
   const selectedSlug = search.get("x");
-  const selected =
-    APP_EXERCISES.find((ex) => ex.slug === selectedSlug) ?? visible[0] ?? APP_EXERCISES[0];
+  const selected = selectedSlug
+    ? (APP_EXERCISES.find((ex) => ex.slug === selectedSlug) ?? null)
+    : null;
 
   const detailRef = useRef<HTMLDivElement>(null);
 
-  const pick = (slug: string) => {
+  const setSlug = (slug: string | null) =>
     setSearch(
       (prev) => {
-        prev.set("x", slug);
+        if (slug) prev.set("x", slug);
+        else prev.delete("x");
         return prev;
       },
       { replace: true },
     );
-    detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  const pick = (slug: string) => {
+    if (selected?.slug === slug) {
+      setSlug(null);
+      return;
+    }
+    setSlug(slug);
+    setTimeout(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  };
+
+  /* Changing filters clears the expanded card so the big view never shows
+     something outside the current tab. */
+  const changeGroup = (g: string) => {
+    setGroup(g);
+    setEquip(null);
+    setSlug(null);
+  };
+  const changeEquip = (eq: string | null) => {
+    setEquip(eq);
+    setSlug(null);
   };
 
   return (
@@ -162,16 +211,13 @@ const ExerciseLibrary = () => {
           />
         </div>
 
-        {/* Drill-down row 1: muscle groups */}
+        {/* Muscle group tabs */}
         <div className="-mx-6 mt-4 overflow-x-auto px-6 equipment-reveal">
           <div className="flex w-max gap-2">
             {["all", ...APP_GROUPS].map((g) => (
               <button
                 key={g}
-                onClick={() => {
-                  setGroup(g);
-                  setEquip(null);
-                }}
+                onClick={() => changeGroup(g)}
                 className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                   group === g
                     ? "bg-primary text-black"
@@ -184,7 +230,7 @@ const ExerciseLibrary = () => {
           </div>
         </div>
 
-        {/* Drill-down row 2: equipment that trains that group */}
+        {/* Equipment filter for the chosen group */}
         {equipmentOptions.length > 0 && (
           <div className="-mx-6 mt-3 overflow-x-auto px-6 equipment-reveal" key={group}>
             <div className="flex w-max gap-2">
@@ -193,7 +239,7 @@ const ExerciseLibrary = () => {
                 return (
                   <button
                     key={eq}
-                    onClick={() => setEquip(active ? null : eq)}
+                    onClick={() => changeEquip(active ? null : eq)}
                     className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                       active
                         ? "border border-primary bg-primary/15 text-primary"
@@ -208,33 +254,41 @@ const ExerciseLibrary = () => {
           </div>
         )}
 
-        {/* Selected exercise */}
-        <div className="mt-6 scroll-mt-20" ref={detailRef}>
+        {/* Expanded exercise (only when a card is clicked) */}
+        <div className="scroll-mt-20" ref={detailRef}>
           {selected && (
-            <div key={selected.slug} className="equipment-reveal">
-              <Detail ex={selected} />
+            <div key={selected.slug} className="mt-6 equipment-reveal">
+              <Detail ex={selected} onClose={() => setSlug(null)} />
             </div>
           )}
         </div>
 
-        {/* Picker */}
-        <p className="mt-8 text-sm text-muted-foreground equipment-reveal">
+        {/* Gallery — every card's animation plays while on screen */}
+        <p className="mt-6 text-sm text-muted-foreground">
           {visible.length === 0
             ? "No matches — try All."
             : `${visible.length} exercise${visible.length === 1 ? "" : "s"}`}
         </p>
-        <div className="mt-3 flex flex-wrap gap-2 equipment-reveal">
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {visible.map((ex) => {
             const active = ex.slug === selected?.slug;
             return (
               <button
                 key={ex.slug}
                 onClick={() => pick(ex.slug)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  active ? "bg-primary font-semibold text-black" : "glass-card text-foreground/90"
+                className={`glass-card group overflow-hidden rounded-xl text-left transition-transform hover:-translate-y-1 ${
+                  active ? "!border-primary/70" : ""
                 }`}
               >
-                {ex.name}
+                <GalleryVideo src={ex.videoUrl} poster={ex.posterUrl} />
+                <div className="p-3">
+                  <p className="text-sm font-semibold leading-tight group-hover:text-primary">
+                    {ex.name}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {ex.equipment} · {DIFF_LABEL[ex.difficulty] ?? ex.difficulty}
+                  </p>
+                </div>
               </button>
             );
           })}
