@@ -112,12 +112,17 @@ export const DEFAULT_MAPPING: MuscleMapping = {
 export type MusclePath = { id: string; d: string; region?: string };
 export const pathRegion = (p: MusclePath) => p.region ?? regionOf(p.id);
 
-const COLOR_NONE = "rgba(140,146,164,0.18)";
+const COLOR_NONE = "#2B2E36"; /* pre-blended: opaque so glass never bleeds through */
 export const DEFAULT_ACCENT = "#22C55E";
 
-const hexToRgba = (hex: string, alpha: number) => {
+const blendOnDark = (hex: string, alpha: number) => {
+  // Pre-blend accent onto the dark panel base so fills stay fully opaque.
+  const base = [22, 23, 28];
   const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c, i) =>
+    Math.round(c * alpha + base[i] * (1 - alpha)),
+  );
+  return `rgb(${ch[0]},${ch[1]},${ch[2]})`;
 };
 
 const pathRole = (
@@ -187,8 +192,8 @@ const EquipmentMuscleMap = ({
   accent?: string;
 }) => {
   const roles = new Map(muscles.map((m) => [m.muscle, m.role]));
-  const primary = hexToRgba(accent, 0.9);
-  const secondary = hexToRgba(accent, 0.3);
+  const primary = accent;
+  const secondary = blendOnDark(accent, 0.38);
   return (
     <div>
       <div className="flex items-start justify-center gap-6 sm:gap-10">

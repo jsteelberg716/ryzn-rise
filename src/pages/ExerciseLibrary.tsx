@@ -17,34 +17,48 @@ const DIFF_LABEL: Record<string, string> = {
   advanced: "Advanced",
 };
 
-/* Plays while visible, pauses off-screen; loads nothing until near view. */
+/* Cards are cheap poster images until they near the viewport, then upgrade
+   to a playing video — and drop back to an image when they leave. Keeps the
+   live-decoder count ~a dozen instead of 239 (browsers cap media elements)
+   and cuts scroll jank. */
 const GalleryVideo = ({ src, poster, className }: { src: string; poster: string; className?: string }) => {
-  const ref = useRef<HTMLVideoElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
   useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) v.play().catch(() => {});
-        else v.pause();
-      },
-      { rootMargin: "150px" },
-    );
-    io.observe(v);
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), {
+      rootMargin: "200px 0px",
+    });
+    io.observe(el);
     return () => io.disconnect();
   }, []);
+  const cls = className ?? "aspect-video w-full bg-[#EFEFF1] object-contain";
   return (
-    <video
-      ref={ref}
-      className={className ?? "aspect-video w-full bg-[#EFEFF1] object-contain"}
-      style={{ filter: CLIP_FILTER }}
-      src={src}
-      poster={poster}
-      muted
-      loop
-      playsInline
-      preload="none"
-    />
+    <div ref={wrapRef}>
+      {live ? (
+        <video
+          className={cls}
+          style={{ filter: CLIP_FILTER }}
+          src={src}
+          poster={poster}
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="none"
+        />
+      ) : (
+        <img
+          className={cls}
+          style={{ filter: CLIP_FILTER }}
+          src={poster}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+    </div>
   );
 };
 
@@ -268,6 +282,7 @@ const ExerciseLibrary = () => {
               <button
                 key={ex.slug}
                 onClick={() => pick(ex.slug)}
+                style={{ contentVisibility: "auto", containIntrinsicSize: "auto 260px" } as React.CSSProperties}
                 className={`glass-card group overflow-hidden rounded-xl text-left transition-transform hover:-translate-y-1 ${
                   active ? "!border-primary/70" : ""
                 }`}
