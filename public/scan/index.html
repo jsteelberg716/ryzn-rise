@@ -2,29 +2,116 @@
 <html lang="en">
 <head>
 <script>
-  // RyznScan tag resolver — added 2026-09-01. If this tag is paired to an
-  // exercise in the app (Supabase), bounce straight to its guide page.
-  // Unknown/off/non-exercise tags fall through to this page unchanged.
+  // RyznScan tag resolver v2 — richer get_tag_public lookup.
+  // exercise -> redirect | cardio -> mapped redirect | equipment -> in-page
+  // gallery | null/unknown/no-data -> this page unchanged.
   (function () {
+    var SUPA = 'https://lollolmpbrlmxjkokjkp.supabase.co';
+    var KEY = 'sb_publishable_bneD2hPf9w9NhQFIkwNdaQ_lPexoml-';
+    var CARDIO = { treadmill: 'treadmill', elliptical: 'elliptical', row: 'rower', bike: 'stationary_bike', stair_climber: 'stairmaster' };
+    // equipment_category -> [gallery-data equipment value (null = all), header title]
+    var EQUIP = {
+      barbell: ['barbell', 'Barbell'],
+      dumbbell: ['dumbbell', 'Dumbbell'],
+      cable: ['cable', 'Cable Machine'],
+      machine: ['machine', 'Selectorized Machine'],
+      smith_machine: ['machine', 'Smith Machine'],
+      kettlebell: ['other', 'Kettlebell'],
+      bodyweight: ['bodyweight', 'Bodyweight'],
+      resistance_band: ['resistanceBand', 'Resistance Band'],
+      mat: ['bodyweight', 'Mat / Floor'],
+      other: [null, 'Other Equipment']
+    };
+    var GROUPS = [
+      ['chest', 'Chest'], ['back', 'Back'], ['shoulders', 'Shoulders'],
+      ['biceps', 'Biceps'], ['triceps', 'Triceps'], ['forearms', 'Forearms'],
+      ['quads', 'Quads'], ['hamstrings', 'Hamstrings'], ['glutes', 'Glutes'],
+      ['calves', 'Calves'], ['core', 'Core'], ['cardio', 'Cardio']
+    ];
+    var gymParam = (function () {
+      var g = new URLSearchParams(location.search).get('g');
+      return g ? '?g=' + encodeURIComponent(g) : '';
+    })();
+
+    function goExercise(id) {
+      if (typeof id === 'string' && /^[a-z0-9_]+$/.test(id)) {
+        location.replace('/exercise/' + id + gymParam);
+        return true;
+      }
+      return false;
+    }
+
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+    function renderGallery(title, items) {
+      var gal = document.getElementById('gal');
+      if (!gal || !items.length) return false;
+      var html = '<span class="eyebrow-line"><span class="dot"></span>Equipment tag</span>' +
+        '<h1>' + esc(title) + '</h1>' +
+        '<p class="tagline">Tap any exercise to see how it’s done — or get RYZN to log it automatically.</p>';
+      var chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+      GROUPS.forEach(function (grp) {
+        var rows = items.filter(function (x) { return x.muscleGroup === grp[0]; });
+        if (!rows.length) return;
+        html += '<h2 class="group">' + grp[1] + '</h2>';
+        rows.forEach(function (x) {
+          html += '<a class="row" href="/exercise/' + encodeURIComponent(x.id) + gymParam + '">' + esc(x.name) + chev + '</a>';
+        });
+      });
+      gal.innerHTML = html;
+      // keep the final CTA section (Download + View full site) visible
+      var sections = document.querySelectorAll('main > section');
+      if (sections.length) sections[sections.length - 1].classList.add('keep-cta');
+      document.body.classList.add('gallery-active');
+      window.scrollTo(0, 0);
+      return true;
+    }
+
+    function handleEquipment(category, subset) {
+      var map = EQUIP[category];
+      fetch('/scan/gallery-data.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var rows = Array.isArray(data) ? data : (data && data.exercises);
+          if (!rows || !rows.length) return; // no data yet -> page stays
+          var items;
+          if (Array.isArray(subset) && subset.length) {
+            items = subset.map(function (id) {
+              return rows.find(function (x) { return x.id === id; });
+            }).filter(Boolean);
+          } else if (map) {
+            items = map[0] === null ? rows : rows.filter(function (x) { return x.equipment === map[0]; });
+          } else {
+            return;
+          }
+          renderGallery(map ? map[1] : 'Exercises', items);
+        })
+        .catch(function () {});
+    }
+
+    // Exposed for routing + tests.
+    window.__ryznHandleTag = function (res) {
+      if (!res || typeof res !== 'object') return;
+      if (res.kind === 'exercise' && goExercise(res.exercise_id)) return;
+      if (res.kind === 'cardio' && CARDIO[res.equipment_category]) {
+        goExercise(CARDIO[res.equipment_category]);
+        return;
+      }
+      if (res.kind === 'equipment' && (res.equipment_category || (res.exercise_subset && res.exercise_subset.length))) {
+        handleEquipment(res.equipment_category, res.exercise_subset);
+      }
+    };
+
     try {
       var id = new URLSearchParams(location.search).get('id');
       if (!id) return;
-      fetch('https://lollolmpbrlmxjkokjkp.supabase.co/rest/v1/rpc/get_tag_exercise_public', {
+      fetch(SUPA + '/rest/v1/rpc/get_tag_public', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: 'sb_publishable_bneD2hPf9w9NhQFIkwNdaQ_lPexoml-',
-          Authorization: 'Bearer sb_publishable_bneD2hPf9w9NhQFIkwNdaQ_lPexoml-'
-        },
+        headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
         body: JSON.stringify({ p_id: id })
       })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (ex) {
-          if (typeof ex === 'string' && /^[a-z0-9_]+$/.test(ex)) {
-            var g = new URLSearchParams(location.search).get('g');
-            location.replace('/exercise/' + ex + (g ? '?g=' + encodeURIComponent(g) : ''));
-          }
-        })
+        .then(window.__ryznHandleTag)
         .catch(function () {});
     } catch (e) {}
   })();
@@ -35,6 +122,7 @@
     <meta name="description" content="RyznTag: tap an NFC puck to instantly start a workout. Built into RYZN for iPhone.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="theme-color" content="#0c0d10">
+    <meta name="apple-itunes-app" content="app-id=6761982333">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -794,6 +882,22 @@
            read as bursting outward past its edge. */
         body.embed .scan-ripple { top: 21%; width: 62%; height: auto; aspect-ratio: 1 / 1; }
     </style>
+<style>
+      /* RyznScan equipment gallery — shown when a tag is paired to a whole
+         piece of equipment. Uses the page's tokens so themes apply. */
+      .gal { display: none; padding: 118px 20px 24px; max-width: 640px; margin: 0 auto; }
+      body.gallery-active .gal { display: block; }
+      body.gallery-active main > section { display: none; }
+      body.gallery-active main > section.keep-cta { display: block; }
+      .gal .eyebrow-line { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+      .gal .eyebrow-line .dot { width: 7px; height: 7px; border-radius: 50%; background: hsl(var(--primary)); box-shadow: 0 0 10px hsl(var(--primary) / 0.9); }
+      .gal h1 { font-size: clamp(2rem, 8vw, 2.8rem); font-weight: 800; margin: 14px 0 10px; }
+      .gal .tagline { color: var(--muted); font-size: 0.98rem; line-height: 1.5; margin-bottom: 26px; }
+      .gal h2.group { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: hsl(var(--primary)); margin: 26px 0 10px; }
+      .gal a.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; margin-bottom: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: border-color 0.2s ease, background 0.2s ease; }
+      .gal a.row:hover { border-color: hsl(var(--primary) / 0.5); background: hsla(0, 0%, 100%, 0.07); }
+      .gal a.row svg { flex: none; opacity: 0.45; }
+    </style>
 </head>
 <body>
     <script>
@@ -874,6 +978,7 @@
     </nav>
 
     <main>
+        <div class="gal" id="gal" aria-live="polite"></div>
         <section class="hero">
             <span class="eyebrow reveal"><span class="dot"></span>You just tapped a tag</span>
             <h1 class="reveal">Tap. Lift. <span class="accent">Repeat.</span></h1>
