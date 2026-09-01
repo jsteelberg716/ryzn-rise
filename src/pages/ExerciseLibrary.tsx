@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import Navbar from "@/components/landing/Navbar";
 import EquipmentMuscleMap from "@/components/equipment/EquipmentMuscleMap";
 import { APP_EXERCISES, APP_GROUPS, type AppExercise } from "@/data/appExercises";
@@ -210,15 +209,7 @@ const ExerciseLibrary = () => {
       <Navbar />
 
       <div className="mx-auto max-w-6xl px-6 pb-20 pt-24">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft size={16} />
-          Back to RYZN
-        </Link>
-
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-4 equipment-reveal">
+        <div className="flex flex-wrap items-end justify-between gap-4 equipment-reveal">
           <div>
             <span className="text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-primary">
               Exercise library

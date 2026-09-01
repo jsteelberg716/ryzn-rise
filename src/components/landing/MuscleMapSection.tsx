@@ -35,7 +35,8 @@ export const MUSCLE_PATHS = [
 // the visitor picks (orange-theme visitors still see green = good).
 const COLOR_GRAY = "rgba(50,50,58,0.35)";
 const COLOR_BLUE = "rgba(69,183,209,0.75)";
-const COLOR_GREEN = "rgba(34,197,94,0.85)";
+/* "Trained" tier follows the visitor's theme accent (was fixed emerald). */
+const COLOR_GREEN = "hsl(var(--primary) / 0.85)";
 const COLOR_RED = "rgba(255,107,107,0.9)";
 
 const legend = [

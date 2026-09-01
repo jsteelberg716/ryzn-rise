@@ -699,7 +699,9 @@ const Coaches = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-bg-primary text-foreground">
+    /* Lifted from the site's near-black to #17171c per Jack 2026-09-01
+       ("lighten up the background") — section grades below match it. */
+    <div className="min-h-screen bg-[#17171c] text-foreground">
       {/* Shared subpage nav — consistent across Scan / Coaches / Reviews
           so every page stays reachable from every other page. */}
       <SubpageNav current="coaches" cta={{ label: 'BECOME A COACH', href: contactHref }} />
@@ -717,7 +719,7 @@ const Coaches = () => {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to top, rgba(8,8,12,0.96) 0%, rgba(8,8,12,0.55) 45%, rgba(8,8,12,0.35) 100%)',
+              'linear-gradient(to top, rgba(23,23,28,0.96) 0%, rgba(23,23,28,0.5) 45%, rgba(23,23,28,0.3) 100%)',
           }}
         />
         <div
@@ -779,14 +781,14 @@ const Coaches = () => {
       </section>
 
       {/* Verified-log wire — broadcast ticker rolling live proof. */}
-      <div className="relative border-y border-white/[0.06] bg-[rgba(8,8,14,0.85)] overflow-hidden py-3.5 select-none">
+      <div className="relative border-y border-white/[0.06] bg-[rgba(23,23,28,0.85)] overflow-hidden py-3.5 select-none">
         <div
           className="absolute inset-y-0 left-0 w-24 z-10 pointer-events-none"
-          style={{ background: 'linear-gradient(to right, hsl(var(--bg-primary)), transparent)' }}
+          style={{ background: 'linear-gradient(to right, #17171c, transparent)' }}
         />
         <div
           className="absolute inset-y-0 right-0 w-24 z-10 pointer-events-none"
-          style={{ background: 'linear-gradient(to left, hsl(var(--bg-primary)), transparent)' }}
+          style={{ background: 'linear-gradient(to left, #17171c, transparent)' }}
         />
         <motion.div
           className="flex whitespace-nowrap w-max"
@@ -874,7 +876,7 @@ const Coaches = () => {
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
-                        'linear-gradient(to top, rgba(8,8,12,0.45) 0%, transparent 45%)',
+                        'linear-gradient(to top, rgba(23,23,28,0.45) 0%, transparent 45%)',
                       boxShadow: 'inset 0 0 0 1px hsl(var(--primary) / 0.15)',
                       borderRadius: '24px',
                     }}
@@ -1010,7 +1012,7 @@ const Coaches = () => {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to bottom, rgba(8,8,12,0.97) 0%, rgba(8,8,12,0.72) 50%, rgba(8,8,12,0.95) 100%)',
+              'linear-gradient(to bottom, rgba(23,23,28,0.97) 0%, rgba(23,23,28,0.72) 50%, rgba(23,23,28,0.95) 100%)',
           }}
         />
         <motion.div

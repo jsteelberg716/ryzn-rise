@@ -19,7 +19,10 @@ import { RealMuscleMap, getColor } from '@/components/landing/MuscleMapSection';
 // draggable scrollbar on the right edge.
 // ---------------------------------------------------------------------------
 
-const BLUE = '#0A84FF';
+/* The phone's accent tracks the visitor's theme (was iOS system blue) —
+   Jack 2026-09-01: "contents on the example phone match the selected
+   theme". Macro trio / red rings stay semantic app colors. */
+const BLUE = 'hsl(var(--primary))';
 const APP_BG = '#0D0D0F';
 const CARD_BG = 'rgba(255,255,255,0.04)';
 const CARD_BORDER = 'rgba(255,255,255,0.06)';
@@ -379,7 +382,6 @@ const CoachDashboardPreview = () => {
                     style={{
                       background: on ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.02)',
                       borderColor: on ? 'hsl(var(--primary) / 0.45)' : 'rgba(255,255,255,0.06)',
-                      boxShadow: on ? '0 12px 34px -12px hsl(var(--primary) / 0.45)' : 'none',
                     }}
                   >
                     <span
@@ -630,7 +632,7 @@ const CoachDashboardPreview = () => {
                                       initial={false}
                                       animate={{ height: `${(v / mx) * 100}%` }}
                                       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                                      style={{ background: i === l.trend.length - 1 ? BLUE : `${BLUE}55` }}
+                                      style={{ background: i === l.trend.length - 1 ? BLUE : 'hsl(var(--primary) / 0.33)' }}
                                     />
                                   );
                                 })}

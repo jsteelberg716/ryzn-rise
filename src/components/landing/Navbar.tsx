@@ -50,15 +50,18 @@ const Navbar = () => {
             : 'bg-transparent border border-transparent shadow-none'
         }`}
       >
-        <a href="#" className="flex items-center">
+        <a href="/" className="flex items-center">
           <RyznWordLogo height={28} />
         </a>
 
         <div className="hidden md:flex items-center gap-8">
+          {/* Rooted at /# so they work from ANY page (library, coaches…):
+              off-home they navigate to the homepage and scroll to the
+              section; on the homepage the browser just scrolls. */}
           {hashLinks.map((link) => (
             <a
               key={link}
-              href={`#${link.toLowerCase().replace(/\s/g, '-')}`}
+              href={`/#${link.toLowerCase().replace(/\s/g, '-')}`}
               className="text-muted-foreground text-[0.875rem] font-medium tracking-wide hover:text-foreground transition-colors duration-200 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
             >
               {link}
@@ -104,7 +107,7 @@ const Navbar = () => {
             {hashLinks.map((link, i) => (
               <motion.a
                 key={link}
-                href={`#${link.toLowerCase().replace(/\s/g, '-')}`}
+                href={`/#${link.toLowerCase().replace(/\s/g, '-')}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1, ease: EASING.smooth }}
