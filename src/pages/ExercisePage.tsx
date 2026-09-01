@@ -77,7 +77,7 @@ const ExercisePage = () => {
           {ex.videoUrl ? (
             <div className="glass-card overflow-hidden rounded-2xl">
               <video
-                className="aspect-video w-full object-cover"
+                className="aspect-video w-full bg-[#EFEFF1] object-contain"
                 style={{ filter: CLIP_FILTER }}
                 src={ex.videoUrl}
                 poster={ex.posterUrl}
@@ -119,7 +119,7 @@ const ExercisePage = () => {
         <section className="mt-8 equipment-reveal" style={revealStyle(3)}>
           <SectionLabel>Muscles worked</SectionLabel>
           {ex.videoUrl && (
-            <div className="glass-card mt-4 rounded-2xl px-4 pb-4 pt-6">
+            <div className="mt-4">
               <EquipmentMuscleMap muscles={ex.muscles} />
             </div>
           )}

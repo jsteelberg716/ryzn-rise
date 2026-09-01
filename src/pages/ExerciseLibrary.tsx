@@ -36,7 +36,7 @@ const GalleryVideo = ({ src, poster, className }: { src: string; poster: string;
   return (
     <video
       ref={ref}
-      className={className ?? "aspect-video w-full object-cover"}
+      className={className ?? "aspect-video w-full bg-[#EFEFF1] object-contain"}
       style={{ filter: CLIP_FILTER }}
       src={src}
       poster={poster}
@@ -49,7 +49,7 @@ const GalleryVideo = ({ src, poster, className }: { src: string; poster: string;
 };
 
 const Detail = ({ ex }: { ex: AppExercise }) => (
-  <div className="glass-card relative rounded-2xl p-5 md:p-8">
+  <div className="relative p-5 md:p-8">
     <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
       {/* Left: words */}
       <div>
@@ -101,7 +101,7 @@ const Detail = ({ ex }: { ex: AppExercise }) => (
           <GalleryVideo key={ex.videoUrl} src={ex.videoUrl} poster={ex.posterUrl} />
         </div>
         {ex.muscles.length > 0 && (
-          <div className="rounded-xl border border-white/5 bg-black/20 px-4 pb-3 pt-5">
+          <div className="px-2 pt-3">
             <EquipmentMuscleMap muscles={ex.muscles} />
           </div>
         )}
@@ -290,11 +290,11 @@ const ExerciseLibrary = () => {
       {/* Lightbox — the gallery stays exactly where you left it */}
       {selected && (
         <div
-          className="fixed inset-0 z-[1100] overflow-y-auto bg-black/75 p-4 pt-10 backdrop-blur-sm md:flex md:items-center md:justify-center md:pt-4"
+          className="fixed inset-0 z-[1100] overflow-y-auto bg-black/35 p-4 pt-10 md:flex md:items-center md:justify-center md:pt-4"
           onClick={() => setSlug(null)}
         >
           <div
-            className="mx-auto w-full max-w-4xl rounded-2xl bg-[#101014] equipment-reveal"
+            className="liquid-glass mx-auto w-full max-w-4xl rounded-2xl equipment-reveal"
             onClick={(e) => e.stopPropagation()}
           >
             <Detail ex={selected} />

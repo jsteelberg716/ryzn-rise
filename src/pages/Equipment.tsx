@@ -52,7 +52,7 @@ const DemoSlot = ({ content }: { content: ExerciseContent }) => {
       <div className="glass-card overflow-hidden rounded-2xl">
         <video
           key={content.videoUrl}
-          className="aspect-video w-full object-cover"
+          className="aspect-video w-full bg-[#EFEFF1] object-contain"
           style={{ filter: CLIP_FILTER }}
           src={content.videoUrl}
           poster={content.posterUrl}
