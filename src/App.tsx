@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -34,26 +34,9 @@ const queryClient = new QueryClient();
 // Blank dark screen while a lazy route chunk loads — avoids a white flash.
 const RouteFallback = () => <div className="min-h-screen bg-background" />;
 
-/// True when the current device is a phone (not tablet). Used to
-/// auto-redirect `/` visitors to `/mobile` so the 99 % of users on
-/// phones land on the layout designed for them. UA sniffing is the
-/// right tool here — viewport-width media queries would also
-/// redirect desktop browsers in narrow windows, which is wrong.
-const isMobileUA = (): boolean => {
-  if (typeof navigator === 'undefined') return false;
-  return /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-};
-
-/// Renders the desktop landing on `/` for desktop devices, but
-/// redirects phones to `/mobile`. iPads stay on desktop — the
-/// landing was designed at 1200px max-width and reads fine at
-/// tablet sizes.
-const RootRoute = () => {
-  if (isMobileUA()) {
-    return <Navigate to="/mobile" replace />;
-  }
-  return <Index />;
-};
+/// Everyone gets the main landing now — the separate /mobile page is
+/// outdated and retired from the redirect (route kept for direct visits).
+const RootRoute = () => <Index />;
 
 const App = () => {
   useLenis();

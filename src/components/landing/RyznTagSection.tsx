@@ -38,7 +38,7 @@ const RyznTagSection = () => {
   ];
 
   return (
-    <section className="relative bg-card pt-16 lg:pt-20 pb-20 lg:pb-28 section-glow section-inset">
+    <section id="ryzn-tag" className="relative bg-card pt-16 lg:pt-20 pb-20 lg:pb-28 section-glow section-inset">
       <motion.div
         className="max-w-[1200px] mx-auto px-6 text-center"
         variants={staggerContainer}

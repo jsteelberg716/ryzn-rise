@@ -23,7 +23,7 @@ const hashLinks = ['Features', 'How It Works', 'Pricing', 'FAQ'];
 // the browser does a full page load and hits the static file.
 const routeLinks = [
   { label: 'Exercises',   to: '/exercises', external: false },
-  { label: 'Scan',        to: '/scan/',   external: true },
+  { label: 'Scan',        to: '/#ryzn-tag', external: true },
   { label: 'For Coaches', to: '/coaches', external: false },
   { label: 'Reviews',     to: '/reviews', external: false },
 ];
