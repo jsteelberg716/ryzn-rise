@@ -5,13 +5,15 @@ import RyznIconLogo from '@/components/RyznIconLogo';
 const FinalCTA = () => {
   return (
     <section className="relative py-32 lg:py-40 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(160deg, hsl(240 33% 4%) 0%, hsl(145 30% 6%) 50%, hsl(240 33% 4%) 100%)' }} />
-      <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 70% 50% at 50% 50%, rgba(34, 197, 94,0.15) 0%, transparent 70%)' }} />
+      {/* Background — neutral dark base (no fixed-green tint); the accent
+          color comes only from the theme-driven radial glow below, so it
+          stays correct across every picked theme. */}
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(160deg, hsl(240 33% 4%) 0%, hsl(240 20% 6%) 50%, hsl(240 33% 4%) 100%)' }} />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 70% 50% at 50% 50%, hsl(var(--primary) / 0.15) 0%, transparent 70%)' }} />
       
       {/* Grid pattern */}
       <div className="absolute inset-0 pointer-events-none" style={{
-        backgroundImage: 'linear-gradient(rgba(34, 197, 94,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 197, 94,0.03) 1px, transparent 1px)',
+        backgroundImage: 'linear-gradient(hsl(var(--primary) / 0.03) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary) / 0.03) 1px, transparent 1px)',
         backgroundSize: '60px 60px',
         maskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, black 0%, transparent 70%)',
         WebkitMaskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, black 0%, transparent 70%)',
@@ -39,8 +41,8 @@ const FinalCTA = () => {
         </motion.h2>
 
         <motion.p variants={fadeUpVariant} className="mt-6 text-muted-foreground text-lg leading-relaxed">
-          3 days. Full access. No credit card.<br />
-          Try RYZN and see what training with intelligence feels like.
+          The fitness app built for iPhone, not ported to it.<br />
+          Train with intelligence — starting today.
         </motion.p>
 
         <motion.div variants={fadeUpVariant} className="mt-8 flex flex-wrap justify-center gap-4">
@@ -62,7 +64,7 @@ const FinalCTA = () => {
         </motion.div>
 
         <motion.p variants={fadeUpVariant} className="mt-8 text-muted-foreground/50 text-xs">
-          Available for iPhone · iOS 15.0+ · Free to download · $6.99/month after trial
+          Available for iPhone · iOS 15.0+ · 3-day free trial · $10/month · Cancel anytime
         </motion.p>
       </motion.div>
     </section>

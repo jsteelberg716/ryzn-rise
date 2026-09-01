@@ -1,7 +1,8 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { ChevronDown, PawPrint } from 'lucide-react';
-import { staggerContainer, wordReveal, EASING, DURATION } from '@/lib/animations';
+import { staggerContainer, wordReveal, fadeUpVariant, EASING, DURATION } from '@/lib/animations';
+import ChooseYourTheme from '@/components/landing/ChooseYourTheme';
 import PhoneMockup from './PhoneMockup';
 import { useIsWildcats } from '@/hooks/useIsWildcats';
 
@@ -24,11 +25,22 @@ const Hero = () => {
   const phoneOpacity = useTransform(scrollYProgress, [0, 0.7, 1], [1, 1, 0]);
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen pt-[120px] pb-20 overflow-hidden bg-background scanlines">
+    <section
+      ref={sectionRef}
+      className="relative min-h-screen flex items-center pt-28 pb-24 bg-background scanlines"
+      style={{
+        // overflow: clip + a wide clip-margin so the cta-pulse rings,
+        // box-shadow glow, and other off-bounds visuals aren't sliced
+        // by the section's clipping rect. Plain overflow-hidden /
+        // -x-clip without a margin chops them at the exact edge.
+        overflow: 'clip',
+        overflowClipMargin: '120px',
+      }}
+    >
       <div className="hero-background" />
       <div className="hero-grid" />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-6 flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-6 flex flex-col lg:flex-row items-center gap-12 lg:gap-12">
         {/* Left - Copy */}
         <motion.div
           className="flex-1 max-w-xl"
@@ -55,7 +67,7 @@ const Hero = () => {
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                 </span>
                 <span className="text-xs font-medium tracking-widest uppercase text-muted-foreground">
-                  iOS App — 3 Days Free
+                  iOS App — Available Now
                 </span>
               </>
             )}
@@ -67,7 +79,7 @@ const Hero = () => {
               key={i}
               variants={wordReveal}
               className="font-extrabold leading-none tracking-[-0.04em]"
-              style={{ fontSize: 'clamp(3rem, 8vw, 6.5rem)' }}
+              style={{ fontSize: 'clamp(3.25rem, 8.5vw, 7.25rem)' }}
             >
               <span className="text-foreground">{line.text}</span>
               <span className="gradient-text">{line.highlight}</span>
@@ -95,17 +107,24 @@ const Hero = () => {
             )}
           </motion.p>
 
-          {/* CTA Group */}
-          <motion.div variants={wordReveal} className="mt-8 flex flex-wrap gap-4 items-start">
-            <div>
+          {/* CTA Group — Get RYZN on the left, See How It Works on
+              the right. `items-start` on the outer row + `items-start`
+              on each inner flex-col so the inline-block buttons keep
+              their natural width (otherwise flex's default
+              `align-items: stretch` makes them span the column,
+              pushing text off-center and pinching the rounded-pill
+              ends against the column edges). */}
+          <motion.div variants={fadeUpVariant} className="mt-8 flex flex-wrap gap-4 items-start">
+            <div className="flex flex-col items-start gap-3">
               <a
-                href="#pricing"
+                href={isWildcats ? '#pricing' : 'https://apps.apple.com/us/app/ryzn/id6761982333'}
+                {...(isWildcats ? {} : { target: '_blank', rel: 'noopener' })}
                 className="cta-primary cta-pulse inline-block px-8 py-4 rounded-pill bg-gradient-to-r from-primary to-accent-green text-foreground font-bold text-[1.0625rem]"
               >
-                {isWildcats ? 'Claim Your Free Account' : 'Start 3-Day Free Trial'}
+                {isWildcats ? 'Claim Your Free Account' : 'Get RYZN'}
               </a>
-              <p className="text-muted-foreground/60 text-xs mt-2 ml-1">
-                {isWildcats ? 'Verify with your .edu email. Free forever.' : 'No credit card. Cancel anytime.'}
+              <p className="text-muted-foreground/60 text-xs ml-1">
+                {isWildcats ? 'Verify with your .edu email. Free forever.' : '3-day free trial · $10/month · Cancel anytime'}
               </p>
             </div>
             <a
@@ -116,9 +135,26 @@ const Hero = () => {
             </a>
           </motion.div>
 
-          {/* App Store */}
-          <motion.div variants={wordReveal} className="mt-8 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <span>Coming soon to the <strong className="text-foreground">App Store</strong></span>
+          {/* App Store + Theme picker row — share a single horizontal
+              line so they're visually aligned. justify-between
+              anchors "Coming soon..." to the left edge and the
+              picker to the right edge of the column. */}
+          <motion.div
+            variants={wordReveal}
+            className="mt-8 flex flex-wrap items-center justify-between gap-6 text-sm text-muted-foreground"
+          >
+            <span>
+              Available now on the{' '}
+              <a
+                href="https://apps.apple.com/us/app/ryzn/id6761982333"
+                target="_blank"
+                rel="noopener"
+                className="text-foreground font-bold hover:text-primary transition-colors"
+              >
+                App Store
+              </a>
+            </span>
+            <ChooseYourTheme />
           </motion.div>
         </motion.div>
 
@@ -131,7 +167,7 @@ const Hero = () => {
             <div
               className="absolute -inset-[40px] -z-10 blur-[40px]"
               style={{
-                background: 'radial-gradient(ellipse 60% 70% at 50% 60%, rgba(34, 197, 94,0.25) 0%, rgba(69,183,209,0.1) 40%, transparent 70%)',
+                background: 'radial-gradient(ellipse 60% 70% at 50% 60%, hsl(var(--primary) / 0.25) 0%, rgba(69,183,209,0.1) 40%, transparent 70%)',
               }}
             />
             <PhoneMockup />

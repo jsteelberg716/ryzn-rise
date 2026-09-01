@@ -1,6 +1,14 @@
 {
   "rewrites": [
     { "source": "/t/:code", "destination": "/api/tag?code=:code" },
-    { "source": "/(.*)", "destination": "/" }
+    { "source": "/((?!scan|api|\\.well-known).*)", "destination": "/" }
+  ],
+  "headers": [
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" }
+      ]
+    }
   ]
 }
