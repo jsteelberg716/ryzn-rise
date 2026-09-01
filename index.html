@@ -7,7 +7,7 @@
     <script>
       // iOS Smart App Banner on exercise/equipment pages only (the pages
       // NFC tags land on). Must exist at parse time, hence document.write.
-      if (/^/(exercise|equipment)//.test(location.pathname))
+      if (/^\/(exercise|equipment)\//.test(location.pathname))
         document.write('<meta name="apple-itunes-app" content="app-id=6761982333">');
     </script>
     <!-- Full icon set. Google's favicon crawler prefers a multiple-of-48px
