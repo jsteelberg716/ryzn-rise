@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, X } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/landing/Navbar";
 import EquipmentMuscleMap from "@/components/equipment/EquipmentMuscleMap";
 import { APP_EXERCISES, APP_GROUPS, type AppExercise } from "@/data/appExercises";
@@ -48,15 +48,8 @@ const GalleryVideo = ({ src, poster, className }: { src: string; poster: string;
   );
 };
 
-const Detail = ({ ex, onClose }: { ex: AppExercise; onClose: () => void }) => (
+const Detail = ({ ex }: { ex: AppExercise }) => (
   <div className="glass-card relative rounded-2xl p-5 md:p-8">
-    <button
-      onClick={onClose}
-      aria-label="Close"
-      className="absolute right-4 top-4 rounded-full border border-white/10 p-1.5 text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
-    >
-      <X size={16} />
-    </button>
     <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
       {/* Left: words */}
       <div>
@@ -64,7 +57,7 @@ const Detail = ({ ex, onClose }: { ex: AppExercise; onClose: () => void }) => (
           {ex.equipment} · {DIFF_LABEL[ex.difficulty] ?? ex.difficulty}
           {ex.isTimer && " · timed hold"}
         </p>
-        <h2 className="mt-1 pr-8 text-3xl font-bold md:text-4xl">{ex.name}</h2>
+        <h2 className="mt-1 text-3xl font-bold md:text-4xl">{ex.name}</h2>
         <p className="mt-2 text-muted-foreground">{ex.tagline}</p>
 
         <p className="mt-5 text-sm text-muted-foreground">
@@ -304,7 +297,7 @@ const ExerciseLibrary = () => {
             className="mx-auto w-full max-w-4xl rounded-2xl bg-[#101014] equipment-reveal"
             onClick={(e) => e.stopPropagation()}
           >
-            <Detail ex={selected} onClose={() => setSlug(null)} />
+            <Detail ex={selected} />
           </div>
         </div>
       )}
