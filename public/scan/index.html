@@ -7,7 +7,6 @@
     <meta name="description" content="RYZN — tap a tag, see the exercise.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="theme-color" content="#0c0d10">
-    <meta name="apple-itunes-app" content="app-id=6761982333">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -24,6 +23,8 @@
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { background: var(--bg); color: var(--fg); min-height: 100vh; overflow-x: clip; }
+        body { overflow-y: hidden; } /* boot + fallback fit the viewport — no scrollbar */
+        body.gallery-active { overflow-y: auto; }
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
         a { color: inherit; text-decoration: none; }
 

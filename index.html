@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#1d1d20" />
+    <script>
+      // iOS Smart App Banner on exercise/equipment pages only (the pages
+      // NFC tags land on). Must exist at parse time, hence document.write.
+      if (/^/(exercise|equipment)//.test(location.pathname))
+        document.write('<meta name="apple-itunes-app" content="app-id=6761982333">');
+    </script>
     <!-- Full icon set. Google's favicon crawler prefers a multiple-of-48px
          PNG declared explicitly; the svg alone left it falling back to a
          stale cached icon in search results. -->
