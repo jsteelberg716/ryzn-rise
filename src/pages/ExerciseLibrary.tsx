@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import RyznWordLogo from "@/components/RyznWordLogo";
+import { ArrowLeft } from "lucide-react";
+import Navbar from "@/components/landing/Navbar";
 import EquipmentMuscleMap from "@/components/equipment/EquipmentMuscleMap";
 import {
   ALL_EXERCISES,
@@ -11,27 +12,16 @@ import {
   type MuscleGroup,
 } from "@/data/equipment";
 
-// Public Exercise Library — browse every movement RYZN knows, see how it
-// works, and preview it in your color. Desktop gets master–detail; phones
-// get the stacked tap-through flow.
+// Public Exercise Library — a section of the main site: same navbar, same
+// theme, a back button home. Desktop gets master–detail; phones get the
+// stacked tap-through flow. Everything stays brand green.
 
 const APP_STORE_URL = "https://apps.apple.com/us/app/ryzn/id6761982333";
 
-/* MoveKit clips highlight in red; one hue-rotate turns that highlight into
-   the user's chosen color (grays are untouched). Same accents the app offers. */
-const ACCENTS: { name: string; hex: string; rotate: number }[] = [
-  { name: "Green", hex: "#22C55E", rotate: 120 },
-  { name: "Teal", hex: "#4ECDC4", rotate: 175 },
-  { name: "Blue", hex: "#45B7D1", rotate: 190 },
-  { name: "Purple", hex: "#A855F7", rotate: 270 },
-  { name: "Pink", hex: "#EC4899", rotate: 330 },
-  { name: "Red", hex: "#FF6B6B", rotate: 0 },
-  { name: "Yellow", hex: "#EAB308", rotate: 45 },
-];
+/* MoveKit clips highlight in red; this maps the highlight to brand green. */
+const CLIP_FILTER = "hue-rotate(120deg)";
 
-const ACCENT_KEY = "ryzn-library-accent";
-
-const Detail = ({ ex, accent, rotate }: { ex: LibraryExercise; accent: string; rotate: number }) => (
+const Detail = ({ ex }: { ex: LibraryExercise }) => (
   <div className="glass-card rounded-2xl p-5 md:p-6">
     {ex.equipmentName !== ex.name && (
       <p className="text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">
@@ -46,7 +36,7 @@ const Detail = ({ ex, accent, rotate }: { ex: LibraryExercise; accent: string; r
         <video
           key={ex.videoUrl}
           className="aspect-video w-full object-cover"
-          style={{ filter: `hue-rotate(${rotate}deg)` }}
+          style={{ filter: CLIP_FILTER }}
           src={ex.videoUrl}
           poster={ex.posterUrl}
           muted
@@ -56,7 +46,7 @@ const Detail = ({ ex, accent, rotate }: { ex: LibraryExercise; accent: string; r
         />
       ) : (
         <div className="relative bg-black/20 px-4 pb-3 pt-5">
-          <EquipmentMuscleMap muscles={ex.muscles} accent={accent} />
+          <EquipmentMuscleMap muscles={ex.muscles} />
         </div>
       )}
     </div>
@@ -65,11 +55,10 @@ const Detail = ({ ex, accent, rotate }: { ex: LibraryExercise; accent: string; r
       {ex.muscles.map(({ muscle, role }) => (
         <span
           key={muscle}
-          className="rounded-full px-3 py-1 text-xs font-semibold"
-          style={
+          className={
             role === "primary"
-              ? { backgroundColor: accent, color: "#000" }
-              : { border: `1px solid ${accent}40`, color: "hsl(var(--muted-foreground))" }
+              ? "rounded-full bg-primary px-3 py-1 text-xs font-semibold text-black"
+              : "rounded-full border border-primary/25 px-3 py-1 text-xs font-medium text-muted-foreground"
           }
         >
           {MUSCLE_LABELS[muscle] ?? muscle}
@@ -83,10 +72,7 @@ const Detail = ({ ex, accent, rotate }: { ex: LibraryExercise; accent: string; r
     <ol className="mt-3 space-y-2">
       {ex.steps.map((s, i) => (
         <li key={i} className="flex items-start gap-3 text-sm">
-          <span
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold"
-            style={{ backgroundColor: `${accent}26`, color: accent }}
-          >
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">
             {i + 1}
           </span>
           <span className="pt-0.5">{s}</span>
@@ -96,14 +82,13 @@ const Detail = ({ ex, accent, rotate }: { ex: LibraryExercise; accent: string; r
 
     <div className="mt-5 border-t border-white/5 pt-4">
       <p className="text-sm text-muted-foreground">
-        Track it in RYZN — watch these muscles light up in your color.
+        Track it in RYZN — watch these muscles light up.
       </p>
       <a
         href={APP_STORE_URL}
         target="_blank"
         rel="noreferrer"
-        className="cta-primary mt-3 inline-block rounded-lg px-5 py-2.5 text-sm font-semibold text-black"
-        style={{ backgroundColor: accent }}
+        className="cta-primary mt-3 inline-block rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-black"
       >
         Get RYZN on the App Store
       </a>
@@ -115,27 +100,10 @@ const ExerciseLibrary = () => {
   const [search, setSearch] = useSearchParams();
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<MuscleGroup | "all">("all");
-  const [accentIdx, setAccentIdx] = useState(() => {
-    try {
-      const stored = Number(localStorage.getItem(ACCENT_KEY));
-      return Number.isInteger(stored) && stored >= 0 && stored < ACCENTS.length ? stored : 0;
-    } catch {
-      return 0;
-    }
-  });
-  const accent = ACCENTS[accentIdx];
 
   useEffect(() => {
     document.title = "Exercise Library | RYZN";
   }, []);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(ACCENT_KEY, String(accentIdx));
-    } catch {
-      /* fine */
-    }
-  }, [accentIdx]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -161,22 +129,18 @@ const ExerciseLibrary = () => {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-6">
-        <Link to="/" aria-label="RYZN home" className="-m-2 p-2">
-          <RyznWordLogo height={28} />
-        </Link>
-        <a
-          href={APP_STORE_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="rounded-full border border-primary/25 px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
-        >
-          Get the app
-        </a>
-      </header>
+      <Navbar />
 
-      <div className="mx-auto max-w-6xl px-6 pb-20 pt-10">
-        <div className="equipment-reveal">
+      <div className="mx-auto max-w-6xl px-6 pb-20 pt-24">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ArrowLeft size={16} />
+          Back to RYZN
+        </Link>
+
+        <div className="mt-4 equipment-reveal">
           <span className="text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-primary">
             Exercise library
           </span>
@@ -185,25 +149,8 @@ const ExerciseLibrary = () => {
           </h1>
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
             {ALL_EXERCISES.length} exercises RYZN can track — how to do them, and exactly what they
-            work. Pick your color, it follows you into the app.
+            work.
           </p>
-        </div>
-
-        {/* Color picker */}
-        <div className="mt-6 flex items-center gap-2.5 equipment-reveal">
-          {ACCENTS.map((a, i) => (
-            <button
-              key={a.name}
-              aria-label={a.name}
-              title={a.name}
-              onClick={() => setAccentIdx(i)}
-              className="h-8 w-8 rounded-full transition-transform hover:scale-110"
-              style={{
-                backgroundColor: a.hex,
-                boxShadow: i === accentIdx ? `0 0 0 3px hsl(var(--background)), 0 0 0 5px ${a.hex}` : "none",
-              }}
-            />
-          ))}
         </div>
 
         {/* Filters */}
@@ -248,17 +195,13 @@ const ExerciseLibrary = () => {
                     <button
                       onClick={() => pick(ex.slug)}
                       className={`glass-card w-full rounded-xl px-4 py-3 text-left transition-colors ${
-                        active ? "border-primary/60" : ""
+                        active ? "!border-primary/60" : ""
                       }`}
-                      style={active ? { borderColor: `${accent.hex}99` } : undefined}
                     >
                       <span className="flex items-center justify-between gap-2">
                         <span className="font-semibold">{ex.name}</span>
                         {ex.videoUrl && (
-                          <span
-                            className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-black"
-                            style={{ backgroundColor: accent.hex }}
-                          >
+                          <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-black">
                             Demo
                           </span>
                         )}
@@ -280,8 +223,8 @@ const ExerciseLibrary = () => {
 
           <div className="order-1 lg:order-2">
             {selected && (
-              <div className="lg:sticky lg:top-6" key={selected.slug}>
-                <Detail ex={selected} accent={accent.hex} rotate={accent.rotate} />
+              <div className="lg:sticky lg:top-24" key={selected.slug}>
+                <Detail ex={selected} />
               </div>
             )}
           </div>
