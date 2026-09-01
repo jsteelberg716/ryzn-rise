@@ -22,9 +22,14 @@
             --border: hsla(0, 0%, 100%, 0.08);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html, body { background: var(--bg); color: var(--fg); min-height: 100vh; overflow-x: clip; }
-        body { overflow-y: hidden; } /* boot + fallback fit the viewport — no scrollbar */
-        body.gallery-active { overflow-y: auto; }
+        html, body { background: var(--bg); color: var(--fg); overflow-x: clip; }
+        /* Scroll lock must live on <html>: its overflow-x above blocks
+           body→viewport overflow propagation, so a body-level lock never
+           reaches the root scroller (the iOS scrollbar Jack saw). Boot +
+           fallback fit the viewport; only the gallery unlocks scrolling. */
+        html { height: 100%; overflow-y: hidden; }
+        body { min-height: 100%; }
+        html.gallery-active { height: auto; overflow-y: auto; }
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
         a { color: inherit; text-decoration: none; }
 
@@ -241,7 +246,10 @@
                 afterHold(function () {
                     document.getElementById('gal').innerHTML = html;
                     document.getElementById('boot').classList.add('gone');
+                    // body class drives .gal visibility; html class unlocks
+                    // the root scroller (see the scroll-lock CSS note).
                     document.body.classList.add('gallery-active');
+                    document.documentElement.classList.add('gallery-active');
                     window.scrollTo(0, 0);
                 });
             }

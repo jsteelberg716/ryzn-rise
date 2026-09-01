@@ -113,7 +113,10 @@ export type MusclePath = { id: string; d: string; region?: string };
 export const pathRegion = (p: MusclePath) => p.region ?? regionOf(p.id);
 
 const COLOR_NONE = "#454B59"; /* pre-blended: opaque so glass never bleeds through */
-export const DEFAULT_ACCENT = "#22C55E";
+
+/* Default accent tracks the live theme variable so maps retint the moment
+   the visitor picks a new site color — no re-render plumbing needed. */
+export const DEFAULT_ACCENT = "hsl(var(--primary))";
 
 const blendOnDark = (hex: string, alpha: number) => {
   // Pre-blend accent onto the dark panel base so fills stay fully opaque.
@@ -193,7 +196,11 @@ const EquipmentMuscleMap = ({
 }) => {
   const roles = new Map(muscles.map((m) => [m.muscle, m.role]));
   const primary = accent;
-  const secondary = blendOnDark(accent, 0.38);
+  /* Secondary stays opaque either way: hex accents pre-blend in JS; the
+     var()-based default blends in CSS so it can follow theme changes live. */
+  const secondary = accent.startsWith("#")
+    ? blendOnDark(accent, 0.38)
+    : `color-mix(in srgb, ${accent} 38%, rgb(42, 46, 56))`;
   return (
     <div>
       <div className="flex items-start justify-center gap-6 sm:gap-10">

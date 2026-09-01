@@ -175,7 +175,7 @@ const ChatBubble = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-6 right-6 z-[1500] w-[min(380px,calc(100vw-3rem))] h-[min(560px,calc(100vh-4rem))] rounded-[24px] glass-card border border-primary/10 flex flex-col overflow-hidden shadow-2xl shadow-black/50"
+            className="fixed bottom-6 right-6 z-[1500] w-[min(380px,calc(100vw-3rem))] h-[min(560px,calc(100vh-4rem))] rounded-[24px] bg-[rgba(16,16,20,0.92)] backdrop-blur-[24px] backdrop-saturate-[160%] border border-primary/15 flex flex-col overflow-hidden shadow-2xl shadow-black/50"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-primary/10">

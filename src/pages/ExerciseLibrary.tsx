@@ -9,7 +9,9 @@ import { APP_EXERCISES, APP_GROUPS, type AppExercise } from "@/data/appExercises
 // by muscle group, then equipment. Click a card to expand its guide.
 // Videos only play while on screen so 239 clips stay smooth.
 
-const CLIP_FILTER = "hue-rotate(120deg)";
+/* Retints the clips' red highlight to the visitor's theme accent —
+   --clip-rotate is set by the theme system (120deg = emerald default). */
+const CLIP_FILTER = "hue-rotate(var(--clip-rotate, 120deg))";
 
 const DIFF_LABEL: Record<string, string> = {
   beginner: "Beginner",
@@ -33,7 +35,10 @@ const GalleryVideo = ({ src, poster, className }: { src: string; poster: string;
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const cls = className ?? "aspect-video w-full bg-[#EFEFF1] object-contain";
+  /* rounded-t-xl on the media itself: iOS WebKit lets live <video> escape an
+     ancestor's border-radius clip, so cards intermittently showed square
+     corners once a clip went live while postered cards stayed rounded. */
+  const cls = className ?? "aspect-video w-full rounded-t-xl bg-[#EFEFF1] object-contain";
   return (
     <div ref={wrapRef}>
       {live ? (
@@ -113,7 +118,12 @@ const Detail = ({ ex }: { ex: AppExercise }) => (
       {/* Right: graphics */}
       <div className="order-first flex flex-col gap-4 lg:order-none lg:self-start">
         <div className="overflow-hidden rounded-xl border border-white/5">
-          <GalleryVideo key={ex.videoUrl} src={ex.videoUrl} poster={ex.posterUrl} />
+          <GalleryVideo
+            key={ex.videoUrl}
+            src={ex.videoUrl}
+            poster={ex.posterUrl}
+            className="aspect-video w-full rounded-xl bg-[#EFEFF1] object-contain"
+          />
         </div>
         {ex.muscles.length > 0 && (
           <div className="px-2 pt-3">
@@ -284,7 +294,7 @@ const ExerciseLibrary = () => {
                 key={ex.slug}
                 onClick={() => pick(ex.slug)}
                 style={{ contentVisibility: "auto", containIntrinsicSize: "auto 260px" } as React.CSSProperties}
-                className={`glass-card group overflow-hidden rounded-xl text-left transition-transform hover:-translate-y-1 ${
+                className={`glass-card group isolate overflow-hidden rounded-xl text-left transition-transform hover:-translate-y-1 ${
                   active ? "!border-primary/70" : ""
                 }`}
               >
@@ -306,9 +316,20 @@ const ExerciseLibrary = () => {
       {/* Lightbox — the gallery stays exactly where you left it */}
       {selected && (
         <div
-          className="fixed inset-0 z-[1100] overflow-y-auto bg-black/35 p-4 pt-10 md:flex md:items-center md:justify-center md:pt-4"
+          className="fixed inset-0 z-[1100] overflow-y-auto bg-black/35 p-4 pt-14 md:flex md:items-center md:justify-center md:pt-4"
           onClick={() => setSlug(null)}
         >
+          {/* Mobile-only close — the card fills most of the phone screen, so
+              "tap outside" barely exists there. Desktop keeps click-off/Esc. */}
+          <button
+            onClick={() => setSlug(null)}
+            aria-label="Close"
+            className="fixed right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-md md:hidden"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" />
+            </svg>
+          </button>
           <div
             className="liquid-glass mx-auto w-full max-w-4xl rounded-2xl equipment-reveal"
             onClick={(e) => e.stopPropagation()}

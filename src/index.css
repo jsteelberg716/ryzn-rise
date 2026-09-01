@@ -19,6 +19,9 @@
     /* RYZN red — canonical accent hsl(var(--primary)) */
     --primary: 145 72% 50%;
     --primary-foreground: 0 0% 100%;
+    /* Exercise-clip hue rotation: red source → accent hue (145 - 25).
+       The theme scripts recompute this per accent; see src/lib/themes.ts. */
+    --clip-rotate: 120deg;
 
     --secondary: 240 5% 14%;
     --secondary-foreground: 0 0% 100%;

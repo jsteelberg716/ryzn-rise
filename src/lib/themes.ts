@@ -55,6 +55,11 @@ export const applyTheme = (key: ThemeKey) => {
   root.style.setProperty('--accent', theme.hsl);
   root.style.setProperty('--accent-green', theme.hsl);
   root.style.setProperty('--ring', theme.hsl);
+  // Exercise clips are red-highlighted at the source; hue-rotating red
+  // (≈25 under the filter matrix) onto the accent hue keeps every
+  // animation tinted to the visitor's theme. Mirrors the no-flash
+  // script in index.html — keep the two in sync.
+  root.style.setProperty('--clip-rotate', `${parseInt(theme.hsl, 10) - 25}deg`);
 
   if (typeof window !== 'undefined') {
     window.localStorage.setItem(STORAGE_KEY, key);

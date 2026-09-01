@@ -11,7 +11,7 @@ import { getAppExercise } from "@/data/appExercises";
 // wants to wander into the site. Perf budget is gym cellular.
 
 const APP_STORE_URL = "https://apps.apple.com/us/app/ryzn/id6761982333";
-const CLIP_FILTER = "hue-rotate(120deg)";
+const CLIP_FILTER = "hue-rotate(var(--clip-rotate, 120deg))";
 
 const revealStyle = (i: number) =>
   ({ animationDelay: `${Math.min(i * 0.08, 0.5)}s` }) as React.CSSProperties;
@@ -79,7 +79,7 @@ const ExercisePage = () => {
             <div className="glass-card overflow-hidden rounded-2xl">
               <video
                 ref={(el) => { if (el) { el.muted = true; el.play().catch(() => {}); } }}
-                className="aspect-video w-full bg-[#EFEFF1] object-contain"
+                className="aspect-video w-full rounded-2xl bg-[#EFEFF1] object-contain"
                 style={{ filter: CLIP_FILTER }}
                 src={ex.videoUrl}
                 poster={ex.posterUrl}
