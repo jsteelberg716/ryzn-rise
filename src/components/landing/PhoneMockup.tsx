@@ -29,7 +29,9 @@ const MUSCLE_PATHS = [
 ];
 
 const GROUPS = [...new Set(MUSCLE_PATHS.map(m => m.group))];
-const COLOR_IDLE = "rgba(50,50,58,0.3)";
+/* Bright enough to read the silhouette at a glance (was rgba(50,50,58,0.3)
+   — nearly invisible on the dark screen) per Jack 2026-09-01. */
+const COLOR_IDLE = "rgba(116,123,140,0.55)";
 const COLOR_GLOW = "hsl(var(--primary) / 0.9)";
 const COLOR_HOVER = "hsl(var(--primary) / 1)";
 
@@ -148,7 +150,7 @@ const PhoneMockup = () => {
                     key={m.id}
                     d={m.d}
                     fill={getColor(m.group)}
-                    stroke="rgba(255,255,255,0.04)"
+                    stroke="rgba(255,255,255,0.14)"
                     strokeWidth="0.5"
                     style={{
                       transition: "fill 0.6s ease, filter 0.6s ease",
@@ -169,16 +171,9 @@ const PhoneMockup = () => {
               )}
             </div>
 
-            {/* Bottom bar */}
-            <div className="w-full px-6 pb-8">
-              <div className="w-full h-[3px] rounded-full overflow-hidden" style={{ background: 'linear-gradient(90deg, rgba(50,50,58,0.5), rgba(69,183,209,0.6), hsl(var(--primary) / 0.8), rgba(255,107,107,0.8))' }} />
-              <div className="flex justify-between mt-1">
-                <span className="text-white/20 text-[6px]">Resting</span>
-                <span className="text-white/20 text-[6px]">Warming Up</span>
-                <span className="text-white/20 text-[6px]">Optimal</span>
-                <span className="text-white/20 text-[6px]">Overworked</span>
-              </div>
-            </div>
+            {/* Bottom legend removed per Jack 2026-09-01 — the map
+                speaks for itself; spacer keeps the layout breathing. */}
+            <div className="w-full pb-10" />
           </div>
         </div>
       </div>
