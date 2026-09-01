@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import RyznWordLogo from "@/components/RyznWordLogo";
-import { ALL_EXERCISES, EQUIPMENT } from "@/data/equipment";
+import { EQUIPMENT } from "@/data/equipment";
+import { APP_EXERCISES } from "@/data/appExercises";
 
 /* Internal tool: mint tag codes for NFC writing, assign meaning at install
    time (this is the "stock gyms with unsorted tags" moment), and watch taps.
@@ -27,7 +28,7 @@ const DESTINATIONS = [
     value: `/equipment/${eq.slug}`,
     label: `${eq.name}${eq.exercises?.length ? ` (station · ${eq.exercises.length} exercises)` : " (machine)"}`,
   })),
-  ...ALL_EXERCISES.map((ex) => ({
+  ...APP_EXERCISES.map((ex) => ({
     value: `/exercise/${ex.slug}`,
     label: `${ex.name} — exercise page`,
   })),

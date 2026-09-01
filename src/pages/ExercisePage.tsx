@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import EquipmentMuscleMap from "@/components/equipment/EquipmentMuscleMap";
-import { ALL_EXERCISES, MUSCLE_LABELS, prettyGymName } from "@/data/equipment";
+import { MUSCLE_LABELS, prettyGymName } from "@/data/equipment";
+import { getAppExercise } from "@/data/appExercises";
 
 // The tag-tap landing for ONE exercise. Centerpiece = the animation, then
 // the explanation. No library chrome — just "Back to RYZN" for anyone who
@@ -24,7 +25,7 @@ const ExercisePage = () => {
   const { slug } = useParams();
   const [search] = useSearchParams();
   const gym = search.get("g");
-  const ex = ALL_EXERCISES.find((e) => e.slug === slug);
+  const ex = getAppExercise(slug);
 
   useEffect(() => {
     document.title = ex ? `${ex.name} | RYZN` : "RYZN";
