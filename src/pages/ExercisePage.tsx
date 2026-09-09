@@ -1,10 +1,10 @@
-import { useEffect } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import AppStoreBadge from "@/components/AppStoreBadge";
 import EquipmentMuscleMap from "@/components/equipment/EquipmentMuscleMap";
 import { MUSCLE_LABELS, prettyGymName } from "@/data/equipment";
-import { getAppExercise } from "@/data/appExercises";
+import { EXERCISE_REDIRECTS, LIMB_TOGGLES, getAppExercise } from "@/data/appExercises";
 
 // The tag-tap landing for ONE exercise. Centerpiece = the animation, then
 // the explanation. No library chrome — just "Back to RYZN" for anyone who
@@ -36,10 +36,33 @@ const ExercisePage = () => {
       ? backRaw
       : null;
 
+  /* Some exercises pair a 2-limb base with a separate 1-limb exercise in the
+     app. The base page gets a toggle that swaps the single-limb title +
+     animation in place — the guide below stays the base exercise's, and the
+     single-limb page still exists on its own. */
+  const toggle = ex ? LIMB_TOGGLES[ex.appId] : undefined;
+  const singleEx = toggle ? getAppExercise(toggle.singleId) : undefined;
+  const [singleLimb, setSingleLimb] = useState(false);
+
+  useEffect(() => setSingleLimb(false), [slug]);
+
   useEffect(() => {
-    document.title = ex ? `${ex.name} | RYZN` : "RYZN";
+    const active = singleLimb && singleEx ? singleEx : ex;
+    document.title = active ? `${active.name} | RYZN` : "RYZN";
+  }, [ex, singleEx, singleLimb]);
+
+  useEffect(() => {
     window.scrollTo(0, 0);
-  }, [ex]);
+  }, [slug]);
+
+  /* Ids retired from the app (e.g. pec_deck → machine_fly) serve their
+     replacement instead of "Exercise not found". vercel.json 308s these at
+     the edge too — this covers SPA navigation and local dev. */
+  const redirectTo = !ex && slug ? EXERCISE_REDIRECTS[slug] : undefined;
+  if (redirectTo) {
+    const qs = search.toString();
+    return <Navigate to={`/exercise/${redirectTo}${qs ? `?${qs}` : ""}`} replace />;
+  }
 
   if (!ex) {
     return (
@@ -56,6 +79,11 @@ const ExercisePage = () => {
       </main>
     );
   }
+
+  /* What the header + animation show right now (base or single-limb). */
+  const shown = singleLimb && singleEx ? singleEx : ex;
+  const [bothLabel, oneLabel] =
+    toggle?.limb === "arm" ? ["2 Arms", "1 Arm"] : ["2 Legs", "1 Leg"];
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -89,21 +117,54 @@ const ExercisePage = () => {
 
         {/* Name */}
         <h1 className="mt-5 text-4xl font-bold leading-tight md:text-5xl equipment-reveal">
-          {ex.name}
+          {shown.name}
         </h1>
 
         {/* Centerpiece: the animation (muscle map until its clip exists) */}
         <div className="mt-5 equipment-reveal" style={revealStyle(1)}>
-          {ex.videoUrl ? (
+          {toggle && singleEx && (
+            <div
+              className="mb-3 inline-flex items-center rounded-full border border-primary/25 p-1"
+              role="group"
+              aria-label="Switch between two-limb and single-limb versions"
+            >
+              <button
+                type="button"
+                aria-pressed={!singleLimb}
+                onClick={() => setSingleLimb(false)}
+                className={
+                  singleLimb
+                    ? "rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    : "rounded-full bg-primary px-3.5 py-1.5 text-sm font-semibold text-black"
+                }
+              >
+                {bothLabel}
+              </button>
+              <button
+                type="button"
+                aria-pressed={singleLimb}
+                onClick={() => setSingleLimb(true)}
+                className={
+                  singleLimb
+                    ? "rounded-full bg-primary px-3.5 py-1.5 text-sm font-semibold text-black"
+                    : "rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                }
+              >
+                {oneLabel}
+              </button>
+            </div>
+          )}
+          {shown.videoUrl ? (
             /* 40px (rounded-2xl) reads elegant at desktop width but swallows
                the corners of a ~360px phone video — step down to 24px there. */
             <div className="glass-card overflow-hidden rounded-xl md:rounded-2xl">
               <video
+                key={shown.videoUrl}
                 ref={(el) => { if (el) { el.muted = true; el.play().catch(() => {}); } }}
                 className="aspect-video w-full rounded-xl bg-[#EFEFF1] object-contain md:rounded-2xl"
                 style={{ filter: CLIP_FILTER }}
-                src={ex.videoUrl}
-                poster={ex.posterUrl}
+                src={shown.videoUrl}
+                poster={shown.posterUrl}
                 muted
                 autoPlay
                 loop

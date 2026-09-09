@@ -1,6 +1,10 @@
-# RYZN Exercise Links — final (239, rev 2 reconciled)
+# RYZN Exercise Links — final (238, rev 3)
 
 Generated 2026-08-31 against RYZN-Pairings-239.md rev 2. Join key = App ID.
+Rev 3 (2026-09-09): `pec_deck` removed — the app merged it into `machine_fly`
+(same machine, same clip). https://ryznrise.com/exercise/pec_deck now 308s to
+/exercise/machine_fly, so already-wired tags keep working; wire new tags to
+`machine_fly`.
 
 URLs use the STABLE App ID, so they survive exercise renames — wire tags and
 the app to these. (Name-based URLs like /exercise/barbell-bench-press also
@@ -9,7 +13,7 @@ resolve, but the id form is the permanent one.)
 - Gym co-branding: append ?g=curl-fitness
 - Every page: Back to RYZN, name, animation (matching the app clip exactly), guide
 
-## Chest (28)
+## Chest (27)
 
 | App ID | Exercise | Link |
 |---|---|---|
@@ -37,7 +41,6 @@ resolve, but the id form is the permanent one.)
 | `machine_dips` | Machine Dips | https://ryznrise.com/exercise/machine_dips |
 | `machine_fly` | Machine Fly | https://ryznrise.com/exercise/machine_fly |
 | `machine_incline_press` | Machine Incline Press | https://ryznrise.com/exercise/machine_incline_press |
-| `pec_deck` | Pec Deck | https://ryznrise.com/exercise/pec_deck |
 | `push_up` | Push-Up | https://ryznrise.com/exercise/push_up |
 | `smith_bench_press` | Smith Machine Bench Press | https://ryznrise.com/exercise/smith_bench_press |
 | `smith_incline_bench_press` | Smith Machine Incline Bench Press | https://ryznrise.com/exercise/smith_incline_bench_press |
@@ -445,7 +448,6 @@ outdoor_run = https://ryznrise.com/exercise/outdoor_run
 overhead_press = https://ryznrise.com/exercise/overhead_press
 overhead_tricep_extension = https://ryznrise.com/exercise/overhead_tricep_extension
 pallof_press = https://ryznrise.com/exercise/pallof_press
-pec_deck = https://ryznrise.com/exercise/pec_deck
 pendlay_row = https://ryznrise.com/exercise/pendlay_row
 pendulum_squat = https://ryznrise.com/exercise/pendulum_squat
 plank = https://ryznrise.com/exercise/plank

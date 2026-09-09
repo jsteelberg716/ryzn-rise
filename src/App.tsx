@@ -19,7 +19,7 @@ import NotFound from "./pages/NotFound.tsx";
 import ChatBubble from "./components/ChatBubble.tsx";
 
 // Exercise/tag system routes are lazy so a tag tap never downloads the
-// marketing bundle — each page + the 239-exercise dataset code-split.
+// marketing bundle — each page + the 238-exercise dataset code-split.
 const Equipment = lazy(() => import("./pages/Equipment.tsx"));
 const EquipmentIndex = lazy(() => import("./pages/EquipmentIndex.tsx"));
 const MuscleMapper = lazy(() => import("./pages/MuscleMapper.tsx"));

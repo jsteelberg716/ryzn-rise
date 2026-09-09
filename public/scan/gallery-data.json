@@ -360,12 +360,6 @@
   "equipment": "barbell"
  },
  {
-  "id": "pec_deck",
-  "name": "Pec Deck",
-  "muscleGroup": "chest",
-  "equipment": "machine"
- },
- {
   "id": "landmine_press",
   "name": "Landmine Press",
   "muscleGroup": "chest",

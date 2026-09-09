@@ -53,7 +53,7 @@ const ENTRIES: Entry[] = [
       'bench press', 'squat', 'deadlift', 'curl',
     ],
     reply:
-      "The Exercise Library has every one of the 239 movements RYZN tracks — each with a live animated demo, step-by-step setup, quick form cues, and front/back muscle maps showing exactly what it works. Filter by muscle group, then by equipment, or just search. It's free for anyone, no app needed — and it even matches whatever theme color you've picked on the site.",
+      "The Exercise Library has every one of the 238 movements RYZN tracks — each with a live animated demo, step-by-step setup, quick form cues, and front/back muscle maps showing exactly what it works. Filter by muscle group, then by equipment, or just search. It's free for anyone, no app needed — and it even matches whatever theme color you've picked on the site.",
     navigate: 'exercises',
   },
 

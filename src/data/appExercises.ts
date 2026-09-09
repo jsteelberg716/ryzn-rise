@@ -1,5 +1,9 @@
 // GENERATED from RYZN-Exercise-Library-239.md + content workflow.
 // Regenerate with scratchpad/gen-app-exercises.mjs — do not hand-edit rows.
+// 2026-09-09: pec_deck row removed by hand — the app merged it into
+// machine_fly (same machine, same clip), so the library is 238 now. If this
+// file is ever regenerated, drop pec_deck again. Hand-maintained exports
+// (EXERCISE_REDIRECTS, LIMB_TOGGLES) live below the generated array.
 import type { EquipmentMuscle } from "./equipment";
 
 export interface AppExercise {
@@ -944,40 +948,6 @@ export const APP_EXERCISES: AppExercise[] = [
       "Stop just short of locking your elbows"
     ],
     setupNote: "Seat height matters most; handles start at upper-chest level."
-  },
-  {
-    slug: "pec-deck",
-    appId: "pec_deck",
-    name: "Pec Deck",
-    group: "Chest",
-    equipment: "Machine",
-    difficulty: "beginner",
-    isTimer: false,
-    videoUrl: "/video/exercises/machine-pec-fly.mp4",
-    posterUrl: "/video/exercises/machine-pec-fly-poster.webp",
-    tagline: "A supported fly that teaches the chest squeeze",
-    muscles: [
-      {
-        muscle: "chest",
-        role: "primary"
-      },
-      {
-        muscle: "front-delts",
-        role: "secondary"
-      }
-    ],
-    steps: [
-      "Pick a light weight and set the seat so arms sit shoulder-level.",
-      "Sit back and place your forearms or hands on the pads.",
-      "Squeeze the pads together in front of your chest.",
-      "Let them open slowly until you feel a gentle stretch."
-    ],
-    mistakes: [
-      "Keep your back flat against the pad",
-      "Pause and squeeze when the pads meet",
-      "Resist the weight on the way back out"
-    ],
-    setupNote: "Your elbows should sit at shoulder height when seated."
   },
   {
     slug: "push-up",
@@ -9539,3 +9509,41 @@ export const APP_EXERCISES: AppExercise[] = [
 
 export const getAppExercise = (key: string | undefined): AppExercise | undefined =>
   APP_EXERCISES.find((e) => e.slug === key || e.appId === key);
+
+/* ------- Hand-maintained overlays — safe to edit, survives regeneration ------- */
+
+/** Exercises removed from the app → the page that replaces them. Old tags and
+ *  links keep working: vercel.json 308s the id form at the edge, and
+ *  ExercisePage consults this map for SPA navigation + local dev (where
+ *  vercel.json doesn't run). */
+export const EXERCISE_REDIRECTS: Record<string, string> = {
+  // Pec Deck and Machine Fly were the same machine + movement and shipped the
+  // exact same clip; the app kept Machine Fly.
+  pec_deck: "machine_fly",
+  "pec-deck": "machine_fly",
+};
+
+/** Two-limb base pages that offer a 1-limb / 2-limb toggle. The single-limb
+ *  exercise is separate in the app with its own page — the toggle just swaps
+ *  its title + animation in place on the base page. Keyed by base appId.
+ *  Hip Thrust + Machine Hip Thrust share one single-leg clip, and both glute
+ *  bridges share one — intentional. Dumbbell Row and Dumbbell Shoulder Press
+ *  deliberately get NO toggle: their one-arm versions are standalone
+ *  exercises. */
+export interface LimbToggle {
+  /** Picks the toggle labels: "2 Arms / 1 Arm" or "2 Legs / 1 Leg". */
+  limb: "arm" | "leg";
+  /** appId of the single-limb variant to swap in. */
+  singleId: string;
+}
+
+export const LIMB_TOGGLES: Record<string, LimbToggle> = {
+  landmine_press: { limb: "arm", singleId: "single_arm_landmine_press" },
+  cable_overhead_tricep: { limb: "arm", singleId: "single_arm_overhead_cable_ext" },
+  standing_calf_raise: { limb: "leg", singleId: "single_leg_calf_raise" },
+  bodyweight_glute_bridge: { limb: "leg", singleId: "single_leg_glute_bridge" },
+  glute_bridge: { limb: "leg", singleId: "single_leg_glute_bridge" }, // Barbell Glute Bridge
+  hip_thrust: { limb: "leg", singleId: "single_leg_hip_thrust" },
+  machine_hip_thrust: { limb: "leg", singleId: "single_leg_hip_thrust" },
+  romanian_deadlift: { limb: "leg", singleId: "single_leg_rdl" },
+};

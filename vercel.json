@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/exercise/pec_deck", "destination": "/exercise/machine_fly", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/t/:code", "destination": "/api/tag?code=:code" },
     { "source": "/((?!scan|api|\\.well-known).*)", "destination": "/" }

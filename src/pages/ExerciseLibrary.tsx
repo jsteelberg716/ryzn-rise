@@ -6,7 +6,7 @@ import { APP_EXERCISES, APP_GROUPS, type AppExercise } from "@/data/appExercises
 
 // Public Exercise Library — gallery of live-playing animations. Tabs filter
 // by muscle group, then equipment. Click a card to expand its guide.
-// Videos only play while on screen so 239 clips stay smooth.
+// Videos only play while on screen so 238 clips stay smooth.
 
 /* Retints the clips' red highlight to the visitor's theme accent —
    --clip-rotate is set by the theme system (120deg = emerald default). */
@@ -20,7 +20,7 @@ const DIFF_LABEL: Record<string, string> = {
 
 /* Cards are cheap poster images until they near the viewport, then upgrade
    to a playing video — and drop back to an image when they leave. Keeps the
-   live-decoder count ~a dozen instead of 239 (browsers cap media elements)
+   live-decoder count ~a dozen instead of 238 (browsers cap media elements)
    and cuts scroll jank. */
 const GalleryVideo = ({ src, poster, className }: { src: string; poster: string; className?: string }) => {
   const wrapRef = useRef<HTMLDivElement>(null);
