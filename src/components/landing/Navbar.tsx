@@ -15,9 +15,10 @@ const hashLinks = ['Features', 'How It Works', 'Pricing', 'FAQ'];
 // hidden for now (route still live at /reviews, just unlinked).
 // `external: true` = static file / hash target outside the React
 // Router table — must be a plain anchor so the browser full-loads it.
+// Order per Jack 2026-09-09: Exercises sits to the RIGHT of For Coaches.
 const routeLinks = [
-  { label: 'Exercises',   to: '/exercises', external: false },
   { label: 'For Coaches', to: '/coaches', external: false },
+  { label: 'Exercises',   to: '/exercises', external: false },
 ];
 
 const Navbar = () => {

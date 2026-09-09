@@ -24,8 +24,8 @@ type PageKey = 'coaches' | 'reviews' | 'scan' | 'exercises';
 // 2026-09-01). PageKey keeps 'reviews'/'scan' so existing pages'
 // `current` props stay valid — they just have no link to highlight.
 const routeLinks: { label: string; to: string; external: boolean; key: PageKey }[] = [
-  { label: 'Exercises', to: '/exercises', external: false, key: 'exercises' },
   { label: 'For Coaches', to: '/coaches', external: false, key: 'coaches' },
+  { label: 'Exercises', to: '/exercises', external: false, key: 'exercises' },
 ];
 
 interface SubpageNavProps {

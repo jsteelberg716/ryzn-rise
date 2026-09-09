@@ -45,15 +45,14 @@ const CalorieLoggingSection = () => {
             Take a picture. <span className="gradient-text">Speak the details.</span>
           </motion.h2>
 
+          {/* Feature pitch, not a tutorial — the app teaches the how
+              (trimmed per Jack 2026-09-09). */}
           <motion.p
             variants={fadeUpVariant}
             className="mt-6 text-muted-foreground leading-relaxed text-[1.0625rem]"
           >
-            Open the <strong className="text-foreground">Fuel</strong> tab, point the camera at
-            a plate, a drink, or a glass of water — RYZN reads what it sees. Then{' '}
-            <strong className="text-foreground">hold the mic</strong> and narrate what the camera
-            can&apos;t: <em>"no rice, extra chicken,"</em> <em>"cooked in butter,"</em>{' '}
-            <em>"half a pint."</em> Vision and voice fuse into one log, stacked against the
+            <strong className="text-foreground">Vision reads the plate; voice fills in what it
+            can&apos;t see.</strong> Every meal becomes one accurate log, stacked against the
             calories you actually burned in the gym.
           </motion.p>
 
@@ -62,9 +61,9 @@ const CalorieLoggingSection = () => {
             className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3"
           >
             {[
-              { icon: Camera,              title: 'Snap to log',    copy: 'One tap — AI IDs the plate and portion in under a second' },
-              { icon: Mic,                 title: 'Voice to refine', copy: 'Hold the mic — narrate ingredients, method, restaurant, tweaks', highlight: true },
-              { icon: List,                title: 'Meals memory',   copy: 'Re-log yesterday\u2019s lunch or your go-to shake in one tap' },
+              { icon: Camera,              title: 'Snap to log',    copy: 'AI IDs the plate and portions in under a second' },
+              { icon: Mic,                 title: 'Voice to refine', copy: 'Catches what cameras miss — ingredients, method, portions', highlight: true },
+              { icon: List,                title: 'Meals memory',   copy: 'Your regulars saved \u2014 go-to meals re-log in one tap' },
               { icon: Heart,               title: 'HR + digestion', copy: 'Live gastric + cardiac signal tightens accuracy further' },
             ].map((f) => (
               <div
@@ -116,10 +115,9 @@ const CalorieLoggingSection = () => {
                   Why voice changes everything
                 </div>
                 <p className="text-sm text-foreground/90 leading-relaxed">
-                  Cameras read what they see. They can&apos;t see that the rice is gone, that it
-                  was fried in butter, or that this is a 6 oz pour — not a 12. Held-mic voice input
-                  narrates the details every other app asks you to search, tag, or guess. That&apos;s
-                  the difference between an approximation and knowing your true energy balance.
+                  Cameras can&apos;t tell that the rice is gone, it was fried in butter, or the
+                  pour was 6 oz — not 12. Voice can. That&apos;s the difference between an
+                  approximation and your true energy balance.
                 </p>
               </div>
             </div>
