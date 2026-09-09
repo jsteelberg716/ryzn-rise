@@ -313,7 +313,7 @@ function Welcome({ onPick }: { onPick: (q: string) => void }) {
     <div className="space-y-4">
       <div className="rounded-[18px] glass-card border border-accent-green/20 p-4">
         <p className="text-sm text-foreground leading-relaxed">
-          Hey — I know the whole app inside out. Ask me anything about RYZN,
+          Hey! I know the whole app inside out. Ask me anything about RYZN,
           or pick one below to get going.
         </p>
       </div>

@@ -42,7 +42,7 @@ const FinalCTA = () => {
 
         <motion.p variants={fadeUpVariant} className="mt-6 text-muted-foreground text-lg leading-relaxed">
           The fitness app built for iPhone, not ported to it.<br />
-          Train with intelligence — starting today.
+          Train with intelligence, starting today.
         </motion.p>
 
         <motion.div variants={fadeUpVariant} className="mt-8 flex flex-wrap justify-center gap-4">

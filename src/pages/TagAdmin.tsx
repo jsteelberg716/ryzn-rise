@@ -30,7 +30,7 @@ const DESTINATIONS = [
   })),
   ...APP_EXERCISES.map((ex) => ({
     value: `/exercise/${ex.slug}`,
-    label: `${ex.name} — exercise page`,
+    label: `${ex.name}, exercise page`,
   })),
 ];
 
@@ -69,7 +69,7 @@ const TagAdmin = () => {
       if (!r.ok) throw new Error(r.status === 401 ? "Wrong key" : `HTTP ${r.status}`);
       setTags((await r.json()).tags);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not reach /api/tags-admin — deploy first?");
+      setError(e instanceof Error ? e.message : "Could not reach /api/tags-admin, deploy first?");
     }
   }, [key]);
 
@@ -141,7 +141,7 @@ const TagAdmin = () => {
         <h1 className="text-3xl font-bold">NFC tags</h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">
           Mint codes for writing, assign each tag when it goes on a machine, watch taps come in.
-          Codes carry no meaning until assigned — stock gyms with any tag from the box.
+          Codes carry no meaning until assigned, stock gyms with any tag from the box.
         </p>
 
         {/* Key + base URL */}
@@ -249,7 +249,7 @@ const TagAdmin = () => {
                 disabled={busy || !key || !code.trim()}
                 className="cta-primary rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-black disabled:opacity-40"
               >
-                Assign — live on next tap
+                Assign, live on next tap
               </button>
             </div>
           </div>
@@ -287,9 +287,9 @@ const TagAdmin = () => {
                         {t.status}
                       </span>
                     </td>
-                    <td className="py-2 pr-4">{t.label || t.dest || "—"}</td>
-                    <td className="py-2 pr-4">{t.gym || "—"}</td>
-                    <td className="py-2 pr-4">{t.note || "—"}</td>
+                    <td className="py-2 pr-4">{t.label || t.dest || "·"}</td>
+                    <td className="py-2 pr-4">{t.gym || "·"}</td>
+                    <td className="py-2 pr-4">{t.note || "·"}</td>
                     <td className="py-2 pr-4 text-right font-mono">{t.taps ?? 0}</td>
                     <td className="py-2 text-right">
                       <button

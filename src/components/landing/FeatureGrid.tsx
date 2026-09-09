@@ -43,7 +43,7 @@ const FeatureGrid = () => {
           Built for lifters who take training seriously.
         </motion.h2>
         <motion.p variants={fadeUpVariant} className="mt-4 text-muted-foreground mx-auto max-w-[580px] text-[1.0625rem]">
-          From your first session to your thousandth — every tool you need
+          From your first session to your thousandth, every tool you need
           is here, in one clean native iOS app.
         </motion.p>
       </motion.div>

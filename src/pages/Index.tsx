@@ -20,7 +20,7 @@ const Index = () => {
 
   /* Deep-link scrolling: /#faq etc. arrive as full page loads from other
      pages' nav (library, coaches), and the browser's native hash jump
-     fires before the sections exist — so nothing scrolls. Retry until the
+     fires before the sections exist, so nothing scrolls. Retry until the
      target mounts, then scroll through Lenis (its raf loop overrides
      native scrollTo every frame on desktop). */
   useEffect(() => {

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>RYZN tag — Tap to start workout</title>
+    <title>RYZN tag. Tap to start workout</title>
     <meta name="description" content="RyznTag: tap an NFC puck to instantly start a workout. Built into RYZN for iPhone.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="theme-color" content="#0c0d10">
@@ -194,7 +194,7 @@
         }
 
         /* ═══════════════════════════════════════════════════════════
-           STAGE — the cinematic NFC scan moment, ~7s infinite loop:
+           STAGE, the cinematic NFC scan moment, ~7s infinite loop:
              0.0 – 1.0s   Phone slides in from the right, tilted
              1.0 – 1.8s   Phone hovers above the puck, tilting down
              1.8 – 2.3s   Tap! Scan ripple bursts outward from puck
@@ -272,7 +272,7 @@
             /* Hold full size through the slide-in, then ease shrunk
                across 26 → 38 % (~0.84s) so the tag visibly "pulls
                into" the phone rather than snapping out. No upward
-               pulse — clean shrink only. Re-grows on exit. */
+               pulse, clean shrink only. Re-grows on exit. */
             0%      { transform: translateX(-50%) scale(1); }
             26%     { transform: translateX(-50%) scale(1);
                       animation-timing-function: cubic-bezier(0.5, 0, 0.35, 1); }
@@ -304,7 +304,7 @@
             /* Puck center = 6% top + half the puck's height. Since the
                puck is now 42% of stage-width and the stage keeps a
                fixed 1/1.40 aspect ratio, that center lands at ~21% of
-               stage height at every size — so a plain % tracks it. */
+               stage height at every size, so a plain % tracks it. */
             top: 21%;
             transform: translate(-50%, -50%);
             width: 52%; aspect-ratio: 1 / 1;
@@ -347,7 +347,7 @@
         @keyframes phoneSeq {
             /* Off-screen LEFT, tilted toward direction of travel.
                Single ease-out curve into rest = one continuous slide.
-               Opacity stays at 1 throughout — the off-stage positions
+               Opacity stays at 1 throughout, the off-stage positions
                (±150 %) are hidden by body.embed's overflow:hidden +
                the frosted .glass-edge overlay on the right makes the
                exit look like the phone sliding under glass instead
@@ -558,7 +558,7 @@
         }
 
         /* Scroll-down hint that lives under the stage. Disappears the
-           moment the visitor starts scrolling — its only job is to
+           moment the visitor starts scrolling, its only job is to
            tell them "there's more below" before they've made the
            gesture. */
         .hero-hint {
@@ -772,7 +772,7 @@
         body.embed .puck-on-surface { width: 52%; max-width: 288px; height: auto; aspect-ratio: 1 / 1; border-radius: 36px; }
         body.embed .puck-on-surface svg { width: 58%; height: auto; }
         /* Ripple tracks the puck center via the same 21 % anchor the
-           base rule uses — square + percentage so it stays aligned as
+           base rule uses, square + percentage so it stays aligned as
            the puck scales. Sits ~10 pp wider than the puck so the rings
            read as bursting outward past its edge. */
         body.embed .scan-ripple { top: 21%; width: 62%; height: auto; aspect-ratio: 1 / 1; }
@@ -812,7 +812,7 @@
             }
             try {
                 apply(localStorage.getItem('ryzn-theme'));
-            } catch (_) { /* private mode — fall back to default */ }
+            } catch (_) { /* private mode, fall back to default */ }
             window.addEventListener('storage', function (e) {
                 if (e.key === 'ryzn-theme') apply(e.newValue);
             });
@@ -901,7 +901,7 @@
                             <!-- "Exercise detected" sheet pops halfway up.
                                  Exercise text + set rows get swapped each
                                  loop iteration by the script at the
-                                 bottom — IDs anchor those swaps. -->
+                                 bottom. IDs anchor those swaps. -->
                             <div class="sheet">
                                 <div class="handle"></div>
                                 <div class="kicker">Exercise detected</div>
@@ -943,7 +943,7 @@
         <section>
             <h2 class="reveal">What just <span class="accent">happened</span>?</h2>
             <div class="timeline">
-                <div class="step reveal"><div class="step-num">1</div><div><h3>Phone met the tag</h3><p>Your iPhone read the NFC sticker — no app needed.</p></div></div>
+                <div class="step reveal"><div class="step-num">1</div><div><h3>Phone met the tag</h3><p>Your iPhone read the NFC sticker, no app needed.</p></div></div>
                 <div class="step reveal"><div class="step-num">2</div><div><h3>iOS showed the URL</h3><p>Same banner any NFC tag triggers. Built into every iPhone since 2016.</p></div></div>
                 <div class="step reveal"><div class="step-num">3</div><div><h3>RYZN opens to your lift</h3><p>Last weights, sets, and reps already filled. You just lift.</p></div></div>
             </div>

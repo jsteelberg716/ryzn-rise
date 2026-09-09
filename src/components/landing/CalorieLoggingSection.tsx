@@ -62,8 +62,8 @@ const CalorieLoggingSection = () => {
           >
             {[
               { icon: Camera,              title: 'Snap to log',    copy: 'AI IDs the plate and portions in under a second' },
-              { icon: Mic,                 title: 'Voice to refine', copy: 'Catches what cameras miss — ingredients, method, portions', highlight: true },
-              { icon: List,                title: 'Meals memory',   copy: 'Your regulars saved \u2014 go-to meals re-log in one tap' },
+              { icon: Mic,                 title: 'Voice to refine', copy: 'Catches what cameras miss: ingredients, method, portions', highlight: true },
+              { icon: List,                title: 'Meals memory',   copy: 'Your regulars saved, go-to meals re-log in one tap' },
               { icon: Heart,               title: 'HR + digestion', copy: 'Live gastric + cardiac signal tightens accuracy further' },
             ].map((f) => (
               <div
@@ -116,7 +116,7 @@ const CalorieLoggingSection = () => {
                 </div>
                 <p className="text-sm text-foreground/90 leading-relaxed">
                   Cameras can&apos;t tell that the rice is gone, it was fried in butter, or the
-                  pour was 6 oz — not 12. Voice can. That&apos;s the difference between an
+                  pour was 6 oz, not 12. Voice can. That&apos;s the difference between an
                   approximation and your true energy balance.
                 </p>
               </div>

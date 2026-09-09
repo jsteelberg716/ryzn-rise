@@ -11,7 +11,7 @@ const testimonials = [
   },
   {
     stars: 5,
-    quote: "I've tried Strong, Hevy, and Fitbod. This is the only app that actually adjusts my weights based on how I'm performing — not just blindly adding 5 lbs. Finally, something intelligent.",
+    quote: "I've tried Strong, Hevy, and Fitbod. This is the only app that actually adjusts my weights based on how I'm performing, not just blindly adding 5 lbs. Finally, something intelligent.",
     name: 'Leila K.',
     detail: '23, competitive gym-goer',
     initials: 'LK',
@@ -64,7 +64,7 @@ const Testimonials = () => {
                 {t.initials}
               </div>
               <div>
-                <p className="text-foreground font-medium text-sm">— {t.name}</p>
+                <p className="text-foreground font-medium text-sm">{t.name}</p>
                 <p className="text-muted-foreground/50 text-xs">{t.detail}</p>
               </div>
             </div>

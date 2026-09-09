@@ -187,7 +187,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Stop the stretch before your shoulders strain",
       "Squeeze with your chest, not your hands"
     ],
-    setupNote: "Light weight — this move is about the stretch, not the load."
+    setupNote: "Light weight, this move is about the stretch, not the load."
   },
   {
     slug: "cable-low-to-high-fly",
@@ -258,7 +258,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lean forward to work your chest more",
       "Use the assisted dip machine if reps feel hard"
     ],
-    setupNote: "Hard on shoulders — use an assisted machine until dips feel easy."
+    setupNote: "Hard on shoulders, use an assisted machine until dips feel easy."
   },
   {
     slug: "decline-bench-press",
@@ -296,7 +296,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lower to your lower chest, not your neck",
       "Ask for a spotter to hand off the bar"
     ],
-    setupNote: "Have someone hand you the bar — unracking on a decline is awkward."
+    setupNote: "Have someone hand you the bar, unracking on a decline is awkward."
   },
   {
     slug: "decline-dumbbell-bench-press",
@@ -332,9 +332,9 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Start lighter than your flat bench weight",
       "Keep the dumbbells over your chest, not your face",
-      "Lower with control — dumbbells drift on a decline"
+      "Lower with control, dumbbells drift on a decline"
     ],
-    setupNote: "Getting set up is the hard part — go light at first."
+    setupNote: "Getting set up is the hard part, go light at first."
   },
   {
     slug: "decline-dumbbell-fly",
@@ -368,7 +368,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Stop where the stretch feels comfortable",
       "Choose lighter dumbbells than for presses"
     ],
-    setupNote: "Go lighter than you think — flys punish heavy weights."
+    setupNote: "Go lighter than you think, flys punish heavy weights."
   },
   {
     slug: "decline-machine-chest-press",
@@ -406,7 +406,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Adjust the seat before adding weight",
       "Return slowly instead of letting the stack drop"
     ],
-    setupNote: "Seat height matters most — handles should sit at lower-chest level."
+    setupNote: "Seat height matters most, handles should sit at lower-chest level."
   },
   {
     slug: "decline-push-up",
@@ -448,7 +448,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Look at the floor, not forward",
       "Start with a low step if it feels hard"
     ],
-    setupNote: "The higher your feet, the harder it gets — start low."
+    setupNote: "The higher your feet, the harder it gets, start low."
   },
   {
     slug: "dumbbell-bench-press",
@@ -524,7 +524,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Keep wrists stacked over your elbows",
       "Keep your lower back relaxed, not arched"
     ],
-    setupNote: "No bench needed — a great first pressing move."
+    setupNote: "No bench needed, a great first pressing move."
   },
   {
     slug: "dumbbell-fly",
@@ -562,7 +562,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Go lighter than you would for presses",
       "Stop the stretch where your shoulders feel fine"
     ],
-    setupNote: "Light dumbbells only — the stretch does the work."
+    setupNote: "Light dumbbells only, the stretch does the work."
   },
   {
     slug: "high-cable-crossover",
@@ -1104,10 +1104,10 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Lower all the way down each rep",
-      "Keep your body steady — no swinging",
+      "Keep your body steady, no swinging",
       "Pick a thicker band if reps feel impossible"
     ],
-    setupNote: "Thicker band means more help — start thicker than you think"
+    setupNote: "Thicker band means more help, start thicker than you think"
   },
   {
     slug: "barbell-row",
@@ -1150,11 +1150,11 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Keep your back flat, never rounded",
-      "Stay hinged — don't stand up as you pull",
+      "Stay hinged, don't stand up as you pull",
       "Go lighter if you need momentum",
       "Pause briefly at the top"
     ],
-    setupNote: "Start lighter than feels impressive — the hinge position comes first"
+    setupNote: "Start lighter than feels impressive, the hinge position comes first"
   },
   {
     slug: "barbell-shrugs",
@@ -1301,10 +1301,10 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Keep elbows slightly bent and locked in place",
-      "Move only your arms — torso stays still",
+      "Move only your arms, torso stays still",
       "Go light and chase the stretch, not the weight"
     ],
-    setupNote: "High pulley, light weight — this one is about feel"
+    setupNote: "High pulley, light weight, this one is about feel"
   },
   {
     slug: "chest-supported-row",
@@ -1350,7 +1350,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Drive your elbows back, not up",
       "Let your arms fully straighten each rep"
     ],
-    setupNote: "Seat height matters — handles should meet your lower chest"
+    setupNote: "Seat height matters, handles should meet your lower chest"
   },
   {
     slug: "chin-up",
@@ -1392,7 +1392,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Start each rep from a full hang",
-      "Keep your legs quiet — no kicking",
+      "Keep your legs quiet, no kicking",
       "Lower slowly instead of dropping"
     ],
     setupNote: "Not there yet? Band-assisted pull-ups build the same strength"
@@ -1442,7 +1442,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Flatten your back before you pull",
-      "Keep the bar close — it should brush your legs",
+      "Keep the bar close, it should brush your legs",
       "Push through your legs first, don't yank with your back",
       "Reset your setup every rep"
     ],
@@ -1483,7 +1483,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Stop at a deep stretch, then pull back over your chest."
     ],
     mistakes: [
-      "Go lighter — the stretch does the work",
+      "Go lighter, the stretch does the work",
       "Keep elbows slightly bent the whole time",
       "Shorten the range if your shoulders complain"
     ],
@@ -1531,9 +1531,9 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Keep your back flat, never rounded",
       "Pull elbows back, not out wide",
-      "Stay hinged — don't stand up as you pull"
+      "Stay hinged, don't stand up as you pull"
     ],
-    setupNote: "Start light — holding the hinge is half the work"
+    setupNote: "Start light, holding the hinge is half the work"
   },
   {
     slug: "dumbbell-shrugs",
@@ -1567,7 +1567,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Shrug up and down, not in circles",
-      "Keep arms straight — don't curl the weights",
+      "Keep arms straight, don't curl the weights",
       "Stand tall with no forward lean"
     ],
     setupNote: "Choose a weight you can pause at the top with"
@@ -1604,11 +1604,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Pause with hands beside your ears, then return slowly."
     ],
     mistakes: [
-      "Go light — this should never feel heavy",
+      "Go light, this should never feel heavy",
       "Pull to your face, not your chest",
       "Keep elbows level with your shoulders"
     ],
-    setupNote: "Lighter than you think — quality beats load here"
+    setupNote: "Lighter than you think, quality beats load here"
   },
   {
     slug: "hammer-strength-iso-lateral-row",
@@ -1654,7 +1654,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Pull with your elbows, not your hands",
       "Let your arms stretch fully forward each rep"
     ],
-    setupNote: "Each side loads separately — plate both arms evenly"
+    setupNote: "Each side loads separately, plate both arms evenly"
   },
   {
     slug: "inverted-row",
@@ -1739,10 +1739,10 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Keep your back flat from head to hips",
-      "Keep hips still — no twisting as you pull",
+      "Keep hips still, no twisting as you pull",
       "Lean on the resting bell for balance"
     ],
-    setupNote: "You stay bent over the whole set — build hip strength first"
+    setupNote: "You stay bent over the whole set, build hip strength first"
   },
   {
     slug: "kettlebell-row",
@@ -1784,7 +1784,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Pull elbows back, not out wide",
       "Look at the floor ahead to keep your neck relaxed"
     ],
-    setupNote: "Start light — form beats weight on rows"
+    setupNote: "Start light, form beats weight on rows"
   },
   {
     slug: "lat-pulldown",
@@ -1796,7 +1796,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/lat-pulldown.mp4",
     posterUrl: "/video/exercises/lat-pulldown-poster.webp",
-    tagline: "Builds a wider back — no pull-ups required",
+    tagline: "Builds a wider back, no pull-ups required",
     muscles: [
       {
         muscle: "lats",
@@ -1824,7 +1824,7 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Pull with your elbows, not your hands",
       "Lean back only slightly, staying tall",
-      "Control the weight up — don't let it yank you"
+      "Control the weight up, don't let it yank you"
     ],
     setupNote: "Thigh pad snug enough to hold you down"
   },
@@ -1858,7 +1858,7 @@ export const APP_EXERCISES: AppExercise[] = [
       }
     ],
     steps: [
-      "Set a high assist weight — heavier stack means more help.",
+      "Set a high assist weight, heavier stack means more help.",
       "Kneel on the pad and grip the handles overhead.",
       "Pull up until your chin passes your hands.",
       "Lower slowly until your arms are straight."
@@ -1866,7 +1866,7 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Add assist weight if reps feel like a struggle",
       "Lower all the way down every rep",
-      "Stay tall and still — no swinging"
+      "Stay tall and still, no swinging"
     ],
     setupNote: "On this machine, more weight makes it easier"
   },
@@ -1902,11 +1902,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Return forward slowly with control."
     ],
     mistakes: [
-      "Move smoothly — no jerking backward",
+      "Move smoothly, no jerking backward",
       "Stop once your body is straight, not arched",
       "Breathe out as you press back"
     ],
-    setupNote: "Light weight first — your lower back likes slow progress"
+    setupNote: "Light weight first, your lower back likes slow progress"
   },
   {
     slug: "machine-lat-pulldown",
@@ -1944,7 +1944,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Drive your elbows down toward your pockets",
       "Let your arms fully stretch at the top"
     ],
-    setupNote: "The fixed path guides you — ideal first back machine"
+    setupNote: "The fixed path guides you, ideal first back machine"
   },
   {
     slug: "machine-lat-pullover",
@@ -2024,7 +2024,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Squeeze your shoulder blades at the back of each pull",
       "Let your arms straighten fully between reps"
     ],
-    setupNote: "Pad distance sets your stretch — arms almost straight at reach"
+    setupNote: "Pad distance sets your stretch, arms almost straight at reach"
   },
   {
     slug: "meadows-row",
@@ -2067,10 +2067,10 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Brace your free forearm on your thigh",
-      "Keep your hips square — no twisting up",
+      "Keep your hips square, no twisting up",
       "Use straps if the thick grip gives out"
     ],
-    setupNote: "Demands a solid hinge and strong grip — start with small plates"
+    setupNote: "Demands a solid hinge and strong grip, start with small plates"
   },
   {
     slug: "neutral-grip-pull-up",
@@ -2109,10 +2109,10 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Start every rep from a full hang",
-      "Keep your legs quiet — no kicking",
+      "Keep your legs quiet, no kicking",
       "Lower slowly; that half builds strength too"
     ],
-    setupNote: "Lifts your full bodyweight — use the assisted machine until ready"
+    setupNote: "Lifts your full bodyweight, use the assisted machine until ready"
   },
   {
     slug: "one-arm-dumbbell-row",
@@ -2152,7 +2152,7 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Keep your back flat like a tabletop",
       "Pull toward your hip, not your shoulder",
-      "Keep shoulders square — don't rotate open"
+      "Keep shoulders square, don't rotate open"
     ],
     setupNote: "Bench height should let the dumbbell hang freely"
   },
@@ -2196,11 +2196,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Set it back on the floor between reps."
     ],
     mistakes: [
-      "Keep your torso level — no heaving upright",
+      "Keep your torso level, no heaving upright",
       "Let the bar rest on the floor every rep",
       "Keep your back flat, never rounded"
     ],
-    setupNote: "Strict and demanding — master regular barbell rows first"
+    setupNote: "Strict and demanding, master regular barbell rows first"
   },
   {
     slug: "pull-up",
@@ -2238,7 +2238,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Start from a full hang each rep",
-      "Keep your body steady — avoid swinging",
+      "Keep your body steady, avoid swinging",
       "Lead with your chest, not your chin"
     ],
     setupNote: "Not there yet? The assisted machine builds the same movement"
@@ -2469,7 +2469,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Stay hinged; don't stand up as you pull",
       "Squeeze your shoulder blades together at the top"
     ],
-    setupNote: "The hooks re-catch easily — rack the bar anytime you need."
+    setupNote: "The hooks re-catch easily, rack the bar anytime you need."
   },
   {
     slug: "straight-arm-pulldown",
@@ -2507,7 +2507,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Move only your arms, not your torso",
       "Go lighter if your triceps take over"
     ],
-    setupNote: "Light weight — this is a stretch-and-squeeze move, not a heavy one."
+    setupNote: "Light weight, this is a stretch-and-squeeze move, not a heavy one."
   },
   {
     slug: "t-bar-row",
@@ -2721,7 +2721,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     steps: [
       "Hold a light barbell underhand, hands shoulder-width, standing tall.",
-      "Hinge forward just slightly — about thirty degrees — back flat.",
+      "Hinge forward just slightly, about thirty degrees, back flat.",
       "Pull the bar to your belly button, elbows tight.",
       "Lower until your arms straighten, keeping the lean."
     ],
@@ -2730,7 +2730,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Pull to your belly, not your chest",
       "Keep your wrists straight in the underhand grip"
     ],
-    setupNote: "Underhand grip loads your biceps — start lighter than overhand rows."
+    setupNote: "Underhand grip loads your biceps, start lighter than overhand rows."
   },
   {
     slug: "arnold-press",
@@ -2765,7 +2765,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Rotate smoothly through the whole press, not just at the top",
-      "Keep the weight light — the rotation is the point",
+      "Keep the weight light, the rotation is the point",
       "Keep your lower back against the bench"
     ],
     setupNote: "Go lighter than your usual shoulder press weight"
@@ -2799,7 +2799,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Keep your elbow glued to your ribs",
-      "Move slowly — this is not a strength contest",
+      "Move slowly, this is not a strength contest",
       "Keep your wrist straight and rotate from the shoulder"
     ],
     setupNote: "Use the lightest band available"
@@ -2814,7 +2814,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/behind-the-neck-press.mp4",
     posterUrl: "/video/exercises/behind-the-neck-press-poster.webp",
-    tagline: "Overhead press from behind the head — demands mobile shoulders",
+    tagline: "Overhead press from behind the head, demands mobile shoulders",
     muscles: [
       {
         muscle: "side-delts",
@@ -2841,10 +2841,10 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Stop the descent at ear level if your shoulders feel tight",
-      "Keep your ribs down — don't arch your lower back",
+      "Keep your ribs down, don't arch your lower back",
       "Press straight up, directly over your ears"
     ],
-    setupNote: "Skip this if overhead mobility is limited — it needs very flexible shoulders"
+    setupNote: "Skip this if overhead mobility is limited, it needs very flexible shoulders"
   },
   {
     slug: "cable-external-rotation",
@@ -2876,7 +2876,7 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Keep your elbow tight to your side throughout",
       "Pick a weight that feels almost too easy",
-      "Keep your torso still — only the forearm moves"
+      "Keep your torso still, only the forearm moves"
     ],
     setupNote: "Elbow-height pulley, lightest pin on the stack"
   },
@@ -2912,7 +2912,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lower slowly back to your thigh"
     ],
     mistakes: [
-      "Stop at shoulder height — no higher",
+      "Stop at shoulder height, no higher",
       "Raise with your shoulder, not a body lean",
       "Lower just as slowly as you lift"
     ],
@@ -2952,7 +2952,7 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Lead with your elbow, not your hand",
       "Keep a soft bend in your elbow the whole set",
-      "Stay upright — no leaning into the raise"
+      "Stay upright, no leaning into the raise"
     ],
     setupNote: "Lowest pulley setting, lighter weight than dumbbell raises"
   },
@@ -2988,8 +2988,8 @@ export const APP_EXERCISES: AppExercise[] = [
       "Return slowly, letting your arms cross again"
     ],
     mistakes: [
-      "Keep arms nearly straight — pull from the shoulders, not the elbows",
-      "Stay tall — don't shrug as you pull",
+      "Keep arms nearly straight, pull from the shoulders, not the elbows",
+      "Stay tall, don't shrug as you pull",
       "Use less weight than you think you need"
     ],
     setupNote: "Both pulleys at face height, light weight each side"
@@ -3042,7 +3042,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/cuban-press.mp4",
     posterUrl: "/video/exercises/cuban-press-poster.webp",
-    tagline: "Row, rotate, press — one move for shoulder health",
+    tagline: "Row, rotate, press, one move for shoulder health",
     muscles: [
       {
         muscle: "side-delts",
@@ -3068,11 +3068,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Press overhead, then reverse each stage back down"
     ],
     mistakes: [
-      "Pause briefly at each stage — no rushing",
+      "Pause briefly at each stage, no rushing",
       "Go very light; the rotation is the hard part",
       "Keep your elbows at shoulder height while you rotate"
     ],
-    setupNote: "Grab the lightest dumbbells on the rack — seriously"
+    setupNote: "Grab the lightest dumbbells on the rack, seriously"
   },
   {
     slug: "dumbbell-shoulder-press",
@@ -3146,7 +3146,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lift without swinging or leaning back",
       "Keep a slight bend in your elbows"
     ],
-    setupNote: "Go lighter than you expect — form beats load here"
+    setupNote: "Go lighter than you expect, form beats load here"
   },
   {
     slug: "kettlebell-push-press",
@@ -3189,7 +3189,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Dip straight down, not forward",
-      "Let your legs start the press — that's the point",
+      "Let your legs start the press, that's the point",
       "Finish with your arm locked out by your ear"
     ],
     setupNote: "Start light and get comfortable in the rack position first"
@@ -3228,7 +3228,7 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Lead with your elbows, not your hands",
       "Keep the weights light and the reps smooth",
-      "Stop at shoulder height — higher shifts work to your traps"
+      "Stop at shoulder height, higher shifts work to your traps"
     ],
     setupNote: "Choose dumbbells you can lift without swinging"
   },
@@ -3242,7 +3242,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/machine-lateral-raise.mp4",
     posterUrl: "/video/exercises/machine-lateral-raise-poster.webp",
-    tagline: "Guided side raise — great for learning the movement",
+    tagline: "Guided side raise, great for learning the movement",
     muscles: [
       {
         muscle: "side-delts",
@@ -3268,7 +3268,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Stop at shoulder height",
       "Keep your back against the pad"
     ],
-    setupNote: "Adjust seat height first — pads should sit just above your elbows"
+    setupNote: "Adjust seat height first, pads should sit just above your elbows"
   },
   {
     slug: "machine-shoulder-press",
@@ -3421,7 +3421,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lead with your elbows, not your hands",
       "Stay hinged; don't stand up as you lift"
     ],
-    setupNote: "Lighter than you think — these muscles are small"
+    setupNote: "Lighter than you think, these muscles are small"
   },
   {
     slug: "reverse-machine-fly",
@@ -3458,7 +3458,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Keep your chest on the pad the whole set",
       "Open only until arms line up with your shoulders"
     ],
-    setupNote: "Same machine as chest fly — flip the handles back"
+    setupNote: "Same machine as chest fly, flip the handles back"
   },
   {
     slug: "seated-rear-delt-fly",
@@ -3533,7 +3533,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Finish your reps, then switch arms"
     ],
     mistakes: [
-      "Stay tall — don't lean away from the weight",
+      "Stay tall, don't lean away from the weight",
       "Keep your ribs down as you press",
       "Finish with your arm beside your ear"
     ],
@@ -3549,7 +3549,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/single-arm-landmine-press.mp4",
     posterUrl: "/video/exercises/single-arm-landmine-press-poster.webp",
-    tagline: "Press at an angle — easier on the shoulders",
+    tagline: "Press at an angle, easier on the shoulders",
     muscles: [
       {
         muscle: "front-delts",
@@ -3576,7 +3576,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Press along the bar's angle, not straight up",
-      "Keep hips square — don't twist toward the bar",
+      "Keep hips square, don't twist toward the bar",
       "Brace your core before every press"
     ],
     setupNote: "No landmine attachment? A corner and towel work"
@@ -3617,7 +3617,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Keep your back against the pad",
       "Rotate the bar fully to re-hook when done"
     ],
-    setupNote: "Bench position sets the bar path — test with empty bar"
+    setupNote: "Bench position sets the bar path, test with empty bar"
   },
   {
     slug: "upright-row",
@@ -3659,7 +3659,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lift with your elbows, not your wrists",
       "Use less weight instead of swinging"
     ],
-    setupNote: "Hard on touchy shoulders — go wide, light, stop if it pinches"
+    setupNote: "Hard on touchy shoulders, go wide, light, stop if it pinches"
   },
   {
     slug: "z-press",
@@ -3696,7 +3696,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lower slowly to your shoulders without slumping"
     ],
     mistakes: [
-      "Sit tall — don't lean back as you press",
+      "Sit tall, don't lean back as you press",
       "Go lighter than your normal seated press",
       "Keep legs flat and heels on the floor"
     ],
@@ -4231,9 +4231,9 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Keep elbows pinned at your sides",
       "Lower with control, don't drop the bar",
-      "Stand still — no swinging from your hips"
+      "Stand still, no swinging from your hips"
     ],
-    setupNote: "Angled grips take pressure off your wrists — use them."
+    setupNote: "Angled grips take pressure off your wrists, use them."
   },
   {
     slug: "farmers-carry",
@@ -4270,7 +4270,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Walk with slow, steady steps for 30-40 seconds."
     ],
     mistakes: [
-      "Stand tall — don't lean to one side",
+      "Stand tall, don't lean to one side",
       "Take short, controlled steps",
       "Keep shoulders back, not shrugged toward your ears"
     ],
@@ -4305,7 +4305,7 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Keep palms facing each other the whole way",
       "Curl without swinging your torso",
-      "Lower slowly — that half counts too"
+      "Lower slowly, that half counts too"
     ],
     setupNote: "Palms face each other from start to finish."
   },
@@ -4341,7 +4341,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Let arms hang fully down between reps",
       "Go lighter than your standing curl weight"
     ],
-    setupNote: "Bench at 45 degrees — the lean back creates the stretch."
+    setupNote: "Bench at 45 degrees, the lean back creates the stretch."
   },
   {
     slug: "incline-hammer-curl",
@@ -4387,7 +4387,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/jm-press.mp4",
     posterUrl: "/video/exercises/jm-press-poster.webp",
-    tagline: "Half press, half extension — a heavy triceps builder",
+    tagline: "Half press, half extension, a heavy triceps builder",
     muscles: [
       {
         muscle: "triceps",
@@ -4413,7 +4413,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Keep the bar path over your chin, not your chest",
       "Add weight slowly over weeks, not sets"
     ],
-    setupNote: "Advanced — start with an empty bar and ask for a spotter."
+    setupNote: "Advanced, start with an empty bar and ask for a spotter."
   },
   {
     slug: "lying-dumbbell-tricep-extension",
@@ -4444,9 +4444,9 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Keep elbows pointing at the ceiling",
       "Lower beside your head, not toward your face",
-      "Move only your forearms — upper arms stay frozen"
+      "Move only your forearms, upper arms stay frozen"
     ],
-    setupNote: "Lighter than you think — control matters most here."
+    setupNote: "Lighter than you think, control matters most here."
   },
   {
     slug: "machine-preacher-curl",
@@ -4458,7 +4458,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/machine-preacher-curl.mp4",
     posterUrl: "/video/exercises/machine-preacher-curl-poster.webp",
-    tagline: "Supported biceps curls — the machine keeps you honest",
+    tagline: "Supported biceps curls, the machine keeps you honest",
     muscles: [
       {
         muscle: "biceps",
@@ -4476,10 +4476,10 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Keep your chest against the pad",
-      "Lower gently — don't let the stack slam",
+      "Lower gently, don't let the stack slam",
       "Stop just short of locking your elbows"
     ],
-    setupNote: "Armpits snug on the pad — that angle protects your elbows."
+    setupNote: "Armpits snug on the pad, that angle protects your elbows."
   },
   {
     slug: "machine-tricep-extension",
@@ -4510,7 +4510,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Keep elbows on the pad the whole set",
-      "Straighten fully — half reps skip the best part",
+      "Straighten fully, half reps skip the best part",
       "Control the return, don't let it snap back"
     ],
     setupNote: "Line your elbows up with the machine's pivot point."
@@ -4583,7 +4583,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Stand over a mat in case it slips",
       "Keep your shoulder relaxed, not shrugged"
     ],
-    setupNote: "Start with a light 10-pound plate — pinching is harder than it looks."
+    setupNote: "Start with a light 10-pound plate, pinching is harder than it looks."
   },
   {
     slug: "preacher-curl",
@@ -4615,9 +4615,9 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Keep upper arms flat on the pad",
       "Pause at the bottom instead of bouncing up",
-      "Lower with control — that half builds muscle too"
+      "Lower with control, that half builds muscle too"
     ],
-    setupNote: "Armpits on top of the pad — no gap."
+    setupNote: "Armpits on top of the pad, no gap."
   },
   {
     slug: "reverse-curl",
@@ -4676,8 +4676,8 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lower slowly and repeat."
     ],
     mistakes: [
-      "Move only your wrists — forearms stay planted",
-      "Use a very light bar — this muscle is small",
+      "Move only your wrists, forearms stay planted",
+      "Use a very light bar, this muscle is small",
       "Lift and lower slowly, no bouncing"
     ],
     setupNote: "The empty bar alone may be plenty of weight."
@@ -4749,7 +4749,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Stand upright instead of hunching over the cable",
       "Control the way up, not just the way down"
     ],
-    setupNote: "Elbows stay pinned — only your forearms should move."
+    setupNote: "Elbows stay pinned, only your forearms should move."
   },
   {
     slug: "single-arm-overhead-cable-extension",
@@ -4783,11 +4783,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Extend back up until your arm is straight, then repeat."
     ],
     mistakes: [
-      "Keep your elbow still — only the forearm moves",
+      "Keep your elbow still, only the forearm moves",
       "Brace your abs so your back doesn't arch",
       "Stagger your feet for steadier balance"
     ],
-    setupNote: "Low pulley and light weight — the stretch feels heavier than expected."
+    setupNote: "Low pulley and light weight, the stretch feels heavier than expected."
   },
   {
     slug: "skull-crusher",
@@ -4817,9 +4817,9 @@ export const APP_EXERCISES: AppExercise[] = [
       "Keep your upper arms vertical and still the whole set."
     ],
     mistakes: [
-      "Keep upper arms still — don't let elbows drift back",
+      "Keep upper arms still, don't let elbows drift back",
       "Lower slowly; the bar should never touch your head",
-      "Start lighter than you think — control matters most here"
+      "Start lighter than you think, control matters most here"
     ],
     setupNote: "An EZ-curl bar is easier on the wrists than straight."
   },
@@ -4851,7 +4851,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lower slowly until your arms are fully straight."
     ],
     mistakes: [
-      "Let your arms hang straight — no swinging forward",
+      "Let your arms hang straight, no swinging forward",
       "Keep your chest glued to the bench",
       "Lower all the way down on every rep"
     ],
@@ -4889,11 +4889,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Press back up by straightening your elbows."
     ],
     mistakes: [
-      "Go light — this angle is new for most people",
+      "Go light, this angle is new for most people",
       "Move slowly and smoothly, never bouncing off your chest",
       "Keep your wrists firm so the dumbbells don't tilt"
     ],
-    setupNote: "Use much less weight than your usual press — leverage is unforgiving."
+    setupNote: "Use much less weight than your usual press, leverage is unforgiving."
   },
   {
     slug: "tricep-dip",
@@ -4964,9 +4964,9 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Keep your upper arm frozen in place",
       "Squeeze at the top instead of swinging the weight",
-      "Go lighter — this move needs almost no weight"
+      "Go lighter, this move needs almost no weight"
     ],
-    setupNote: "Pick a small dumbbell — light weight works this muscle plenty."
+    setupNote: "Pick a small dumbbell, light weight works this muscle plenty."
   },
   {
     slug: "tricep-pushdown",
@@ -5000,7 +5000,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Stand tall instead of leaning your bodyweight onto the bar",
       "Control the bar on the way up too"
     ],
-    setupNote: "Elbows pinned to your ribs — that's the whole exercise."
+    setupNote: "Elbows pinned to your ribs, that's the whole exercise."
   },
   {
     slug: "wrist-curl",
@@ -5030,7 +5030,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lower slowly until your wrists bend fully back."
     ],
     mistakes: [
-      "Move only your wrists — forearms stay on your thighs",
+      "Move only your wrists, forearms stay on your thighs",
       "Use a light bar; forearms like higher reps",
       "Lower slowly instead of letting the bar drop"
     ],
@@ -5064,11 +5064,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Reverse the motion to slowly lower it back down."
     ],
     mistakes: [
-      "Start with the lightest plate — this burns fast",
+      "Start with the lightest plate, this burns fast",
       "Unroll with control; don't let the rope spin free",
       "Bend your elbows slightly if your shoulders tire first"
     ],
-    setupNote: "Lightest plate first — the burn arrives sooner than you expect."
+    setupNote: "Lightest plate first, the burn arrives sooner than you expect."
   },
   {
     slug: "zottman-curl",
@@ -5080,7 +5080,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/zottman-curl.mp4",
     posterUrl: "/video/exercises/zottman-curl-poster.webp",
-    tagline: "Curl up, flip your grip, lower — biceps plus forearms",
+    tagline: "Curl up, flip your grip, lower, biceps plus forearms",
     muscles: [
       {
         muscle: "biceps",
@@ -5102,7 +5102,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lower slowly palms-down, then flip back at the bottom."
     ],
     mistakes: [
-      "Lower extra slowly — that's where the forearm work happens",
+      "Lower extra slowly, that's where the forearm work happens",
       "Go lighter than your normal curls",
       "Keep your elbows at your sides, no swinging"
     ],
@@ -5179,7 +5179,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Rise to a straight line, not beyond it.",
-      "Move slow and smooth — no swinging.",
+      "Move slow and smooth, no swinging.",
       "Keep your neck relaxed and eyes down."
     ],
     setupNote: "Pad below your hip bones so your hips hinge freely."
@@ -5241,7 +5241,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/band-glute-bridge.mp4",
     posterUrl: "/video/exercises/band-glute-bridge-poster.webp",
-    tagline: "Floor-based glute builder — simpler than the hip thrust",
+    tagline: "Floor-based glute builder, simpler than the hip thrust",
     muscles: [
       {
         muscle: "glutes",
@@ -5264,10 +5264,10 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Push through your heels, not your toes.",
-      "Stop when hips are level — no arching your back.",
+      "Stop when hips are level, no arching your back.",
       "Keep your chin tucked toward your chest."
     ],
-    setupNote: "Use a bar pad — the weight rests right on your hips."
+    setupNote: "Use a bar pad, the weight rests right on your hips."
   },
   {
     slug: "barbell-split-squat",
@@ -5309,7 +5309,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Keep the front knee tracking over your toes.",
       "Take a longer stance if your front heel lifts."
     ],
-    setupNote: "Balance is the hard part — start with just the bar."
+    setupNote: "Balance is the hard part, start with just the bar."
   },
   {
     slug: "bodyweight-squat",
@@ -5355,7 +5355,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Let your knees follow your toes.",
       "Keep your chest up as you lower."
     ],
-    setupNote: "No equipment needed — just clear floor space."
+    setupNote: "No equipment needed, just clear floor space."
   },
   {
     slug: "box-jump",
@@ -5390,14 +5390,14 @@ export const APP_EXERCISES: AppExercise[] = [
       "Stand one short step from a low, sturdy box.",
       "Swing arms back, bend knees, and jump onto the box.",
       "Land softly with both feet flat and knees bent.",
-      "Step down — never jump down — and reset."
+      "Step down, never jump down, and reset."
     ],
     mistakes: [
       "Step down every rep to protect your knees.",
       "Land quietly with bent knees.",
       "Land in a quarter squat, not a deep crouch."
     ],
-    setupNote: "Choose a low box — knee height is plenty to start."
+    setupNote: "Choose a low box, knee height is plenty to start."
   },
   {
     slug: "box-squat",
@@ -5435,11 +5435,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Pause a moment, then drive up to standing."
     ],
     mistakes: [
-      "Touch down gently — never drop onto the box.",
+      "Touch down gently, never drop onto the box.",
       "Keep your shins mostly vertical as you sit back.",
       "Stay tight on the box; don't fully relax."
     ],
-    setupNote: "Box height sets your depth — knee height works for most."
+    setupNote: "Box height sets your depth, knee height works for most."
   },
   {
     slug: "bulgarian-split-squat",
@@ -5481,7 +5481,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Hop the front foot forward if you feel cramped.",
       "Lower straight down instead of lunging forward."
     ],
-    setupNote: "Find your distance first — no weights on the first set."
+    setupNote: "Find your distance first, no weights on the first set."
   },
   {
     slug: "cable-glute-kickback",
@@ -5511,11 +5511,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Return slowly; finish all reps before switching legs."
     ],
     mistakes: [
-      "Squeeze the glute — don't arch your lower back.",
+      "Squeeze the glute, don't arch your lower back.",
       "Keep the kick smooth and controlled, not a swing.",
       "Keep your hips square to the machine."
     ],
-    setupNote: "Go lighter than you think — this move rewards control."
+    setupNote: "Go lighter than you think, this move rewards control."
   },
   {
     slug: "cable-pull-through",
@@ -5550,7 +5550,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Keep your back flat as you push hips back.",
-      "Keep knees softly bent — this isn't a squat.",
+      "Keep knees softly bent, this isn't a squat.",
       "Stand tall by squeezing glutes, not leaning back."
     ],
     setupNote: "Step forward until the plates lift off the stack."
@@ -5583,9 +5583,9 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lower slowly until you feel a calf stretch."
     ],
     mistakes: [
-      "Move only your ankles — keep legs still.",
+      "Move only your ankles, keep legs still.",
       "Lower all the way to feel the stretch.",
-      "Go slow — no bouncing at the bottom."
+      "Go slow, no bouncing at the bottom."
     ],
     setupNote: "Set the seat so your legs are almost straight."
   },
@@ -5619,7 +5619,7 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Pause at the top and bottom; no bouncing.",
       "Keep your knees straight but not locked hard.",
-      "Use the full range — all the way up and down."
+      "Use the full range, all the way up and down."
     ],
     setupNote: "Set pads low enough to stand under without squatting."
   },
@@ -5655,11 +5655,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lower slowly and keep tension in the band."
     ],
     mistakes: [
-      "Keep your hips stacked — don't roll backward.",
+      "Keep your hips stacked, don't roll backward.",
       "Move just the knee; keep your feet touching.",
-      "Go slow — the burn means it's working."
+      "Go slow, the burn means it's working."
     ],
-    setupNote: "A light band is plenty — these muscles are small."
+    setupNote: "A light band is plenty, these muscles are small."
   },
   {
     slug: "donkey-calf-raise",
@@ -6265,10 +6265,10 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Push through heels, not your toes.",
-      "Stop when hips are level — don't arch your back.",
+      "Stop when hips are level, don't arch your back.",
       "Look forward, not up at the ceiling."
     ],
-    setupNote: "Roll a pad onto the bar — bare metal digs in."
+    setupNote: "Roll a pad onto the bar, bare metal digs in."
   },
   {
     slug: "horizontal-leg-press",
@@ -6306,7 +6306,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Keep a slight knee bend at the top.",
-      "Lower slowly — don't let the stack slam.",
+      "Lower slowly, don't let the stack slam.",
       "Keep hips pressed into the seat."
     ],
     setupNote: "Slide the seat so knees start near 90 degrees."
@@ -6347,7 +6347,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Land softly on bent knees and sink into the next rep."
     ],
     mistakes: [
-      "Land quietly — soft knees absorb the impact.",
+      "Land quietly, soft knees absorb the impact.",
       "Keep knees tracking over your toes.",
       "Start with small hops; height comes later."
     ],
@@ -6393,7 +6393,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Keep the bell brushing your legs.",
       "Push hips back instead of bending knees."
     ],
-    setupNote: "Go light — the stretch matters more than the load."
+    setupNote: "Go light, the stretch matters more than the load."
   },
   {
     slug: "leg-curl",
@@ -6423,7 +6423,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Keep hips glued to the seat",
-      "Move slowly in both directions — no kicking",
+      "Move slowly in both directions, no kicking",
       "Choose full range over heavy weight"
     ],
     setupNote: "Line your knees up with the machine's pivot"
@@ -6534,7 +6534,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Keep hips pressed into the bench",
-      "Curl smoothly — no jerking the weight",
+      "Curl smoothly, no jerking the weight",
       "Take two slow seconds on the way down"
     ],
     setupNote: "Kneecaps just off the bench, knees at the pivot"
@@ -6601,7 +6601,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Pick a start width that stretches, never pinches",
-      "Squeeze slowly — no slamming together",
+      "Squeeze slowly, no slamming together",
       "Keep your back against the seat"
     ],
     setupNote: "Start with a gentle width; you can widen next set"
@@ -6675,11 +6675,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Push off lightly and pull back up"
     ],
     mistakes: [
-      "Fight the way down — slow is the exercise",
+      "Fight the way down, slow is the exercise",
       "Keep hips straight, in line with shoulders",
-      "Use your hands to help — that's expected, not cheating"
+      "Use your hands to help, that's expected, not cheating"
     ],
-    setupNote: "Genuinely hard — expect soreness; start with three slow lowers"
+    setupNote: "Genuinely hard, expect soreness; start with three slow lowers"
   },
   {
     slug: "pendulum-squat",
@@ -6717,7 +6717,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Keep heels down for the entire rep",
-      "Control the way down — the arc adds stretch",
+      "Control the way down, the arc adds stretch",
       "Stop short of locking your knees"
     ],
     setupNote: "Find the safety release before adding any plates"
@@ -6804,7 +6804,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Take a longer step back if you feel wobbly",
       "Keep your chest up and torso tall"
     ],
-    setupNote: "No equipment needed — just clear space behind you"
+    setupNote: "No equipment needed, just clear space behind you"
   },
   {
     slug: "romanian-deadlift",
@@ -6846,7 +6846,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Keep your back flat from head to hips",
       "Bend at the hips, not the knees"
     ],
-    setupNote: "Start light — an empty bar is plenty to learn the hinge"
+    setupNote: "Start light, an empty bar is plenty to learn the hinge"
   },
   {
     slug: "seated-calf-raise",
@@ -6878,7 +6878,7 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Let your heels drop fully between reps",
       "Press all the way to your tiptoes",
-      "Move slowly — bouncing wastes the rep"
+      "Move slowly, bouncing wastes the rep"
     ],
     setupNote: "Pad snug on your thighs, not your knees"
   },
@@ -6947,7 +6947,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Squeeze at the top, lower slowly, switch legs halfway through"
     ],
     mistakes: [
-      "Keep your hips level — no sagging side",
+      "Keep your hips level, no sagging side",
       "Push through your heel, not your toes",
       "Squeeze your glute instead of arching your lower back"
     ],
@@ -6986,7 +6986,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Tuck your chin and look forward, not up",
-      "Keep hips level — no twisting",
+      "Keep hips level, no twisting",
       "Lower with control instead of dropping"
     ],
     setupNote: "Own the two-leg hip thrust before trying this"
@@ -7065,15 +7065,15 @@ export const APP_EXERCISES: AppExercise[] = [
     steps: [
       "Stand on a low step, one foot hanging off the edge",
       "Bend your standing knee and lower the free heel toward the floor",
-      "Tap the floor lightly — don't rest your weight there",
+      "Tap the floor lightly, don't rest your weight there",
       "Press back up through your standing leg"
     ],
     mistakes: [
       "Keep your knee tracking over your middle toes",
-      "Lower slowly — the descent is the exercise",
+      "Lower slowly, the descent is the exercise",
       "Keep your hips level as you lower"
     ],
-    setupNote: "Start with a low step — height raises difficulty fast"
+    setupNote: "Start with a low step, height raises difficulty fast"
   },
   {
     slug: "sissy-squat",
@@ -7107,11 +7107,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Pull yourself back up with your quads"
     ],
     mistakes: [
-      "Keep hips straight — bend only at the knees",
+      "Keep hips straight, bend only at the knees",
       "Start shallow; depth comes with practice",
       "Hold support until every rep feels controlled"
     ],
-    setupNote: "Big knee stretch — skip it if your knees complain"
+    setupNote: "Big knee stretch, skip it if your knees complain"
   },
   {
     slug: "smith-machine-calf-raise",
@@ -7142,7 +7142,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Rise to full tiptoe every rep",
-      "Lower slowly — no bouncing",
+      "Lower slowly, no bouncing",
       "Keep knees straight but not locked"
     ],
     setupNote: "A plate under your toes deepens the stretch"
@@ -7157,7 +7157,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/smith-machine-squat.mp4",
     posterUrl: "/video/exercises/smith-machine-squat-poster.webp",
-    tagline: "A guided squat — the bar balances for you",
+    tagline: "A guided squat, the bar balances for you",
     muscles: [
       {
         muscle: "quads",
@@ -7256,14 +7256,14 @@ export const APP_EXERCISES: AppExercise[] = [
       "Set the pulley to its lowest point and pick light weight",
       "Cuff your far ankle, stand sideways, hold the frame",
       "Sweep the cuffed leg out to the side, knee straight",
-      "Return slowly — don't let the stack slam"
+      "Return slowly, don't let the stack slam"
     ],
     mistakes: [
       "Stay tall instead of leaning away",
       "Lift only as far as your hip allows",
-      "Control the return — it counts too"
+      "Control the return, it counts too"
     ],
-    setupNote: "Go lighter than feels necessary — this muscle is small"
+    setupNote: "Go lighter than feels necessary, this muscle is small"
   },
   {
     slug: "standing-calf-raise",
@@ -7295,7 +7295,7 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Use full range before adding weight",
       "Pause at the top instead of bouncing",
-      "Stand tall — don't hunch under the pads"
+      "Stand tall, don't hunch under the pads"
     ],
     setupNote: "Set pads so you must press up to lift the weight"
   },
@@ -7340,7 +7340,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Keep most of your weight on the front foot",
       "Widen your stance slightly if you feel wobbly"
     ],
-    setupNote: "Start with light dumbbells — balance is the hard part here"
+    setupNote: "Start with light dumbbells, balance is the hard part here"
   },
   {
     slug: "stiff-leg-deadlift",
@@ -7381,9 +7381,9 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lower only as far as your back stays flat",
       "Push your hips back instead of bending at the waist",
       "Keep the bar brushing your legs the whole way",
-      "Keep a slight knee bend — stiff legs, not locked"
+      "Keep a slight knee bend, stiff legs, not locked"
     ],
-    setupNote: "Go lighter than a normal deadlift — the stretch does the work"
+    setupNote: "Go lighter than a normal deadlift, the stretch does the work"
   },
   {
     slug: "sumo-deadlift",
@@ -7431,7 +7431,7 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Push your knees out over your toes, not inward",
       "Lift your chest before you pull",
-      "Keep the bar close — light contact with your shins is fine"
+      "Keep the bar close, light contact with your shins is fine"
     ],
     setupNote: "Start with just the bar to find your stance width"
   },
@@ -7462,7 +7462,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Lower slowly until your toes almost touch the floor, then repeat"
     ],
     mistakes: [
-      "Move slowly — no bouncing at the bottom",
+      "Move slowly, no bouncing at the bottom",
       "Keep your heels planted on the floor",
       "Lift your toes as high as you can each rep"
     ],
@@ -7478,7 +7478,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/lunge-walking.mp4",
     posterUrl: "/video/exercises/lunge-walking-poster.webp",
-    tagline: "Lunges that travel — legs, glutes, and balance in one",
+    tagline: "Lunges that travel, legs, glutes, and balance in one",
     muscles: [
       {
         muscle: "quads",
@@ -7549,7 +7549,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Press your whole back into the wall",
       "Rest hands at your sides, not on your thighs"
     ],
-    setupNote: "Sliding down less far makes it easier — start there"
+    setupNote: "Sliding down less far makes it easier, start there"
   },
   {
     slug: "weighted-step-up",
@@ -7639,9 +7639,9 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Pad the bar with a towel if it digs in",
       "Keep your elbows high so the bar stays put",
-      "Stay upright — this squat punishes leaning forward"
+      "Stay upright, this squat punishes leaning forward"
     ],
-    setupNote: "Start much lighter than a back squat — arm comfort limits the load"
+    setupNote: "Start much lighter than a back squat, arm comfort limits the load"
   },
   {
     slug: "bicycle-crunch",
@@ -8790,14 +8790,14 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     steps: [
       "Set seat height so your knee stays slightly bent at the bottom.",
-      "Pedal while pushing and pulling the handles — arms and legs together.",
+      "Pedal while pushing and pulling the handles, arms and legs together.",
       "Settle into a pace where you can still speak short sentences.",
       "Ride 5-10 minutes, easing off whenever your breathing runs away."
     ],
     mistakes: [
       "Sit tall instead of hunching over the handles",
       "Let your arms share the work, not just your legs",
-      "Start slower than feels impressive — this bike ramps up fast"
+      "Start slower than feels impressive, this bike ramps up fast"
     ],
     setupNote: "Seat height: slight knee bend at the pedal's farthest point"
   },
@@ -8838,14 +8838,14 @@ export const APP_EXERCISES: AppExercise[] = [
       "Grab one rope end in each hand and step back until it sags slightly.",
       "Bend your knees slightly and keep your chest up.",
       "Pump your arms up and down to send alternating waves down the rope.",
-      "Work 20-30 seconds, then rest about the same — that's one round."
+      "Work 20-30 seconds, then rest about the same, that's one round."
     ],
     mistakes: [
       "Stay in a slight squat the whole time",
       "Drive the waves with your arms, not your whole torso",
       "Keep breathing steadily through every wave"
     ],
-    setupNote: "Leave a little sag in the rope — it makes better waves"
+    setupNote: "Leave a little sag in the rope, it makes better waves"
   },
   {
     slug: "elliptical",
@@ -8888,7 +8888,7 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Stand tall instead of leaning on the console",
-      "Keep your heels down — tiptoes tire your calves fast",
+      "Keep your heels down, tiptoes tire your calves fast",
       "Face forward with level hips, no side-to-side rocking"
     ],
     setupNote: "Start at low resistance; add only once the motion feels smooth"
@@ -8928,16 +8928,16 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     steps: [
       "Pick one machine you know well and warm up 3-5 minutes easy.",
-      "Push hard for 30 seconds — breathing heavy, not all-out.",
+      "Push hard for 30 seconds, breathing heavy, not all-out.",
       "Recover easy for 60-90 seconds until your breath settles.",
       "Repeat 6-8 rounds, then cool down a few minutes."
     ],
     mistakes: [
       "Start at 80 percent effort, not 100",
-      "Take the full rest — it powers the next round",
+      "Take the full rest, it powers the next round",
       "Warm up fully before the first hard burst"
     ],
-    setupNote: "New to intervals? Use a bike — the safest place to push"
+    setupNote: "New to intervals? Use a bike, the safest place to push"
   },
   {
     slug: "jump-rope",
@@ -8972,10 +8972,10 @@ export const APP_EXERCISES: AppExercise[] = [
       "Size the rope: stand on its middle, handles reach your armpits.",
       "Jump about an inch off the floor on the balls of your feet.",
       "Spin the rope from your wrists, elbows tucked at your sides.",
-      "Go 30-60 seconds, rest, repeat — trips are part of learning."
+      "Go 30-60 seconds, rest, repeat, trips are part of learning."
     ],
     mistakes: [
-      "Jump small — an inch of air is plenty",
+      "Jump small, an inch of air is plenty",
       "Turn the rope with your wrists, not whole arms",
       "Land softly with a slight bend in your knees"
     ],
@@ -8991,7 +8991,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/long-run.mp4",
     posterUrl: "/video/exercises/long-run-poster.webp",
-    tagline: "The simplest cardio there is — one step at a time",
+    tagline: "The simplest cardio there is, one step at a time",
     muscles: [
       {
         muscle: "quads",
@@ -9022,12 +9022,12 @@ export const APP_EXERCISES: AppExercise[] = [
       "Pick a flat, familiar route and start with a 5-minute brisk walk.",
       "Ease into a jog slow enough to hold a conversation.",
       "Take short, quick steps that land under your body, not out front.",
-      "Walk whenever you need — walk-run mixes still count as running."
+      "Walk whenever you need, walk-run mixes still count as running."
     ],
     mistakes: [
       "Slow down until talking feels possible",
       "Land under your hips with short strides",
-      "Relax your shoulders and hands — tension wastes energy"
+      "Relax your shoulders and hands, tension wastes energy"
     ],
     setupNote: "Comfortable shoes and a flat route matter more than pace"
   },
@@ -9072,14 +9072,14 @@ export const APP_EXERCISES: AppExercise[] = [
       "Set the damper to 3-4, strap your feet in, grip the handle lightly.",
       "Push with your legs first, then lean back, then pull the handle in.",
       "Return in reverse: arms out, lean forward, then bend your knees.",
-      "Row easy for 5-10 minutes — smooth beats fast."
+      "Row easy for 5-10 minutes, smooth beats fast."
     ],
     mistakes: [
       "Drive with your legs first; arms finish the stroke",
-      "Keep the damper at 3-4 — higher isn't better",
+      "Keep the damper at 3-4, higher isn't better",
       "Keep your back long, hinging from the hips"
     ],
-    setupNote: "Damper at 3-4 — it's airflow, not a difficulty level"
+    setupNote: "Damper at 3-4, it's airflow, not a difficulty level"
   },
   {
     slug: "shuttle-run",
@@ -9091,7 +9091,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/running-intervals.mp4",
     posterUrl: "/video/exercises/running-intervals-poster.webp",
-    tagline: "Short runs with quick turns — speed plus agility",
+    tagline: "Short runs with quick turns, speed plus agility",
     muscles: [
       {
         muscle: "quads",
@@ -9125,7 +9125,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Turn with bent knees and low hips",
       "Start at three-quarter speed until turns feel controlled"
     ],
-    setupNote: "Grippy shoes and a dry floor — the turns demand traction"
+    setupNote: "Grippy shoes and a dry floor, the turns demand traction"
   },
   {
     slug: "ski-erg",
@@ -9173,7 +9173,7 @@ export const APP_EXERCISES: AppExercise[] = [
     mistakes: [
       "Use your whole body, not just your arms",
       "Hinge from your hips and keep your back long",
-      "Relax on the way up — power goes into the pull"
+      "Relax on the way up, power goes into the pull"
     ],
     setupNote: "Stand a small step back so the handles clear your head"
   },
@@ -9187,7 +9187,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/sled-pull.mp4",
     posterUrl: "/video/exercises/sled-pull-poster.webp",
-    tagline: "Drag a sled backward — hard work, zero impact",
+    tagline: "Drag a sled backward, hard work, zero impact",
     muscles: [
       {
         muscle: "quads",
@@ -9218,10 +9218,10 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     mistakes: [
       "Stay low with bent knees the whole trip",
-      "Keep your arms long — your legs do the pulling",
+      "Keep your arms long, your legs do the pulling",
       "Pick a weight you can move without jerking"
     ],
-    setupNote: "Start lighter than feels fair — sleds get heavy fast"
+    setupNote: "Start lighter than feels fair, sleds get heavy fast"
   },
   {
     slug: "sled-push",
@@ -9233,7 +9233,7 @@ export const APP_EXERCISES: AppExercise[] = [
     isTimer: false,
     videoUrl: "/video/exercises/sled-push.mp4",
     posterUrl: "/video/exercises/sled-push-poster.webp",
-    tagline: "Push a heavy sled — all effort, no impact",
+    tagline: "Push a heavy sled, all effort, no impact",
     muscles: [
       {
         muscle: "quads",
@@ -9263,11 +9263,11 @@ export const APP_EXERCISES: AppExercise[] = [
       "Push 15-20 meters, rest fully, repeat for 4-6 trips."
     ],
     mistakes: [
-      "Take small steps — big strides stall the sled",
+      "Take small steps, big strides stall the sled",
       "Keep your arms stiff so your legs deliver the push",
       "Rest fully between trips"
     ],
-    setupNote: "Go lighter than you think — a moving sled beats a stuck one"
+    setupNote: "Go lighter than you think, a moving sled beats a stuck one"
   },
   {
     slug: "sprints",
@@ -9308,16 +9308,16 @@ export const APP_EXERCISES: AppExercise[] = [
     ],
     steps: [
       "Warm up 5-10 minutes with easy jogging and a few faster strides.",
-      "Run fast — about 80 percent effort — for 10-15 seconds.",
+      "Run fast, about 80 percent effort, for 10-15 seconds.",
       "Walk back slowly and rest until you feel fully recovered.",
       "Do 4-6 sprints, stopping while your form still feels sharp."
     ],
     mistakes: [
       "Cap effort near 80 percent for your first sessions",
-      "Rest 1-2 minutes between runs — recovery makes better sprints",
+      "Rest 1-2 minutes between runs, recovery makes better sprints",
       "Warm up until you're sweating before the first sprint"
     ],
-    setupNote: "Hamstrings need a real warm-up — never sprint cold"
+    setupNote: "Hamstrings need a real warm-up, never sprint cold"
   },
   {
     slug: "stairmaster",
@@ -9353,7 +9353,7 @@ export const APP_EXERCISES: AppExercise[] = [
       }
     ],
     steps: [
-      "Start at a low level — 4-6 — with fingertips resting on the rails.",
+      "Start at a low level, 4-6, with fingertips resting on the rails.",
       "Place your whole foot on each step and stand tall.",
       "Push through your heel to feel your glutes working.",
       "Climb 10-15 minutes, lowering the level anytime it runs away."
@@ -9363,7 +9363,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Stand tall instead of hunching over the console",
       "Put your whole foot on the step, not just toes"
     ],
-    setupNote: "Start slower than you'd guess — level 5 is honest work"
+    setupNote: "Start slower than you'd guess, level 5 is honest work"
   },
   {
     slug: "stationary-bike",
@@ -9405,7 +9405,7 @@ export const APP_EXERCISES: AppExercise[] = [
       "Pedal in smooth circles, not stomping downstrokes",
       "Use enough resistance to feel gentle pushback"
     ],
-    setupNote: "Seat height decides comfort — slight knee bend at the bottom"
+    setupNote: "Seat height decides comfort, slight knee bend at the bottom"
   },
   {
     slug: "swim",
@@ -9447,14 +9447,14 @@ export const APP_EXERCISES: AppExercise[] = [
     steps: [
       "Pick a free lane, put on goggles, and ease into the water.",
       "Push off gently and swim easy freestyle, breathing every two or three strokes.",
-      "Rest at the wall whenever you need — short lengths are fine.",
+      "Rest at the wall whenever you need, short lengths are fine.",
       "Build up to 10-20 minutes of relaxed swimming, resting between lengths."
     ],
     mistakes: [
       "Breathe out slowly underwater instead of holding your breath",
       "Keep strokes long and relaxed, not fast and splashy",
       "Look down at the pool floor to keep your hips high",
-      "Rest as often as you need — easy pace beats distance"
+      "Rest as often as you need, easy pace beats distance"
     ],
     setupNote: "Choose a quiet lane that matches your speed"
   },

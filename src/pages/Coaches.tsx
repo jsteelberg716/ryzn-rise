@@ -31,7 +31,7 @@ import CoachDashboardPreview from '@/components/coaches/CoachDashboardPreview';
 // the register block instead of a dead hash.
 
 const CONTACT_EMAIL = 'jackwork716@gmail.com';
-const CONTACT_SUBJECT = encodeURIComponent('RYZN for Coaches — Register My Team');
+const CONTACT_SUBJECT = encodeURIComponent('RYZN for Coaches: Register My Team');
 const CONTACT_BODY = encodeURIComponent(
   "Hi Jack,\n\nI'm a coach/trainer interested in RYZN for Coaches.\n\nSport / discipline:\nTeam or client count:\nWhat I'm looking for:\n"
 );
@@ -40,14 +40,14 @@ const contactHref = `mailto:${CONTACT_EMAIL}?subject=${CONTACT_SUBJECT}&body=${C
 // Broadcast-style verified-log ticker under the hero — the page opens
 // on PROOF rolling in, like a wire feed off the weight room floor.
 const tickerItems = [
-  'M. CARTER — SESSION COMPLETE · 14,200 LB VOLUME',
+  'M. CARTER · SESSION COMPLETE · 14,200 LB VOLUME',
   'SQUAD PROTEIN COMPLIANCE 91%',
-  'D. OKAFOR — 2,140 CAL LOGGED',
-  'FLAG CLEARED — J. REYES BACK ON TARGET',
+  'D. OKAFOR · 2,140 CAL LOGGED',
+  'FLAG CLEARED · J. REYES BACK ON TARGET',
   'O-LINE GROUP · 6/6 SESSIONS THIS WEEK',
-  'T. BROOKS — NEW PR · TRAP BAR 585',
-  'SUNDAY REPORT GENERATED — 53 ATHLETES',
-  'MACROS APPLIED — FULL ROSTER · 1 TAP',
+  'T. BROOKS · NEW PR · TRAP BAR 585',
+  'SUNDAY REPORT GENERATED · 53 ATHLETES',
+  'MACROS APPLIED · FULL ROSTER · 1 TAP',
 ];
 
 // Count-up stat for the proof band. Numbers earn the scroll.
@@ -118,7 +118,7 @@ const bands = [
     points: [
       { icon: Users, text: 'Invite the roster with one code' },
       { icon: Trophy, text: 'Weekly leaderboard from real logs' },
-      { icon: CheckCircle2, text: 'Auto-verified — nothing self-reported' },
+      { icon: CheckCircle2, text: 'Auto-verified, nothing self-reported' },
     ],
   },
   {
@@ -129,7 +129,7 @@ const bands = [
     points: [
       { icon: ClipboardList, text: 'Multi-week programs & session drops' },
       { icon: Dumbbell, text: '150+ lifts, full conditioning library' },
-      { icon: CheckCircle2, text: 'Completion boards — who did the work' },
+      { icon: CheckCircle2, text: 'Completion boards, who did the work' },
     ],
   },
   {
@@ -220,11 +220,11 @@ const rankStyle: Record<number, string> = {
 // readout that surfaces on hover.
 const reportDays = [
   { label: 'Mon', v: 42, note: 'Team fueling at 42% of target' },
-  { label: 'Tue', v: 58, note: 'Recovery day — 58% logged' },
+  { label: 'Tue', v: 58, note: 'Recovery day, 58% logged' },
   { label: 'Wed', v: 50, note: 'Mid-week dip, 50% on plan' },
-  { label: 'Thu', v: 72, note: 'Back on track — 72% fueled' },
+  { label: 'Thu', v: 72, note: 'Back on track, 72% fueled' },
   { label: 'Fri', v: 66, note: 'Pre-game taper, 66%' },
-  { label: 'Sat', v: 84, note: 'Game day — 84% dialed in' },
+  { label: 'Sat', v: 84, note: 'Game day, 84% dialed in' },
   { label: 'Sun', v: 91, note: 'Best day: 91% team compliance' },
 ];
 
@@ -486,7 +486,7 @@ const FlagIntelCard = () => {
                 </div>
                 <p className="text-[11px] leading-relaxed text-foreground/65">
                   Sustained resting-HR elevation usually means illness, overtraining, or poor
-                  recovery — the body fighting something instead of absorbing training.
+                  recovery, the body fighting something instead of absorbing training.
                 </p>
               </div>
               <button
@@ -500,7 +500,7 @@ const FlagIntelCard = () => {
         </AnimatePresence>
       </div>
       <p className="mt-5 text-xs text-foreground/45">
-        Anomalies surface to your inbox before they become problems — every flag explains what
+        Anomalies surface to your inbox before they become problems, every flag explains what
         changed, why it matters, and its team impact.
       </p>
     </IntelCard>
@@ -519,7 +519,7 @@ const ReportIntelCard = () => {
         <span className="text-[10px] font-semibold text-foreground/35 mb-4">Jul 7</span>
       </div>
       <p className="text-[15px] font-bold text-foreground leading-snug">
-        Team fueling is up 9% — three athletes need eyes this week.
+        Team fueling is up 9%, three athletes need eyes this week.
       </p>
       <div className="mt-4 space-y-2.5">
         <div className="flex gap-2.5">
@@ -581,7 +581,7 @@ const ReportIntelCard = () => {
         {reportDays[active].note}
       </div>
       <p className="mt-4 text-xs text-foreground/45">
-        A full report card lands every Sunday morning — team-wide for staff, personal for every
+        A full report card lands every Sunday morning, team-wide for staff, personal for every
         athlete. Hover any day to break it down.
       </p>
     </IntelCard>
@@ -661,7 +661,7 @@ const MacroIntelCard = () => {
                 </div>
               </div>
               <p className="mt-2 text-[11px] text-foreground/55">
-                Quarterback · High School — maintenance fueling, steady energy.
+                Quarterback · High School, maintenance fueling, steady energy.
               </p>
               <button
                 onClick={() => setApplied(true)}
@@ -674,7 +674,7 @@ const MacroIntelCard = () => {
         </AnimatePresence>
       </div>
       <p className="mt-5 text-xs text-foreground/45">
-        Position- and league-aware targets for the whole roster, one tap to apply — tuned per
+        Position- and league-aware targets for the whole roster, one tap to apply, tuned per
         athlete from their real bodyweight and training load.
       </p>
     </IntelCard>
@@ -700,7 +700,7 @@ const Coaches = () => {
 
   return (
     /* Lifted from the site's near-black to #17171c per Jack 2026-09-01
-       ("lighten up the background") — section grades below match it. */
+       ("lighten up the background"), section grades below match it. */
     <div className="min-h-screen bg-[#17171c] text-foreground">
       {/* Shared subpage nav — consistent across Scan / Coaches / Reviews
           so every page stays reachable from every other page. */}
@@ -759,7 +759,7 @@ const Coaches = () => {
             variants={fadeUpVariant}
             className="mt-5 text-foreground/80 text-lg lg:text-xl max-w-[560px] leading-relaxed"
           >
-            Every rep, every meal, every athlete on your roster — verified and in your
+            Every rep, every meal, every athlete on your roster, verified and in your
             pocket. Not self-reported. Not a spreadsheet. Proof.
           </motion.p>
           <motion.div variants={fadeUpVariant} className="mt-8 flex flex-wrap items-center gap-4">
@@ -835,7 +835,7 @@ const Coaches = () => {
               value={100}
               suffix="%"
               label="Verified data"
-              sub="Points, streaks, and rankings come from logged workouts and nutrition — athletes can't game it."
+              sub="Points, streaks, and rankings come from logged workouts and nutrition, athletes can't game it."
             />
             <BigStat
               value={0}
@@ -950,7 +950,7 @@ const Coaches = () => {
               The numbers do the coaching.
             </motion.h2>
             <motion.p variants={fadeUpVariant} className="mt-4 text-foreground/70 text-lg">
-              Every metric below is computed from real logged workouts and nutrition —
+              Every metric below is computed from real logged workouts and nutrition,
               nothing self-reported, nothing gamed.
             </motion.p>
           </motion.div>
@@ -1039,7 +1039,7 @@ const Coaches = () => {
             variants={fadeUpVariant}
             className="mt-5 text-foreground/75 text-lg leading-relaxed max-w-[540px] mx-auto"
           >
-            RYZN for Coaches is invite-only and priced per program — pro to prep, every
+            RYZN for Coaches is invite-only and priced per program, pro to prep, every
             deal is built around your roster. Tell me about your team and you&apos;ll talk
             directly with the founder. Your athletes never pay a cent.
           </motion.p>
@@ -1053,7 +1053,7 @@ const Coaches = () => {
             </a>
           </motion.div>
           <motion.p variants={fadeUpVariant} className="mt-4 text-xs text-foreground/45">
-            {CONTACT_EMAIL} — replies come from the founder, usually same-day.
+            {CONTACT_EMAIL}, replies come from the founder, usually same-day.
           </motion.p>
         </motion.div>
       </section>

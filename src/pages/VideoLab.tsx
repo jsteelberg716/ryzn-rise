@@ -17,15 +17,15 @@ interface FilterState {
 }
 
 /* rawFilter presets use the SVG luma-key filters defined at the bottom of
-   the page: no inversion at all — a mask finds the bright background
+   the page: no inversion at all, a mask finds the bright background
    (measured: it's a vignette, 0.72–0.97 luminance) and paints just it
    dark, leaving the figure and its shading exactly as filmed. Sliders
    don't apply to these. */
 const PRESETS: { name: string; note: string; f?: FilterState; rawFilter?: string }[] = [
   { name: "Original", note: "As purchased", f: { invert: 0, hue: 0, brightness: 100, contrast: 100, saturate: 100 } },
-  { name: "Green swap", note: "LIVE on pages now — red → green, light bg", f: { invert: 0, hue: 120, brightness: 100, contrast: 100, saturate: 100 } },
+  { name: "Green swap", note: "LIVE on pages now, red → green, light bg", f: { invert: 0, hue: 120, brightness: 100, contrast: 100, saturate: 100 } },
   { name: "True dark", note: "Bg keyed to black, figure untouched", rawFilter: "url(#ryzn-bgkey)" },
-  { name: "True dark (safe)", note: "Gentler key — protects figure highlights", rawFilter: "url(#ryzn-bgkey-safe)" },
+  { name: "True dark (safe)", note: "Gentler key, protects figure highlights", rawFilter: "url(#ryzn-bgkey-safe)" },
   { name: "Emerald light", note: "Light bg, richer green", f: { invert: 0, hue: 128, brightness: 102, contrast: 104, saturate: 145 } },
 ];
 
@@ -107,7 +107,7 @@ const VideoLab = () => {
       <div className="mx-auto max-w-5xl px-6 pt-8">
         <h1 className="text-3xl font-bold">Restyle the demo clips</h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          One CSS filter rethemes every MoveKit clip — red becomes green, light becomes dark. Tap a
+          One CSS filter rethemes every MoveKit clip, red becomes green, light becomes dark. Tap a
           preset, fine-tune, then tell Claude which look wins.
         </p>
 
@@ -146,7 +146,7 @@ const VideoLab = () => {
             </h2>
             {raw && (
               <p className="text-xs text-muted-foreground">
-                Tone-curve preset active — dragging a slider switches back to slider mode.
+                Tone-curve preset active, dragging a slider switches back to slider mode.
               </p>
             )}
             <Slider label="Invert (dark mode)" min={0} max={100} value={f.invert} onChange={set("invert")} unit="%" />

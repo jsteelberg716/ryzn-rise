@@ -63,8 +63,8 @@ const RyznTagSection = () => {
           variants={fadeUpVariant}
           className="mt-4 text-muted-foreground mx-auto max-w-[640px] text-[1.0625rem]"
         >
-          A tiny NFC sticker on every machine. Phone to puck — RYZN opens to
-          the right exercise, set count and weight ready to go.
+          A tiny NFC sticker on every machine. Tap it and the right exercise
+          opens, sets and weight ready to go.
         </motion.p>
       </motion.div>
 

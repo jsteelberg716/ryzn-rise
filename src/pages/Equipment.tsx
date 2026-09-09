@@ -22,7 +22,7 @@ import {
 const APP_STORE_URL = "https://apps.apple.com/us/app/ryzn/id6761982333";
 
 /* Retheme for MoveKit demo clips (gray figure / white bg / red highlight).
-   "Green swap" — red→green, light bg kept — per Jack while the dark
+   "Green swap", red→green, light bg kept, per Jack while the dark
    variants get dialed in at /video-lab. */
 const CLIP_FILTER = "hue-rotate(var(--clip-rotate, 120deg))";
 
@@ -156,7 +156,7 @@ const Equipment = () => {
 
   useEffect(() => {
     document.title = item
-      ? `${selected ? selected.name : item.name} — How to do it | RYZN`
+      ? `${selected ? selected.name : item.name}. How to do it | RYZN`
       : "RYZN Equipment";
   }, [item, selected]);
 
@@ -216,7 +216,7 @@ const Equipment = () => {
               ))}
               {visibleExercises.length === 0 && (
                 <p className="text-sm text-muted-foreground">
-                  Nothing here for that filter — tap All.
+                  Nothing here for that filter, tap All.
                 </p>
               )}
             </div>

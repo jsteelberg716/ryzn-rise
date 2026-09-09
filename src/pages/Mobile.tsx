@@ -557,7 +557,7 @@ const Mobile = () => {
           <ul className="mt-5 space-y-2.5 text-sm">
             {[
               'Photo + voice food logging',
-              'Exercise photo scan — snap any machine',
+              'Exercise photo scan, snap any machine',
               'Real-time muscle map',
               'AI-driven progression',
               'Apple Watch heart-rate sync',
@@ -571,8 +571,8 @@ const Mobile = () => {
             ))}
           </ul>
           <p className="mt-5 pt-4 border-t border-primary/10 text-center text-xs text-muted-foreground/70 leading-relaxed">
-            Built by one passionate developer who lives in the gym —
-            new features ship constantly.
+            Built by one passionate developer who lives in the gym.
+            New features ship constantly.
           </p>
         </motion.div>
       </section>
@@ -600,7 +600,7 @@ const Mobile = () => {
             Train with<br />intelligence.
           </h2>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto">
-            The fitness app built for iPhone — not ported to it. Download and start your first session today.
+            The fitness app built for iPhone, not ported to it. Download and start your first session today.
           </p>
           <a
             href="https://apps.apple.com/us/app/ryzn/id6761982333"
@@ -739,7 +739,7 @@ function MuscleMapMobile() {
           Every set <span className="gradient-text">lights up</span> your body.
         </h2>
         <p className="mt-3 text-sm text-muted-foreground max-w-sm mx-auto">
-          Real-time heatmap tracks which muscles you're hitting — and which still need work.
+          Real-time heatmap tracks which muscles you're hitting, and which still need work.
         </p>
       </motion.div>
 
@@ -822,7 +822,7 @@ const FUEL_CHIPS: Array<{
   highlight?: boolean;
 }> = [
   { icon: Camera, title: 'Snap', copy: 'AI IDs the plate in under a second.' },
-  { icon: Mic, title: 'Speak', copy: 'Narrate tweaks — "no rice, extra chicken."', highlight: true },
+  { icon: Mic, title: 'Speak', copy: 'Narrate tweaks, "no rice, extra chicken."', highlight: true },
   { icon: List, title: 'Re-log', copy: 'Yesterday’s lunch in one tap.' },
   { icon: Heart, title: 'HR fuse', copy: 'Live heart-rate tightens accuracy.' },
 ];
@@ -848,7 +848,7 @@ function FuelDemoMobile() {
           Take a picture. <span className="gradient-text">Speak the details.</span>
         </h2>
         <p className="mt-3 text-sm text-muted-foreground max-w-sm mx-auto">
-          Vision and voice fuse into one log — stacked against the calories you actually burned.
+          Vision and voice fuse into one log, stacked against the calories you actually burned.
         </p>
       </motion.div>
 

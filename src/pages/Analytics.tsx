@@ -274,7 +274,7 @@ const Analytics = () => {
             Traffic <span className="gradient-text">Dashboard</span>
           </motion.h1>
           <motion.p variants={fadeUpVariant} className="mt-4 text-muted-foreground">
-            Your own pageview counter, visitor map, and referrer board — running on Vercel serverless
+            Your own pageview counter, visitor map, and referrer board, running on Vercel serverless
             + Upstash Redis. Nothing leaves your infrastructure.
           </motion.p>
         </motion.section>
@@ -355,13 +355,13 @@ ANALYTICS_PASSWORD=pick-a-password`}
               <StatCard
                 icon={TrendingUp}
                 label="Top page"
-                value={stats.paths[0]?.name?.slice(0, 14) || '—'}
+                value={stats.paths[0]?.name?.slice(0, 14) || '·'}
                 sub={stats.paths[0] ? `${stats.paths[0].value} views` : ''}
               />
               <StatCard
                 icon={Globe2}
                 label="Top country"
-                value={stats.countries[0]?.name || '—'}
+                value={stats.countries[0]?.name || '·'}
                 sub={stats.countries[0] ? `${stats.countries[0].value} views` : ''}
               />
             </motion.section>
@@ -375,7 +375,7 @@ ANALYTICS_PASSWORD=pick-a-password`}
             >
               <div className="glass-card rounded-[24px] p-6 md:p-8">
                 <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-4">
-                  Pageviews — last 30 days
+                  Pageviews, last 30 days
                 </h3>
                 <div style={{ width: '100%', height: 300 }}>
                   <ResponsiveContainer>
@@ -475,7 +475,7 @@ ANALYTICS_PASSWORD=pick-a-password`}
                           </td>
                           <td className="px-4 py-3 text-accent-green font-mono">{r.path}</td>
                           <td className="px-4 py-3 text-foreground font-semibold">
-                            {r.source && r.source !== '(none)' ? r.source : <span className="text-muted-foreground/40">—</span>}
+                            {r.source && r.source !== '(none)' ? r.source : <span className="text-muted-foreground/40">·</span>}
                           </td>
                           <td className="px-4 py-3 text-muted-foreground">{r.ref}</td>
                           <td className="px-4 py-3 text-muted-foreground">{r.country}</td>

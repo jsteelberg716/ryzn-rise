@@ -72,7 +72,7 @@ const OPTIONS: Record<Exclude<FieldKey, 'open_feedback'>, Array<{ value: string;
     { value: 'nothing_yet',       label: "Haven't found one yet" },
   ],
   would_recommend: [
-    { value: 'definitely', label: 'Definitely — already have' },
+    { value: 'definitely', label: 'Definitely, already have' },
     { value: 'probably',   label: 'Probably' },
     { value: 'maybe',      label: 'Maybe, depends' },
     { value: 'not_yet',    label: 'Not yet' },
@@ -215,7 +215,7 @@ const Feedback = () => {
         if (!data.text) throw new Error('Empty grammar response');
         setForm((prev) => ({ ...prev, open_feedback: data.text! }));
         setMicStatus('done');
-        setMicStatusText('✓ Cleaned up — tap to add more');
+        setMicStatusText('✓ Cleaned up, tap to add more');
       } catch (err) {
         console.error('[feedback] grammar cleanup failed', err);
         // Keep the user's raw transcript exactly as captured — never

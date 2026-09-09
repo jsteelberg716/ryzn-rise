@@ -41,15 +41,15 @@ const COLOR_RED = "rgba(255,107,107,0.9)";
 
 const legend = [
   { color: COLOR_GRAY, label: 'Untrained this week' },
-  { color: COLOR_BLUE, label: 'Underworked — needs more volume' },
+  { color: COLOR_BLUE, label: 'Underworked · needs more volume' },
   { color: COLOR_GREEN, label: 'Optimal training volume' },
-  { color: COLOR_RED, label: 'Overworked — consider recovery' },
+  { color: COLOR_RED, label: 'Overworked · needs recovery' },
 ];
 
 const features = [
   '16 muscle groups tracked with biomechanical accuracy',
   'Updates live during your workout as you complete sets',
-  'Front and back views — tap to flip',
+  'Front and back views, tap to flip',
   'Exercise-specific activation percentages',
 ];
 
@@ -194,9 +194,8 @@ const MuscleMapSection = () => {
             See exactly what you're working. Every rep.
           </motion.h2>
           <motion.p variants={fadeUpVariant} className="mt-6 text-muted-foreground leading-relaxed text-[1.0625rem]">
-            After every set, your body lights up. RYZN's real-time muscle map
-            tracks which muscles you've trained, how hard you hit them, and what
-            needs more attention — so you never waste a workout on imbalance.
+            After every set, your body lights up. The map shows what you
+            trained, how hard you hit it, and what needs attention next.
           </motion.p>
 
           <motion.div variants={fadeUpVariant} className="mt-6 space-y-2">

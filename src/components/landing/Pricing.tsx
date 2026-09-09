@@ -11,7 +11,7 @@ const proFeatures = [
   "Shareable post-workout cards",
   "Progress photos & workout history",
   "Apple Health & iCloud sync",
-  "Patent-pending calorie expenditure engine — measures mechanical work, not heart-rate proxy",
+  "Patent-pending calorie engine that measures mechanical work, not heart rate",
   "AI camera food logging",
   "Advanced calorie & macro analytics",
   "Priority access to new features",
@@ -28,7 +28,7 @@ const coachTier = {
     "Pattern-recognition AI for whole-body health",
     "Connects mental health to physical signals",
     "Spots habits hurting performance & recovery",
-    "Personalized to your baseline — not averages",
+    "Personalized to your baseline, not averages",
   ],
 };
 
@@ -37,7 +37,7 @@ const Pricing = () => {
   const [coachOpen, setCoachOpen] = useState(false);
   const proPrice = annual ? "$80" : "$10";
   const proPeriod = annual ? "/ year" : "/ month";
-  const proSubtext = annual ? "Just $6.67/mo — save 33%" : "Billed monthly";
+  const proSubtext = annual ? "Just $6.67/mo, save 33%" : "Billed monthly";
 
   return (
     <section id="pricing" className="relative bg-background py-20 lg:py-32">
@@ -122,7 +122,7 @@ const Pricing = () => {
               </div>
               <p className="text-muted-foreground/60 text-xs mt-1">{proSubtext} · Cancel anytime</p>
               <p className="text-primary text-xs font-semibold mt-2">
-                Start with a 3-day free trial — no charge until day 4.
+                Start with a 3-day free trial. No charge until day 4.
               </p>
 
               <div className="mt-6 space-y-3 flex-1">
@@ -223,13 +223,13 @@ const Pricing = () => {
                 RYZN <span className="gradient-text">Coach</span>
               </h3>
               <p className="mt-3 text-muted-foreground leading-relaxed">
-                An AI coach that uses pattern recognition across your daily signals to find the
-                habits silently shaping how you feel — and helps you fix them.
+                An AI coach that reads your daily signals, finds the habits
+                shaping how you feel, and helps you fix them.
               </p>
 
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3">
                 {[
-                  { t: 'Whole-body pattern recognition', d: 'Heart rate, sleep, hydration, alcohol, screentime, food, training — all watched together.' },
+                  { t: 'Whole-body pattern recognition', d: 'Heart rate, sleep, hydration, alcohol, screentime, food, and training, watched together.' },
                   { t: 'Mental health via physical signals', d: 'Targets the root cause in your body before it shows up in your head.' },
                   { t: 'Habit-level diagnosis', d: 'Surfaces the daily behaviors quietly draining your recovery and mood.' },
                   { t: 'Personalized to your baseline', d: 'Compares you to YOU, not population averages. Built on your RYZN history.' },

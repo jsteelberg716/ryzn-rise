@@ -229,17 +229,15 @@ const ShareCards = () => {
             Your workout deserves a moment.
           </motion.h2>
           <motion.p variants={fadeUpVariant} className="mt-6 text-muted-foreground leading-relaxed text-[1.0625rem]">
-            Finish a session and get a card worth posting. RYZN generates
-            a beautiful branded summary after every workout — complete with
-            your muscle map heatmap, stats, and branding. Designed for
-            Instagram Stories, TikTok, and iMessage.
+            Finish a session, get a card worth posting. Your muscle map, stats,
+            and PRs in a summary built for Stories, TikTok, and iMessage.
           </motion.p>
           <motion.div variants={fadeUpVariant} className="mt-6 space-y-2 text-muted-foreground text-sm">
             {[
-              'Auto-generated after every completed workout',
+              'Auto-generated after every workout',
               'Shows duration, volume, exercises, sets, and your muscle map',
               'Front & back muscle heatmap with activation levels',
-              'One-tap to iOS ShareSheet — post anywhere instantly',
+              'One tap to the iOS share sheet',
               "Subtle 'Tracked with RYZN' watermark drives organic installs",
             ].map(f => (
               <div key={f} className="flex items-start gap-2">

@@ -53,7 +53,7 @@ const ENTRIES: Entry[] = [
       'bench press', 'squat', 'deadlift', 'curl',
     ],
     reply:
-      "The Exercise Library has every one of the 238 movements RYZN tracks — each with a live animated demo, step-by-step setup, quick form cues, and front/back muscle maps showing exactly what it works. Filter by muscle group, then by equipment, or just search. It's free for anyone, no app needed — and it even matches whatever theme color you've picked on the site.",
+      "The Exercise Library has every one of the 238 movements RYZN tracks, each with a live animated demo, step-by-step setup, quick form cues, and front/back muscle maps showing exactly what it works. Filter by muscle group, then by equipment, or just search. It's free for anyone, no app needed, and it even matches whatever theme color you've picked on the site.",
     navigate: 'exercises',
   },
 
@@ -66,7 +66,7 @@ const ENTRIES: Entry[] = [
       'school', 'my team',
     ],
     reply:
-      "RYZN for Coaches gives your whole roster to you in one dashboard: every athlete's workouts, nutrition, muscle-focus map, and strength trends — pulled straight from their logs, never self-reported, so nobody can game it. You get auto-verified leaderboards, one-tap calorie & macro assignments, and weekly reports. Athletes get RYZN Pro included. It's invite-only right now — the For Coaches page has the details and the 'Become a Coach' button.",
+      "RYZN for Coaches gives your whole roster to you in one dashboard: every athlete's workouts, nutrition, muscle-focus map, and strength trends, pulled straight from their logs, never self-reported, so nobody can game it. You get auto-verified leaderboards, one-tap calorie & macro assignments, and weekly reports. Athletes get RYZN Pro included. It's invite-only right now, the For Coaches page has the details and the 'Become a Coach' button.",
     navigate: 'coaches',
   },
 
@@ -90,7 +90,7 @@ const ENTRIES: Entry[] = [
       'plan',
     ],
     reply:
-      "RYZN Pro is $10/month with a 3-day free trial. No charge until day 4 — cancel during the trial and you pay nothing. After that, billing runs through Apple. Cancel anytime via Settings → Apple ID → Subscriptions.",
+      "RYZN Pro is $10/month with a 3-day free trial. No charge until day 4, cancel during the trial and you pay nothing. After that, billing runs through Apple. Cancel anytime via Settings → Apple ID → Subscriptions.",
     navigate: 'pricing',
   },
 
@@ -102,7 +102,7 @@ const ENTRIES: Entry[] = [
       'thermodynamic', 'burn',
     ],
     reply:
-      "RYZN's calorie engine models the physics of energy balance — BMR + thermic effect of food + NEAT (everyday movement) + EAT (your workouts) + EPOC (post-workout afterburn). Most apps just multiply weight by an activity-level constant. RYZN actually computes each component. Indirect-calorimetry validation in partnership with the University of Arizona Kinesiology Lab is planned for 2026.",
+      "RYZN's calorie engine models the physics of energy balance. BMR + thermic effect of food + NEAT (everyday movement) + EAT (your workouts) + EPOC (post-workout afterburn). Most apps just multiply weight by an activity-level constant. RYZN actually computes each component. Indirect-calorimetry validation in partnership with the University of Arizona Kinesiology Lab is planned for 2026.",
     navigate: 'validation',
   },
 
@@ -113,7 +113,7 @@ const ENTRIES: Entry[] = [
       'heart rate', 'hr', 'pulse',
     ],
     reply:
-      "Yes — RYZN ships with a native Apple Watch companion app. It pulls live heart rate during workouts, shows the current exercise + set count + idle calorie burn, and runs its own workout session for HR accuracy. Pairs automatically once you install both apps.",
+      "Yes. RYZN ships with a native Apple Watch companion app. It pulls live heart rate during workouts, shows the current exercise + set count + idle calorie burn, and runs its own workout session for HR accuracy. Pairs automatically once you install both apps.",
   },
 
   // ── Voice food logging ──────────────────────────────────────────
@@ -123,7 +123,7 @@ const ENTRIES: Entry[] = [
       'say', 'dictate', 'narrate', 'audio',
     ],
     reply:
-      "Hold the mic, narrate your meal in plain English (\"half a chicken sandwich and a coke\"), let go. RYZN transcribes on-device with Apple Speech, then AI estimates calories + macros. You can refine in plain English too — say \"actually just half\" and the macros adjust live.",
+      "Hold the mic, narrate your meal in plain English (\"half a chicken sandwich and a coke\"), let go. RYZN transcribes on-device with Apple Speech, then AI estimates calories + macros. You can refine in plain English too, say \"actually just half\" and the macros adjust live.",
   },
 
   // ── Photo food logging ──────────────────────────────────────────
@@ -133,7 +133,7 @@ const ENTRIES: Entry[] = [
       'pic', 'photograph',
     ],
     reply:
-      "Snap a photo of your meal. RYZN identifies the food, estimates portion sizes from visual cues, and returns calories + macros in about 2 seconds. Photo and voice work in the same flow — speak corrections after the snap if the AI got something wrong.",
+      "Snap a photo of your meal. RYZN identifies the food, estimates portion sizes from visual cues, and returns calories + macros in about 2 seconds. Photo and voice work in the same flow, speak corrections after the snap if the AI got something wrong.",
   },
 
   // ── Muscle map ──────────────────────────────────────────────────
@@ -144,7 +144,7 @@ const ENTRIES: Entry[] = [
       'volume',
     ],
     reply:
-      "After every set, your body lights up. RYZN tracks 16 muscle groups with biomechanical accuracy — green = optimal volume for the week, red = overworked, blue = underworked. Front and back views, tap to flip. Updates live during your workout.",
+      "After every set, your body lights up. RYZN tracks 16 muscle groups with biomechanical accuracy, green = optimal volume for the week, red = overworked, blue = underworked. Front and back views, tap to flip. Updates live during your workout.",
   },
 
   // ── Progression / smart overload ────────────────────────────────
@@ -165,7 +165,7 @@ const ENTRIES: Entry[] = [
       'scan tag', 'machine', 'puck',
     ],
     reply:
-      "RYZN Tags are small NFC stickers placed on machines, racks, or benches. With the app, a tap opens straight to that exercise with last session's weight + sets prefilled. Without the app, the same tap pulls up a free animated guide for that exact machine — or a whole gallery for dumbbells, cables, and the like.",
+      "RYZN Tags are small NFC stickers placed on machines, racks, or benches. With the app, a tap opens straight to that exercise with last session's weight + sets prefilled. Without the app, the same tap pulls up a free animated guide for that exact machine, or a whole gallery for dumbbells, cables, and the like.",
     navigate: 'ryzn-tag',
   },
 
@@ -177,7 +177,7 @@ const ENTRIES: Entry[] = [
       'vs', 'versus', 'better than', 'why ryzn', 'why use',
     ],
     reply:
-      "Three big things set RYZN apart: (1) the calorie engine actually models physics — most apps just multiply weight by an activity-level constant; (2) voice-first food logging — speak the meal, no searching a database; (3) real-time muscle maps + progressive-overload AI that suggests when to add weight. Built for lifters who care about accuracy.",
+      "Three big things set RYZN apart: (1) the calorie engine actually models physics, most apps just multiply weight by an activity-level constant; (2) voice-first food logging, speak the meal, no searching a database; (3) real-time muscle maps + progressive-overload AI that suggests when to add weight. Built for lifters who care about accuracy.",
     navigate: 'features',
   },
 
@@ -188,7 +188,7 @@ const ENTRIES: Entry[] = [
       'quit', 'leave', 'end subscription', 'money back',
     ],
     reply:
-      "Cancel anytime — Settings → Apple ID → Subscriptions → RYZN → Cancel. For refunds, Apple handles billing for us; request through reportaproblem.apple.com. Cancel during the 3-day trial and you're charged $0.",
+      "Cancel anytime. Settings → Apple ID → Subscriptions → RYZN → Cancel. For refunds, Apple handles billing for us; request through reportaproblem.apple.com. Cancel during the 3-day trial and you're charged $0.",
   },
 
   // ── Privacy ─────────────────────────────────────────────────────
@@ -198,7 +198,7 @@ const ENTRIES: Entry[] = [
       'share data', 'personal info', 'gdpr', 'ccpa', 'who sees',
     ],
     reply:
-      "Your data stays yours. Voice is transcribed on-device with Apple Speech (audio never leaves your phone). Food photos + voice text get sent only to RYZN's AI analysis service — never sold, shared with advertisers, or used for ad targeting. Full policy: ryznrise.com/privacy.",
+      "Your data stays yours. Voice is transcribed on-device with Apple Speech (audio never leaves your phone). Food photos + voice text get sent only to RYZN's AI analysis service, never sold, shared with advertisers, or used for ad targeting. Full policy: ryznrise.com/privacy.",
     navigate: 'privacy',
   },
 
@@ -210,7 +210,7 @@ const ENTRIES: Entry[] = [
       'version of ios',
     ],
     reply:
-      "RYZN is iPhone-only — iOS 15.0+. No Android version planned right now (the app is built natively in SwiftUI to take full advantage of iOS hardware — HealthKit, NFC, the camera pipeline, on-device Speech). If you have an iPhone XS or newer, you're good.",
+      "RYZN is iPhone-only, iOS 15.0+. No Android version planned right now (the app is built natively in SwiftUI to take full advantage of iOS hardware: HealthKit, NFC, the camera pipeline, on-device Speech). If you have an iPhone XS or newer, you're good.",
   },
 
   // ── Sign up / download ──────────────────────────────────────────
@@ -221,7 +221,7 @@ const ENTRIES: Entry[] = [
       'how do i get', 'where can i get',
     ],
     reply:
-      "Search 'RYZN' on the App Store, or hit the Get RYZN button on this page. iOS 15+ required. First-time setup is about 30 seconds — height, weight, goals, accent color — then you're in.",
+      "Search 'RYZN' on the App Store, or hit the Get RYZN button on this page. iOS 15+ required. First-time setup is about 30 seconds, height, weight, goals, accent color, then you're in.",
   },
 
   // ── Cardio ──────────────────────────────────────────────────────
@@ -232,7 +232,7 @@ const ENTRIES: Entry[] = [
       'outdoor',
     ],
     reply:
-      "Yes — RYZN logs cardio (outdoor runs, walks, hikes, bike rides, indoor treadmill) with GPS route tracking, live pace, heart rate from Apple Watch, and calories computed by the engine rather than a generic MET table. Outdoor sessions save the route so you can review past runs.",
+      "Yes. RYZN logs cardio (outdoor runs, walks, hikes, bike rides, indoor treadmill) with GPS route tracking, live pace, heart rate from Apple Watch, and calories computed by the engine rather than a generic MET table. Outdoor sessions save the route so you can review past runs.",
   },
 
   // ── HealthKit / Apple Health ────────────────────────────────────
@@ -242,7 +242,7 @@ const ENTRIES: Entry[] = [
       'sync', 'integrate', 'integration', 'permissions', 'export',
     ],
     reply:
-      "Yes — RYZN reads from Apple Health (height, weight, heart rate, sleep, prior workouts) and writes workouts back. Permissions are requested on first launch and are granular per data type — grant only what you want.",
+      "Yes. RYZN reads from Apple Health (height, weight, heart rate, sleep, prior workouts) and writes workouts back. Permissions are requested on first launch and are granular per data type, grant only what you want.",
   },
 
   // ── Gym tracking ────────────────────────────────────────────────
@@ -252,7 +252,7 @@ const ENTRIES: Entry[] = [
       'auto finish', 'auto-finish', 'leave gym', 'arrive gym',
     ],
     reply:
-      "Save a gym in RYZN (after your first workout there) and the app auto-finishes your strength workout when you leave the geofence — no more lost workouts from forgetting to tap Finish. Welcomes you back when you return. Multiple gyms supported — Settings → My Gyms.",
+      "Save a gym in RYZN (after your first workout there) and the app auto-finishes your strength workout when you leave the geofence, no more lost workouts from forgetting to tap Finish. Welcomes you back when you return. Multiple gyms supported. Settings → My Gyms.",
   },
 
   // ── Support / contact ───────────────────────────────────────────
@@ -263,14 +263,14 @@ const ENTRIES: Entry[] = [
       'developer',
     ],
     reply:
-      "Email Jack directly — jackwork716@gmail.com. He responds same-day to most messages. For bug reports, include your iOS version + RYZN version (Settings → About) so he can repro fast.",
+      "Email Jack directly, jackwork716@gmail.com. He responds same-day to most messages. For bug reports, include your iOS version + RYZN version (Settings → About) so he can repro fast.",
   },
 
   // ── FAQ ─────────────────────────────────────────────────────────
   {
     keywords: ['faq', 'frequently asked', 'common questions', 'questions'],
     reply:
-      "There's a full FAQ section on this page — pricing, refunds, requirements, privacy, support. I can answer most of those directly too — try asking 'how much does it cost' or 'does it work with apple watch'.",
+      "There's a full FAQ section on this page, pricing, refunds, requirements, privacy, support. I can answer most of those directly too, try asking 'how much does it cost' or 'does it work with apple watch'.",
     navigate: 'faq',
   },
 
@@ -278,14 +278,14 @@ const ENTRIES: Entry[] = [
   {
     keywords: ['review', 'reviews', 'testimonial', 'rating', 'feedback from'],
     reply:
-      "We're collecting reviews from early testers during the beta right now. If you'd like to share your own experience, drop it at ryznrise.com/feedback — Jack reads every one.",
+      "We're collecting reviews from early testers during the beta right now. If you'd like to share your own experience, drop it at ryznrise.com/feedback. Jack reads every one.",
   },
 
   // ── Greetings ───────────────────────────────────────────────────
   {
     keywords: ['hello', 'hi', 'hey', 'yo', 'sup', 'howdy', 'greetings'],
     reply:
-      "Hey! I'm RYZN's assistant — I can answer questions about the app (calorie engine, pricing, Apple Watch, voice logging, NFC tags), walk you through the Exercise Library, or explain how RYZN works for coaches and teams. What's up?",
+      "Hey! I'm RYZN's assistant. I can answer questions about the app (calorie engine, pricing, Apple Watch, voice logging, NFC tags), walk you through the Exercise Library, or explain how RYZN works for coaches and teams. What's up?",
     boost: -1, // lose ties to topic-specific entries
   },
 
@@ -293,14 +293,14 @@ const ENTRIES: Entry[] = [
   {
     keywords: ['thanks', 'thank you', 'thx', 'ty', 'appreciate'],
     reply:
-      "Anytime. If you need anything else, just ask — or hit Jack at jackwork716@gmail.com.",
+      "Anytime. If you need anything else, just ask, or hit Jack at jackwork716@gmail.com.",
     boost: -1,
   },
 ];
 
 const FALLBACK: LocalAgentReply = {
   text:
-    "Honest answer — I don't have a great match for that one. I cover the basics (pricing, Apple Watch, calorie engine, NFC tags, voice logging, muscle maps, the exercise library, coaching, cancel policy, privacy) pretty well. For anything else, email Jack at jackwork716@gmail.com — he replies same-day.",
+    "Honest answer. I don't have a great match for that one. I cover the basics (pricing, Apple Watch, calorie engine, NFC tags, voice logging, muscle maps, the exercise library, coaching, cancel policy, privacy) pretty well. For anything else, email Jack at jackwork716@gmail.com, he replies same-day.",
   navigate: null,
   confidence: 0,
 };

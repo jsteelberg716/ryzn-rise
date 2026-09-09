@@ -153,7 +153,7 @@ export const EQUIPMENT: Equipment[] = [
       "Return slowly until your arms are straight again."
     ],
     mistakes: [
-      "Sit tall — lean back only slightly as you pull.",
+      "Sit tall, lean back only slightly as you pull.",
       "Keep your shoulders down, away from your ears.",
       "Drive your elbows back instead of yanking with your hands.",
       "Keep your knees slightly bent, not locked."
@@ -188,13 +188,13 @@ export const EQUIPMENT: Equipment[] = [
       }
     ],
     steps: [
-      "Choose your weight — a heavier stack gives more help.",
+      "Choose your weight, a heavier stack gives more help.",
       "Kneel on the pad and grip the overhead handles.",
       "Pull up until your chin reaches your hands, then lower slowly.",
       "Use the lower handles the same way to do dips."
     ],
     mistakes: [
-      "Add weight for more help — it works opposite to other machines.",
+      "Add weight for more help, it works opposite to other machines.",
       "Lower yourself slowly instead of dropping down.",
       "Keep your shoulders down as you hang.",
       "Hold the handles while getting on and off the pad."
@@ -227,11 +227,11 @@ export const EQUIPMENT: Equipment[] = [
     ],
     mistakes: [
       "Keep a slight bend in your elbows the whole time.",
-      "Go lighter than you think — control beats heavy here.",
+      "Go lighter than you think, control beats heavy here.",
       "Squeeze your chest at the middle instead of rushing."
     ],
     setupNote: "Set both pulleys even, about shoulder height to start.",
-    tagline: "7 exercises — tap what you're doing.",
+    tagline: "7 exercises, tap what you're doing.",
     exercises: [
       {
         slug: "cable-chest-fly",
@@ -260,7 +260,7 @@ export const EQUIPMENT: Equipment[] = [
         mistakes: [
           "Keep a soft bend in your elbows the whole time.",
           "Open only until you feel a gentle chest stretch.",
-          "Squeeze together slowly — no clapping the handles."
+          "Squeeze together slowly, no clapping the handles."
         ],
         setupNote: "Both pulleys at chest height; lighter than you think."
       },
@@ -291,7 +291,7 @@ export const EQUIPMENT: Equipment[] = [
         mistakes: [
           "Keep your elbows glued to your sides.",
           "Stand tall instead of leaning your body weight onto it.",
-          "Control the rise — don't let the weight snap back up."
+          "Control the rise, don't let the weight snap back up."
         ],
         setupNote: "Top pulley with the rope; start light, it fatigues fast."
       },
@@ -316,7 +316,7 @@ export const EQUIPMENT: Equipment[] = [
           "Lower slowly until your arms are fully straight."
         ],
         mistakes: [
-          "Keep elbows pinned — only your forearms should move.",
+          "Keep elbows pinned, only your forearms should move.",
           "Lower with control instead of letting the weight drop.",
           "Stay upright; no leaning back to swing it up."
         ],
@@ -353,7 +353,7 @@ export const EQUIPMENT: Equipment[] = [
         mistakes: [
           "Lead with your elbows, not your hands.",
           "Keep shoulders down, away from your ears.",
-          "Go light — smooth reps beat heavy yanks."
+          "Go light, smooth reps beat heavy yanks."
         ],
         setupNote: "Rope attachment at face height; this move rewards going light."
       },
@@ -382,7 +382,7 @@ export const EQUIPMENT: Equipment[] = [
           "Let it rise slowly until you feel a stretch overhead."
         ],
         mistakes: [
-          "Keep arms nearly straight — this isn't a pushdown.",
+          "Keep arms nearly straight, this isn't a pushdown.",
           "Move from your shoulders, not by crunching your torso.",
           "Let the stretch happen at the top; don't rush it."
         ],
@@ -413,7 +413,7 @@ export const EQUIPMENT: Equipment[] = [
           "Lower slowly back to your hip; finish reps, then switch sides."
         ],
         mistakes: [
-          "Stop at shoulder height — no higher.",
+          "Stop at shoulder height, no higher.",
           "Lead with your elbow, keeping a slight bend.",
           "Pick the lightest setting first; this one surprises people."
         ],
@@ -444,7 +444,7 @@ export const EQUIPMENT: Equipment[] = [
           "Return slowly; finish your reps, then switch legs."
         ],
         mistakes: [
-          "Squeeze the glute back — don't arch your lower back.",
+          "Squeeze the glute back, don't arch your lower back.",
           "Kick low and controlled, not high and fast.",
           "Keep your hips square to the machine."
         ],
@@ -486,7 +486,7 @@ export const EQUIPMENT: Equipment[] = [
     steps: [
       "Set the bar height and the safety stops for your exercise.",
       "Grip the bar and twist your wrists to unhook it.",
-      "Do your reps — the bar only moves straight up and down.",
+      "Do your reps, the bar only moves straight up and down.",
       "Twist the bar back onto the hooks to rack it."
     ],
     mistakes: [
@@ -830,13 +830,13 @@ export const EQUIPMENT: Equipment[] = [
       "Stop just short of locking your knees at the top.",
       "Keep your knees tracking over your toes."
     ],
-    setupNote: "Start with an empty sled — it's heavier than it looks."
+    setupNote: "Start with an empty sled, it's heavier than it looks."
   },
   {
     slug: "dumbbells",
     name: "Dumbbell Rack",
     category: "free-weight",
-    tagline: "9 exercises — tap what you're doing.",
+    tagline: "9 exercises, tap what you're doing.",
     muscles: [
       {
         muscle: "glutes",
@@ -898,9 +898,9 @@ export const EQUIPMENT: Equipment[] = [
         mistakes: [
           "Keep your heels on the floor the whole time.",
           "Let your knees track over your toes.",
-          "Keep your chest up — the dumbbell stays close."
+          "Keep your chest up, the dumbbell stays close."
         ],
-        setupNote: "Start light — 10 to 20 lbs is plenty at first."
+        setupNote: "Start light, 10 to 20 lbs is plenty at first."
       },
       {
         slug: "db-bench-press",
@@ -927,7 +927,7 @@ export const EQUIPMENT: Equipment[] = [
           "Press back up until your arms are straight."
         ],
         mistakes: [
-          "Lower slowly — no bouncing at the bottom.",
+          "Lower slowly, no bouncing at the bottom.",
           "Keep your feet flat on the floor.",
           "Keep wrists straight, stacked over your elbows."
         ],
@@ -964,9 +964,9 @@ export const EQUIPMENT: Equipment[] = [
         mistakes: [
           "Keep your lower back against the pad, not arched.",
           "Lower all the way to shoulder height each rep.",
-          "Press evenly — don't let one arm race ahead."
+          "Press evenly, don't let one arm race ahead."
         ],
-        setupNote: "Go lighter than you think — shoulders tire fast."
+        setupNote: "Go lighter than you think, shoulders tire fast."
       },
       {
         slug: "db-row",
@@ -1003,7 +1003,7 @@ export const EQUIPMENT: Equipment[] = [
         mistakes: [
           "Keep your back flat, like a tabletop.",
           "Pull with your elbow, not your hand.",
-          "Keep shoulders square — don't twist toward the ceiling.",
+          "Keep shoulders square, don't twist toward the ceiling.",
           "Lower under control instead of dropping it."
         ],
         setupNote: "Use a flat bench and a weight you can control."
@@ -1030,14 +1030,14 @@ export const EQUIPMENT: Equipment[] = [
           "Grab light dumbbells and stand tall, arms at your sides.",
           "Raise both arms out to the sides, elbows slightly bent.",
           "Stop when your hands reach shoulder height.",
-          "Lower slowly — take two seconds on the way down."
+          "Lower slowly, take two seconds on the way down."
         ],
         mistakes: [
           "Keep your shoulders down, away from your ears.",
           "Stop at shoulder height, no higher.",
-          "Stand still — if you're swinging, go lighter."
+          "Stand still, if you're swinging, go lighter."
         ],
-        setupNote: "Lighter is right — 5 to 10 lbs suits most beginners."
+        setupNote: "Lighter is right, 5 to 10 lbs suits most beginners."
       },
       {
         slug: "db-curl",
@@ -1060,9 +1060,9 @@ export const EQUIPMENT: Equipment[] = [
           "Lower slowly all the way down and repeat."
         ],
         mistakes: [
-          "Keep your elbows still — only your forearms move.",
+          "Keep your elbows still, only your forearms move.",
           "Lower all the way down each rep.",
-          "Stand steady — no leaning back to swing the weight."
+          "Stand steady, no leaning back to swing the weight."
         ],
         setupNote: "Choose a weight you can curl 12 times without swinging."
       },
@@ -1092,10 +1092,10 @@ export const EQUIPMENT: Equipment[] = [
         ],
         mistakes: [
           "Keep your elbows pointing forward, not flaring wide.",
-          "Keep your upper arms still — only forearms move.",
-          "Keep ribs down — don't arch your lower back."
+          "Keep your upper arms still, only forearms move.",
+          "Keep ribs down, don't arch your lower back."
         ],
-        setupNote: "One dumbbell, both hands — start around 10 to 15 lbs."
+        setupNote: "One dumbbell, both hands, start around 10 to 15 lbs."
       },
       {
         slug: "db-rdl",
@@ -1126,12 +1126,12 @@ export const EQUIPMENT: Equipment[] = [
           "Drive your hips forward to stand tall again."
         ],
         mistakes: [
-          "Bend at the hips, not the waist — back stays flat.",
+          "Bend at the hips, not the waist, back stays flat.",
           "Keep the dumbbells brushing your legs the whole way.",
           "Keep knees softly bent, not locked or squatting.",
           "Go only as low as a flat back allows."
         ],
-        setupNote: "Start moderate — form matters more than load on this one."
+        setupNote: "Start moderate, form matters more than load on this one."
       },
       {
         slug: "db-lunge",
@@ -1167,7 +1167,7 @@ export const EQUIPMENT: Equipment[] = [
         ],
         mistakes: [
           "Keep your front knee over your ankle, not past your toes.",
-          "Stay upright — chest tall, eyes forward.",
+          "Stay upright, chest tall, eyes forward.",
           "Take a longer step if your front heel lifts.",
           "Lower straight down instead of leaning forward."
         ],
@@ -1179,7 +1179,7 @@ export const EQUIPMENT: Equipment[] = [
     slug: "barbell",
     name: "Barbell & Rack",
     category: "free-weight",
-    tagline: "6 exercises — tap what you're doing.",
+    tagline: "6 exercises, tap what you're doing.",
     muscles: [
       {
         muscle: "glutes",
@@ -1442,7 +1442,7 @@ export const EQUIPMENT: Equipment[] = [
     slug: "bodyweight",
     name: "Mat & Bodyweight Area",
     category: "bodyweight",
-    tagline: "8 exercises — tap what you're doing.",
+    tagline: "8 exercises, tap what you're doing.",
     muscles: [
       {
         muscle: "abs",
@@ -1498,12 +1498,12 @@ export const EQUIPMENT: Equipment[] = [
           "Push back up until your arms are straight."
         ],
         mistakes: [
-          "Keep your hips in line — no sagging or piking up.",
+          "Keep your hips in line, no sagging or piking up.",
           "Tuck elbows to about 45 degrees, not flared straight out.",
           "Lower all the way down; half reps build half the strength.",
           "Drop to your knees if full reps feel too hard."
         ],
-        setupNote: "Too hard? Start from your knees — it still counts."
+        setupNote: "Too hard? Start from your knees, it still counts."
       },
       {
         slug: "plank",
@@ -1536,7 +1536,7 @@ export const EQUIPMENT: Equipment[] = [
         mistakes: [
           "Keep hips level with your shoulders, not sagging toward the mat.",
           "Look down at the mat to keep your neck relaxed.",
-          "Keep breathing — don't hold your breath."
+          "Keep breathing, don't hold your breath."
         ],
         setupNote: "Pick a hold time you can finish with good form."
       },
@@ -1562,10 +1562,10 @@ export const EQUIPMENT: Equipment[] = [
         ],
         mistakes: [
           "Lift with your abs, not by pulling on your neck.",
-          "Keep it small — shoulder blades up, lower back stays down.",
+          "Keep it small, shoulder blades up, lower back stays down.",
           "Go slow; momentum does the work your abs should."
         ],
-        setupNote: "Small range is the point — this isn't a full sit-up."
+        setupNote: "Small range is the point, this isn't a full sit-up."
       },
       {
         slug: "glute-bridge",
@@ -1592,7 +1592,7 @@ export const EQUIPMENT: Equipment[] = [
           "Lower slowly and repeat."
         ],
         mistakes: [
-          "Stop when hips line up with knees — don't overarch your back.",
+          "Stop when hips line up with knees, don't overarch your back.",
           "Push through your heels, not your toes.",
           "Pause and squeeze at the top instead of rushing reps."
         ],
@@ -1627,7 +1627,7 @@ export const EQUIPMENT: Equipment[] = [
           "Repeat for 8 to 12 smooth reps."
         ],
         mistakes: [
-          "Lift just a few inches — height isn't the goal.",
+          "Lift just a few inches, height isn't the goal.",
           "Keep your eyes on the mat to protect your neck.",
           "Move slow and smooth, no swinging."
         ],
@@ -1667,7 +1667,7 @@ export const EQUIPMENT: Equipment[] = [
         ],
         mistakes: [
           "Keep hips level with your shoulders, not bouncing up.",
-          "Start slow — speed comes after the form does.",
+          "Start slow, speed comes after the form does.",
           "Keep shoulders stacked over your hands the whole time."
         ],
         setupNote: "Start at half speed; earn the fast version."
@@ -1697,7 +1697,7 @@ export const EQUIPMENT: Equipment[] = [
           "Hold 15 to 20 seconds, then switch sides."
         ],
         mistakes: [
-          "Keep hips lifted — don't let them dip toward the mat.",
+          "Keep hips lifted, don't let them dip toward the mat.",
           "Stack your shoulder directly over your elbow.",
           "Drop your bottom knee to the mat if it's too hard."
         ],
@@ -1732,7 +1732,7 @@ export const EQUIPMENT: Equipment[] = [
           "Return slowly and switch sides."
         ],
         mistakes: [
-          "Keep hips square — imagine balancing a cup on your back.",
+          "Keep hips square, imagine balancing a cup on your back.",
           "Move slowly; this is balance, not speed.",
           "Reach long instead of lifting high."
         ],

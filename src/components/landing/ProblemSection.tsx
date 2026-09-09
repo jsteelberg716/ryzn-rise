@@ -6,7 +6,7 @@ import { fadeUpVariant, staggerContainer } from '@/lib/animations';
 const problems = [
   {
     problem: 'Calorie trackers are wrong by 2-3x for lifting',
-    solution: 'Patent-pending physics engine calculates from actual weight moved — 1% accuracy vs. lab data',
+    solution: 'Patent-pending physics engine calculates from actual weight moved, 1% accuracy vs. lab data',
   },
   {
     problem: 'No idea if muscles are balanced',
@@ -47,7 +47,7 @@ const ProblemSection = () => {
           and wonder if you're actually making progress. There's no feedback.
           No intelligence. No way to know if your training is balanced.
           <br /><br />
-          <strong className="text-foreground">RYZN fixes all of that</strong> — with a <strong className="text-foreground">patent-pending thermodynamic calorie engine</strong> that calculates energy from the actual weight you move, not just your heart rate.
+          <strong className="text-foreground">RYZN fixes all of that</strong> with a <strong className="text-foreground">patent-pending thermodynamic calorie engine</strong> that calculates energy from the actual weight you move, not just your heart rate.
         </motion.p>
 
         <motion.div
@@ -56,7 +56,7 @@ const ProblemSection = () => {
         >
           <div className="w-2 h-2 rounded-full bg-accent-green animate-pulse" />
           <span className="text-muted-foreground text-sm">
-            <strong className="text-foreground">Patent Pending</strong> — USPTO #64/021,144 · Physics-based, not heart-rate proxy
+            <strong className="text-foreground">Patent Pending</strong> · USPTO #64/021,144 · Physics-based, not heart-rate proxy
           </span>
         </motion.div>
 

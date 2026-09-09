@@ -29,7 +29,7 @@ const ExercisePage = () => {
   const ex = getAppExercise(slug);
   /* Equipment-tag galleries append ?back=/scan?id=… so this page can send
      the visitor back to THAT gallery instead of the homepage. Strictly
-     validated to a same-origin /scan path — anything else is ignored. */
+     validated to a same-origin /scan path, anything else is ignored. */
   const backRaw = search.get("back");
   const galleryBack =
     backRaw && /^\/scan\?id=[A-Za-z0-9-]+(&g=[A-Za-z0-9_-]+)?$/.test(backRaw)
@@ -38,7 +38,7 @@ const ExercisePage = () => {
 
   /* Some exercises pair a 2-limb base with a separate 1-limb exercise in the
      app. The base page gets a toggle that swaps the single-limb title +
-     animation in place — the guide below stays the base exercise's, and the
+     animation in place, the guide below stays the base exercise's, and the
      single-limb page still exists on its own. */
   const toggle = ex ? LIMB_TOGGLES[ex.appId] : undefined;
   const singleEx = toggle ? getAppExercise(toggle.singleId) : undefined;
@@ -57,7 +57,7 @@ const ExercisePage = () => {
 
   /* Ids retired from the app (e.g. pec_deck → machine_fly) serve their
      replacement instead of "Exercise not found". vercel.json 308s these at
-     the edge too — this covers SPA navigation and local dev. */
+     the edge too, this covers SPA navigation and local dev. */
   const redirectTo = !ex && slug ? EXERCISE_REDIRECTS[slug] : undefined;
   if (redirectTo) {
     const qs = search.toString();
@@ -156,7 +156,7 @@ const ExercisePage = () => {
           )}
           {shown.videoUrl ? (
             /* 40px (rounded-2xl) reads elegant at desktop width but swallows
-               the corners of a ~360px phone video — step down to 24px there. */
+               the corners of a ~360px phone video, step down to 24px there. */
             <div className="glass-card overflow-hidden rounded-xl md:rounded-2xl">
               <video
                 key={shown.videoUrl}

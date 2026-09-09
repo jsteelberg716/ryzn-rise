@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { fadeUpVariant, staggerContainer, EASING } from '@/lib/animations';
 
 const engineFeatures = [
-  { icon: '📈', title: 'Plateau Detection', copy: "If reps drop at the same weight, RYZN holds steady — no fake progress." },
+  { icon: '📈', title: 'Plateau Detection', copy: "If reps drop at the same weight, RYZN holds steady. No fake progress." },
   { icon: '🧮', title: 'Natural Ceiling Calculation', copy: 'Per-muscle bodyweight multipliers with gender adjustment. Prevents unsafe loads.' },
   { icon: '📉', title: 'Diminishing Increments', copy: 'Weight jumps shrink as you approach your ceiling: 5 → 2.5 → 1 lb.' },
   { icon: '🔄', title: 'Auto-Deload Detection', copy: 'If you consistently drop weight across sessions, RYZN accepts the new baseline.' },
@@ -103,7 +103,7 @@ function ProgressionChart() {
         className="mt-4 p-4 bg-background/50 rounded-2xl border border-primary/[0.1]"
       >
         <p className="text-xs text-muted-foreground">✦ Next set suggestion</p>
-        <p className="text-foreground font-bold mt-1">Bench Press — Try 192.5 lbs × 8 reps</p>
+        <p className="text-foreground font-bold mt-1">Bench Press: Try 192.5 lbs × 8 reps</p>
         <p className="text-muted-foreground/50 text-xs mt-1">Based on last 6 sessions</p>
       </motion.div>
     </div>
@@ -135,7 +135,7 @@ const ProgressionSection = () => {
             Your personal trainer's logic. In your pocket.
           </motion.h2>
           <motion.p variants={fadeUpVariant} className="mt-6 text-muted-foreground leading-relaxed text-[1.0625rem]">
-            RYZN doesn't just suggest weights — it watches your performance
+            RYZN doesn't just suggest weights. It watches your performance
             across every session, detects plateaus before they stall your progress,
             and adjusts automatically. No more guessing. No more junk volume.
           </motion.p>

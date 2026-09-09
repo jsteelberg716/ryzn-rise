@@ -291,7 +291,7 @@ const MuscleMapper = () => {
                       <span className="text-right text-muted-foreground">
                         {muscles.length
                           ? muscles.map((m) => MUSCLE_LABELS[m] ?? m).join(", ")
-                          : "—"}
+                          : "·"}
                       </span>
                     </li>
                   );

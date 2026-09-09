@@ -19,7 +19,7 @@ const DIFF_LABEL: Record<string, string> = {
 };
 
 /* Cards are cheap poster images until they near the viewport, then upgrade
-   to a playing video — and drop back to an image when they leave. Keeps the
+   to a playing video, and drop back to an image when they leave. Keeps the
    live-decoder count ~a dozen instead of 238 (browsers cap media elements)
    and cuts scroll jank. */
 const GalleryVideo = ({ src, poster, className }: { src: string; poster: string; className?: string }) => {
@@ -274,7 +274,7 @@ const ExerciseLibrary = () => {
         {/* Gallery — every card's animation plays while on screen */}
         <p className="mt-6 text-sm text-muted-foreground">
           {visible.length === 0
-            ? "No matches — try All."
+            ? "No matches, try All."
             : `${visible.length} exercise${visible.length === 1 ? "" : "s"}`}
         </p>
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

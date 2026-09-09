@@ -185,7 +185,7 @@ const WorkoutPrograms = () => {
       </div>
 
       <p className="text-center text-muted-foreground text-sm mt-2 px-6">
-        Or build your own custom split — day by day, exercise by exercise.
+        Or build your own custom split, day by day, exercise by exercise.
       </p>
     </section>
   );

@@ -63,7 +63,7 @@ const Reviews = () => {
 
   /** In-memory keyword filter. Matches body OR display name; case-
       insensitive; whitespace-tolerant. Cheap up to a few hundred
-      reviews — when we outgrow that, swap in a Postgres tsvector. */
+      reviews, when we outgrow that, swap in a Postgres tsvector. */
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return reviews;
@@ -501,7 +501,7 @@ function EmptyState() {
         </h2>
 
         <p className="mt-4 text-muted-foreground max-w-[520px] mx-auto leading-relaxed">
-          No reviews on the wall yet — you could be the one to start it. Open
+          No reviews on the wall yet, you could be the one to start it. Open
           RYZN on your phone, head to{' '}
           <span className="text-foreground font-medium">
             Settings → Dynamic Feedback
@@ -569,7 +569,7 @@ function Stat({
 
 function avgStarsLabel(reviews: PublicReview[]): string {
   const rated = reviews.filter((r) => typeof r.star_rating === 'number');
-  if (rated.length === 0) return '—';
+  if (rated.length === 0) return '·';
   const avg =
     rated.reduce((sum, r) => sum + (r.star_rating ?? 0), 0) / rated.length;
   return `${avg.toFixed(1)} ★`;

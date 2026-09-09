@@ -27,7 +27,7 @@ import { fadeUpVariant, staggerContainer } from '@/lib/animations';
 import RyznWordLogo from '@/components/RyznWordLogo';
 
 /* ─────────────────────────────────────────────────────────────────────
-   PUBLISHED RESEARCH — what peer-reviewed studies actually found.
+   PUBLISHED RESEARCH, what peer-reviewed studies actually found.
    ───────────────────────────────────────────────────────────────────── */
 
 const PUBLISHED_ERRORS = [
@@ -52,7 +52,7 @@ const PUBLISHED_ERRORS = [
 ];
 
 /* ─────────────────────────────────────────────────────────────────────
-   THE THREE LIFTERS — every number below is computed from public formulas.
+   THE THREE LIFTERS, every number below is computed from public formulas.
    No fabricated dataset. The math shown is reproducible.
    ───────────────────────────────────────────────────────────────────── */
 
@@ -230,7 +230,7 @@ const Validation = () => {
           >
             Peer-reviewed studies show consumer fitness wearables have <strong className="text-foreground">18–93% error</strong> when
             estimating calorie burn from heart rate alone. RYZN takes a different approach: it computes the
-            mechanical work you actually performed, anchored in first-principles physics — not a heart-rate proxy.
+            mechanical work you actually performed, anchored in first-principles physics, not a heart-rate proxy.
           </motion.p>
 
           <motion.p variants={fadeUpVariant} className="mt-3 text-muted-foreground/70 text-sm">
@@ -261,7 +261,7 @@ const Validation = () => {
             className="mt-5 text-muted-foreground leading-relaxed max-w-[780px]"
             style={{ fontSize: '1.0625rem' }}
           >
-            The Stanford 2017 study (Shcherbina et al.) tested seven wearables against indirect calorimetry — the
+            The Stanford 2017 study (Shcherbina et al.) tested seven wearables against indirect calorimetry, the
             gold-standard lab method. Heart rate measurements were within 5%. Energy expenditure errors ran from
             27% on the best device to 93% on the worst. Subsequent meta-analyses through 2025 have reproduced the same pattern.
           </motion.p>
@@ -309,7 +309,7 @@ const Validation = () => {
             Heart rate doesn't measure mechanical work.
           </motion.h2>
           <motion.p variants={fadeUpVariant} className="mt-5 text-muted-foreground leading-relaxed max-w-[780px] text-[1.0625rem]">
-            During a heavy squat, your heart rate spikes from <em>isometric load</em> and <em>blood pressure regulation</em> —
+            During a heavy squat, your heart rate spikes from <em>isometric load</em> and <em>blood pressure regulation</em>,
             not from caloric demand. A wearable sees 165 bpm and assumes vigorous cardio. The actual energy your muscles
             spent is determined by the weight × distance × efficiency, not how fast your heart beat. That's why HR-only
             estimates are systematically wrong on resistance training: they're measuring the wrong variable.
@@ -331,7 +331,7 @@ const Validation = () => {
             Three lifters. Same math, four answers.
           </motion.h2>
           <motion.p variants={fadeUpVariant} className="mt-3 text-muted-foreground max-w-[780px]">
-            Every number below is computed from public formulas — Keytel (2005) for the wearables (the equation
+            Every number below is computed from public formulas. Keytel (2005) for the wearables (the equation
             their algorithms derive from) and the published RYZN formula. The ACSM compendium reference is
             shown alongside as a sanity check based on lab-derived MET values.
           </motion.p>
@@ -515,7 +515,7 @@ const Validation = () => {
             Methodology
           </motion.span>
           <motion.h2 variants={fadeUpVariant} className="mt-3 text-3xl md:text-4xl font-bold tracking-tight">
-            What we claim — and what we don't.
+            What we claim, and what we don't.
           </motion.h2>
 
           <motion.div
@@ -530,7 +530,7 @@ const Validation = () => {
             <ol className="space-y-2 text-sm text-muted-foreground list-decimal list-inside">
               <li>HR-only consumer wearables have published 18–93% error in calorie estimation. This is established by Stanford 2017 and confirmed by 2025 meta-analyses.</li>
               <li>RYZN's methodology uses mechanical work (weight × range × efficiency), which is a fundamentally different and physics-grounded input.</li>
-              <li>Every formula on this page is public and reproducible — no fabricated competitor numbers, no synthesized comparisons.</li>
+              <li>Every formula on this page is public and reproducible, no fabricated competitor numbers, no synthesized comparisons.</li>
               <li>The wearable estimates shown above use Keytel (2005), the published HR-to-calories equation each major device derives from.</li>
             </ol>
           </motion.div>
@@ -598,7 +598,7 @@ const Validation = () => {
             Stop guessing. Start measuring.
           </motion.h2>
           <motion.p variants={fadeUpVariant} className="mt-4 text-muted-foreground">
-            RYZN is the only calorie engine grounded in first-principles physics — not heart-rate proxy.
+            RYZN is the only calorie engine grounded in first-principles physics, not heart-rate proxy.
           </motion.p>
           <motion.div variants={fadeUpVariant} className="mt-8 flex flex-wrap gap-3 justify-center">
             <a

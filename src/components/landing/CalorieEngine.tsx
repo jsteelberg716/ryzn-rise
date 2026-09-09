@@ -139,8 +139,8 @@ const CalorieEngine = () => {
             className="mt-4 text-muted-foreground leading-relaxed mx-auto max-w-[560px]"
             style={{ fontSize: '1.0625rem' }}
           >
-            Other apps guess from heart rate. RYZN measures the actual work you do —
-            then proves it with physics.
+            Other apps guess from heart rate. RYZN measures the actual work you
+            do and proves it with physics.
           </motion.p>
         </motion.div>
 

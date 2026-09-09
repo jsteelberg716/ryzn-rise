@@ -32,7 +32,7 @@ const EquipmentIndex = () => {
             Every machine, explained.
           </h1>
           <p className="mt-3 text-lg text-muted-foreground">
-            Tap a tag on the floor — or pick a machine below.
+            Tap a tag on the floor, or pick a machine below.
           </p>
         </div>
 

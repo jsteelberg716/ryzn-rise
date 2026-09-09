@@ -81,7 +81,7 @@ const sections = [
       <>
         <p>We store food photos, voice descriptions, typed meals, estimated macros, water and alcohol counts, weight logs, and "food memories" (AI-inferred preferences such as "prefers oat milk").</p>
         <p className="mt-2">Voice input is <strong className="text-foreground">transcribed on-device using Apple Speech</strong> before being sent anywhere.</p>
-        <p className="mt-2"><strong className="text-foreground">Voice and text refinements.</strong> When you correct a meal during logging (e.g. "actually I only ate half"), the text of each refinement is saved alongside the meal so it reappears when you re-open the meal to modify it. Only the corrected text is stored — never the raw audio.</p>
+        <p className="mt-2"><strong className="text-foreground">Voice and text refinements.</strong> When you correct a meal during logging (e.g. "actually I only ate half"), the text of each refinement is saved alongside the meal so it reappears when you re-open the meal to modify it. Only the corrected text is stored, never the raw audio.</p>
       </>
     ),
   },
@@ -93,13 +93,13 @@ const sections = [
         <p>AI inputs are routed through our server-side proxy (<code className="text-xs bg-primary/10 px-1.5 py-0.5 rounded">functions/v1/ai-proxy</code>) to OpenAI (GPT-4.1, primary) or Anthropic (Claude Haiku 4.5, fallback).</p>
         <p className="mt-2">The <strong className="text-foreground">first time you use any AI feature</strong>, the app will explicitly ask for your permission before sending anything. You can revoke that consent at any time in <strong className="text-foreground">Settings → Account → Reset AI Consent</strong>. Declining disables AI features; you can still type meals, log macros manually, and use the rest of the app.</p>
         <p className="mt-2"><strong className="text-foreground">What is sent:</strong> the photo / transcript / message, the last 24 hours of conversation history, a condensed profile summary (calorie target, fitness goal), and food memories. A photo may be a meal you are logging, or a picture of a gym machine or exercise you point the camera at so RYZN can identify it and load the right workout.</p>
-        <p className="mt-2"><strong className="text-foreground">RYZN Coach.</strong> RYZN Coach is a conversational AI feature that designs your weekly workout split and recommends exercises. When you chat with it, the app sends your messages and the training details you share — such as how many days you train, your experience level, and your goal — along with a summary of your current routine, to the providers above. The plan it generates is written into your own account so it appears in your weekly schedule. The Coach also remembers training preferences you tell it (for example, "no barbell exercises") so future plans fit you better; these coach memories are stored privately in your account, are never used to train any model, and are never sold or shared.</p>
+        <p className="mt-2"><strong className="text-foreground">RYZN Coach.</strong> RYZN Coach is a conversational AI feature that designs your weekly workout split and recommends exercises. When you chat with it, the app sends your messages and the training details you share, such as how many days you train, your experience level, and your goal, along with a summary of your current routine, to the providers above. The plan it generates is written into your own account so it appears in your weekly schedule. The Coach also remembers training preferences you tell it (for example, "no barbell exercises") so future plans fit you better; these coach memories are stored privately in your account, are never used to train any model, and are never sold or shared.</p>
         <p className="mt-2"><strong className="text-foreground">Third-party protections.</strong> OpenAI and Anthropic are <strong className="text-foreground">SOC 2 Type II compliant</strong>. Both providers are bound by their commercial API terms not to train models on data submitted through their API and not to retain inputs beyond the immediate response window. They provide privacy and security protections equivalent to or stronger than ours. Their respective data-use policies:</p>
         <ul className="mt-2 space-y-1.5 list-disc list-inside text-muted-foreground">
           <li><a href="https://openai.com/policies/api-data-usage-policies/" target="_blank" rel="noopener noreferrer" className="text-accent-green hover:underline">OpenAI API data usage policy</a></li>
           <li><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer" className="text-accent-green hover:underline">Anthropic privacy policy</a></li>
         </ul>
-        <p className="mt-2"><strong className="text-foreground">API keys live server-side only</strong> — never embedded in the app binary. AI request metadata (model name, latency, token count, success/failure) is logged for reliability and cost monitoring, but the content of photos, transcripts, and replies is not logged. AI data is never sold or shared with anyone other than the named providers above.</p>
+        <p className="mt-2"><strong className="text-foreground">API keys live server-side only</strong>, never embedded in the app binary. AI request metadata (model name, latency, token count, success/failure) is logged for reliability and cost monitoring, but the content of photos, transcripts, and replies is not logged. AI data is never sold or shared with anyone other than the named providers above.</p>
         <p className="mt-2"><strong className="text-foreground">Usage limits.</strong> AI features (food photo scans, voice and text meal logging, Precision Mode, exercise or equipment identification, and RYZN Coach workout planning) carry daily usage limits so the service stays fast and sustainable to run. Limits are more generous on a paid subscription than during the introductory free trial. Reaching a limit only pauses that AI feature until the next day. The rest of the app, including manual logging, keeps working normally.</p>
       </>
     ),
@@ -112,11 +112,11 @@ const sections = [
         <p>RYZN uses your device's location for two related purposes:</p>
         <ul className="mt-3 space-y-1.5 list-disc list-inside text-muted-foreground">
           <li><strong className="text-foreground">Outdoor cardio tracking.</strong> When you start an outdoor cardio session (run, walk, hike, bike, or any cardio activity logged with "Outdoor" mode), RYZN reads continuous GPS samples to compute distance, pace, and the route shown on your in-session map. Sampling stops the moment you tap End.</li>
-          <li><strong className="text-foreground">Workout auto-finish.</strong> When you start a strength workout, RYZN captures a single location fix and creates a 250 m geofence around it. If you leave that area without tapping Finish, the workout is auto-finished and you receive a "Workout finished" notification — so you never lose progress because you forgot to wrap up. The geofence is dropped as soon as the workout is finished or cancelled.</li>
+          <li><strong className="text-foreground">Workout auto-finish.</strong> When you start a strength workout, RYZN captures a single location fix and creates a 250 m geofence around it. If you leave that area without tapping Finish, the workout is auto-finished and you receive a "Workout finished" notification, so you never lose progress because you forgot to wrap up. The geofence is dropped as soon as the workout is finished or cancelled.</li>
         </ul>
-        <p className="mt-3"><strong className="text-foreground">Permissions.</strong> "While Using the App" is sufficient for both features. "Always" is optional — when granted, RYZN continues recording cardio routes if your screen locks mid-session and reliably detects gym departure even after the app is fully backgrounded. You can downgrade to "While Using" anytime in <strong className="text-foreground">Settings → Privacy &amp; Security → Location Services → RYZN</strong>.</p>
-        <p className="mt-2"><strong className="text-foreground">Only when relevant.</strong> Continuous GPS is read <strong className="text-foreground">only while a cardio session is active</strong>. The workout geofence reads a single fix at session start and then only fires when you cross the radius — no continuous tracking, no idle location pings.</p>
-        <p className="mt-2"><strong className="text-foreground">Storage and sharing.</strong> Cardio routes and the single fix captured for the workout geofence are stored encrypted in transit (TLS) and at rest in our Supabase Postgres database, scoped to your account by row-level security policies. Other users cannot read your location data. We <strong className="text-foreground">never</strong> sell, share, or transmit your location data to advertisers, data brokers, or any third party. Locations are <strong className="text-foreground">not</strong> sent to OpenAI, Anthropic, or any AI service — cardio summaries that the AI assistant references contain only aggregate metrics (distance, duration, kcal), not coordinates. We don't fingerprint, track, or correlate your location across apps, sessions, or devices.</p>
+        <p className="mt-3"><strong className="text-foreground">Permissions.</strong> "While Using the App" is sufficient for both features. "Always" is optional, when granted, RYZN continues recording cardio routes if your screen locks mid-session and reliably detects gym departure even after the app is fully backgrounded. You can downgrade to "While Using" anytime in <strong className="text-foreground">Settings → Privacy &amp; Security → Location Services → RYZN</strong>.</p>
+        <p className="mt-2"><strong className="text-foreground">Only when relevant.</strong> Continuous GPS is read <strong className="text-foreground">only while a cardio session is active</strong>. The workout geofence reads a single fix at session start and then only fires when you cross the radius, no continuous tracking, no idle location pings.</p>
+        <p className="mt-2"><strong className="text-foreground">Storage and sharing.</strong> Cardio routes and the single fix captured for the workout geofence are stored encrypted in transit (TLS) and at rest in our Supabase Postgres database, scoped to your account by row-level security policies. Other users cannot read your location data. We <strong className="text-foreground">never</strong> sell, share, or transmit your location data to advertisers, data brokers, or any third party. Locations are <strong className="text-foreground">not</strong> sent to OpenAI, Anthropic, or any AI service, cardio summaries that the AI assistant references contain only aggregate metrics (distance, duration, kcal), not coordinates. We don't fingerprint, track, or correlate your location across apps, sessions, or devices.</p>
         <p className="mt-2">You can delete any cardio session from your history (with its associated route) at any time by swiping left on the session card and tapping Delete. The single workout-start fix is deleted with the workout itself.</p>
       </>
     ),
@@ -130,7 +130,7 @@ const sections = [
         <p className="mt-2"><strong className="text-foreground">What we read.</strong> When you tap a tag, iOS hands the app the tag's UID (a short identifier) and a Universal Link that we encoded onto the tag. No other data is read from the tag, and RYZN never writes anything to tags it didn't program itself.</p>
         <p className="mt-2"><strong className="text-foreground">What we store.</strong> Tag UIDs and the exercise you paired each tag with are stored locally on your device and (for syncing across devices) in your private Supabase account. UIDs are <strong className="text-foreground">never</strong> sold, shared with advertisers or data brokers, or sent to any AI service.</p>
         <p className="mt-2"><strong className="text-foreground">Permissions.</strong> The first time you tap a tag, iOS may show a system prompt asking permission to read NFC. You can revoke at any time in <strong className="text-foreground">Settings → Privacy &amp; Security</strong>.</p>
-        <p className="mt-2">Without granting NFC, every other feature of RYZN continues to work — tags are purely a convenience.</p>
+        <p className="mt-2">Without granting NFC, every other feature of RYZN continues to work, tags are purely a convenience.</p>
       </>
     ),
   },
@@ -172,10 +172,10 @@ const sections = [
     title: '12. Third-Party Services',
     body: (
       <ul className="space-y-1.5 list-disc list-inside text-muted-foreground">
-        <li><strong className="text-foreground">Open Food Facts</strong> — barcode lookups (no personal info sent)</li>
-        <li><strong className="text-foreground">USDA FoodData Central</strong> — food name queries (no personal info)</li>
-        <li><strong className="text-foreground">Unsplash</strong> — recipe imagery</li>
-        <li><strong className="text-foreground">Apple servers</strong> — HealthKit, StoreKit, Sign in with Apple</li>
+        <li><strong className="text-foreground">Open Food Facts</strong>, barcode lookups (no personal info sent)</li>
+        <li><strong className="text-foreground">USDA FoodData Central</strong>, food name queries (no personal info)</li>
+        <li><strong className="text-foreground">Unsplash</strong>, recipe imagery</li>
+        <li><strong className="text-foreground">Apple servers</strong>, HealthKit, StoreKit, Sign in with Apple</li>
       </ul>
     ),
   },
@@ -191,7 +191,7 @@ const sections = [
           <li>Cached meal photos</li>
           <li>Offline sync queue</li>
           <li>Cached AI personality responses</li>
-          <li>Home-screen widget data — a small summary (calories, macros, muscle map, recent workout, streak) shared with the RYZN widget through an on-device App Group. It stays on your device and is never sent off your phone.</li>
+          <li>Home-screen widget data, a small summary (calories, macros, muscle map, recent workout, streak) shared with the RYZN widget through an on-device App Group. It stays on your device and is never sent off your phone.</li>
         </ul>
         <p className="mt-3">All local storage is wiped on sign-out or account deletion.</p>
       </>
@@ -202,7 +202,7 @@ const sections = [
     title: '14. Data Storage',
     body: (
       <p>
-        All cloud data lives in <strong className="text-foreground">Supabase</strong> (US data centers) protected by row-level security — your data is only accessible by your authenticated account. See Supabase's privacy policy for details on their infrastructure.
+        All cloud data lives in <strong className="text-foreground">Supabase</strong> (US data centers) protected by row-level security, your data is only accessible by your authenticated account. See Supabase's privacy policy for details on their infrastructure.
       </p>
     ),
   },
@@ -223,7 +223,7 @@ const sections = [
         <li>Edit your profile at any time</li>
         <li>Delete individual items</li>
         <li>Sign out (clears local cache)</li>
-        <li>Delete your entire account — permanent, wipes everything in one transaction</li>
+        <li>Delete your entire account: permanent, wipes everything in one transaction</li>
         <li>Revoke HealthKit / camera / mic / photo / speech access via iOS Settings</li>
         <li><strong className="text-foreground">CCPA and GDPR</strong> rights are honored via the same delete flow</li>
       </ul>
@@ -235,7 +235,7 @@ const sections = [
     body: (
       <ul className="space-y-1.5 list-disc list-inside text-muted-foreground">
         <li><strong className="text-foreground">Active accounts:</strong> retained while the account exists</li>
-        <li><strong className="text-foreground">Deleted accounts:</strong> immediate full deletion — no soft-delete</li>
+        <li><strong className="text-foreground">Deleted accounts:</strong> immediate full deletion, no soft-delete</li>
         <li><strong className="text-foreground">AI prompt logs:</strong> 90 days, then purged</li>
       </ul>
     ),
@@ -272,7 +272,7 @@ const sections = [
     title: '21. Contact',
     body: (
       <p>
-        Questions? Email <a href="mailto:jackwork716@gmail.com" className="text-accent-green hover:underline">jackwork716@gmail.com</a>. RYZN is operated by <strong className="text-foreground">Jack Steelberg</strong> as a sole proprietor — there is no parent company.
+        Questions? Email <a href="mailto:jackwork716@gmail.com" className="text-accent-green hover:underline">jackwork716@gmail.com</a>. RYZN is operated by <strong className="text-foreground">Jack Steelberg</strong> as a sole proprietor, there is no parent company.
       </p>
     ),
   },
