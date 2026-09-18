@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { fadeUpVariant, staggerContainer } from '@/lib/animations';
 import { Nfc, Dumbbell, Repeat } from 'lucide-react';
@@ -15,10 +16,68 @@ import { Nfc, Dumbbell, Repeat } from 'lucide-react';
 /// left border on the text column gives the "harsh line" Jack asked
 /// to keep.
 ///
-/// On mobile, the layout collapses to a vertical stack — the iframe
+/// On mobile, the layout collapses to a vertical stack — the animation
 /// stays full-width and the text column drops below it. The
 /// backdrop-filter overlay only fires at lg+ breakpoints.
+
+/// Phone-width embed. Letting the scan page reflow into a 375 px iframe
+/// squeezed its stage to a sliver on the left of a tall empty box. Instead
+/// the page is rendered at its desktop frame (1200x900, pinned by
+/// ?fixed=1 so mobile Safari's content-sized iframes can't shift it) and
+/// scaled down uniformly to the container width, showing the stage region.
+/// Same geometry as desktop, just smaller; nothing reflows or stretches.
+const FRAME = { w: 1200, h: 900 };
+const CROP = { x: 56, y: 20, w: 584, h: 820 };
+
+const useIsDesktop = () => {
+  const [desktop, setDesktop] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => setDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return desktop;
+};
+
+const ScaledScanEmbed = () => {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.3);
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
+    const fit = () => setScale(host.clientWidth / CROP.w);
+    const ro = new ResizeObserver(fit);
+    ro.observe(host);
+    fit();
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={hostRef} className="relative w-full overflow-hidden" style={{ height: CROP.h * scale }}>
+      <iframe
+        src="/scan/v1/index.html?embed=1&fixed=1"
+        title="RYZN tag scan animation"
+        scrolling="no"
+        loading="eager"
+        tabIndex={-1}
+        width={FRAME.w}
+        height={FRAME.h}
+        className="absolute top-0 left-0 border-0 pointer-events-none"
+        style={{
+          width: FRAME.w,
+          height: FRAME.h,
+          transform: `translate(${-CROP.x * scale}px, ${-CROP.y * scale}px) scale(${scale})`,
+          transformOrigin: 'top left',
+        }}
+      />
+    </div>
+  );
+};
+
 const RyznTagSection = () => {
+  const isDesktop = useIsDesktop();
   const beats = [
     {
       icon: Nfc,
@@ -80,24 +139,28 @@ const RyznTagSection = () => {
             text column overlay on the right ~42% of this area before
             it disappears past the iframe's right edge. */}
         <motion.div variants={fadeUpVariant} className="w-full">
-          {/* pointer-events: none — the embedded page is a pure
-              animation, but as an iframe it swallows wheel/touch
-              events, which trapped the page scroll (Lenis never saw
-              the gesture). Disabling pointer events lets every scroll
-              pass straight through to the page. */}
-          {/* loading=eager: lazy fired the iframe's fetch/parse/layout
-              exactly as you scrolled onto the section — a visible hitch.
-              svh instead of vh so the mobile URL-bar collapse can't
-              resize the iframe (full page relayout) mid-scroll. */}
-          <iframe
-            src="/scan/v1/index.html?embed=1"
-            title="RYZN tag scan animation"
-            scrolling="no"
-            loading="eager"
-            tabIndex={-1}
-            className="block w-full border-0 pointer-events-none"
-            style={{ height: 'clamp(780px, 88svh, 1000px)' }}
-          />
+          {isDesktop ? (
+            /* pointer-events: none — the embedded page is a pure
+               animation, but as an iframe it swallows wheel/touch
+               events, which trapped the page scroll (Lenis never saw
+               the gesture). Disabling pointer events lets every scroll
+               pass straight through to the page.
+               loading=eager: lazy fired the iframe's fetch/parse/layout
+               exactly as you scrolled onto the section — a visible hitch.
+               svh instead of vh so the mobile URL-bar collapse can't
+               resize the iframe (full page relayout) mid-scroll. */
+            <iframe
+              src="/scan/v1/index.html?embed=1"
+              title="RYZN tag scan animation"
+              scrolling="no"
+              loading="eager"
+              tabIndex={-1}
+              className="block w-full border-0 pointer-events-none"
+              style={{ height: 'clamp(780px, 88svh, 1000px)' }}
+            />
+          ) : (
+            <ScaledScanEmbed />
+          )}
         </motion.div>
 
         {/* Text column — overlays the right portion of the iframe at
@@ -109,7 +172,7 @@ const RyznTagSection = () => {
             1 px left border + faint left-side gradient creates the
             "harsh line" Jack asked to preserve.
             On mobile (< lg) this falls back to a normal stacked
-            section below the iframe — no overlay, no backdrop blur. */}
+            section below the animation — no overlay, no backdrop blur. */}
         <motion.div
           variants={fadeUpVariant}
           className="

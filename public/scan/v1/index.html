@@ -776,6 +776,11 @@
            the puck scales. Sits ~10 pp wider than the puck so the rings
            read as bursting outward past its edge. */
         body.embed .scan-ripple { top: 21%; width: 62%; height: auto; aspect-ratio: 1 / 1; }
+        /* ?embed=1&fixed=1: the phone-width landing scales this page down with a CSS transform
+           instead of reflowing it, so the layout is pinned to a 1200x900 desktop frame no matter
+           how the host sizes the iframe (mobile Safari sizes iframes by content and ignores height). */
+        body.embed.fixed { width: 1200px; height: 900px; }
+        body.embed.fixed .hero { height: 900px; }
     </style>
 </head>
 <body>
@@ -785,6 +790,7 @@
         // hidden. The script is small enough to inline; no perf cost.
         if (new URLSearchParams(location.search).get('embed') === '1') {
             document.body.classList.add('embed');
+            if (new URLSearchParams(location.search).get('fixed') === '1') document.body.classList.add('fixed');
         }
 
         // Theme hydration — read the accent the visitor picked in the
