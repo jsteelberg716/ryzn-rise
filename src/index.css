@@ -184,6 +184,183 @@
   .equipment-pulse { animation: none; }
 }
 
+/* ═══ Exercise tag page — soft 3D ═══
+   One depth language for the page (no glass here): surfaces share the page
+   color and are lifted with a dark shadow bottom-right plus a faint highlight
+   top-left, or sunk with the same pair inset. Each shadow list keeps the same
+   length and inset slots in every state, so raised <-> pressed tweens instead
+   of snapping. Accents always come from --primary (the theme picker). */
+:root {
+  --depth-dark: 240 8% 4%;
+  --depth-light: 240 5% 24%;
+}
+.depth-raised {
+  background: linear-gradient(145deg, hsl(240 5% 14.5%), hsl(240 5% 11%));
+  box-shadow:
+    9px 10px 22px hsl(var(--depth-dark) / 0.7),
+    -6px -6px 16px hsl(var(--depth-light) / 0.28),
+    inset 1px 1px 0 hsl(0 0% 100% / 0.06),
+    inset -1px -1px 0 hsl(0 0% 0% / 0.25);
+  transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s ease;
+}
+.depth-press:active {
+  transform: scale(0.98);
+  box-shadow:
+    0 0 0 hsl(var(--depth-dark) / 0),
+    0 0 0 hsl(var(--depth-light) / 0),
+    inset 5px 5px 10px hsl(var(--depth-dark) / 0.7),
+    inset -4px -4px 9px hsl(var(--depth-light) / 0.22);
+}
+.depth-well {
+  background: linear-gradient(145deg, hsl(240 5% 9.5%), hsl(240 5% 13%));
+  box-shadow:
+    inset 7px 7px 16px hsl(var(--depth-dark) / 0.75),
+    inset -6px -6px 14px hsl(var(--depth-light) / 0.22);
+}
+.depth-key {
+  background: linear-gradient(145deg, hsl(240 5% 14.5%), hsl(240 5% 11.5%));
+  box-shadow:
+    5px 6px 12px hsl(var(--depth-dark) / 0.6),
+    -3px -3px 8px hsl(var(--depth-light) / 0.2),
+    inset 1px 1px 0 hsl(0 0% 100% / 0.05);
+}
+.depth-dimple {
+  background: hsl(240 5% 10.5%);
+  color: hsl(var(--primary));
+  box-shadow:
+    inset 3px 3px 6px hsl(var(--depth-dark) / 0.7),
+    inset -2px -2px 5px hsl(var(--depth-light) / 0.25),
+    0 0 0 hsl(var(--primary) / 0);
+  transition:
+    background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.depth-lit {
+  background: hsl(var(--primary));
+  color: hsl(240 8% 6%);
+  box-shadow:
+    0 0 16px hsl(var(--primary) / 0.45),
+    3px 4px 9px hsl(var(--depth-dark) / 0.6),
+    inset 1px 1px 0 hsl(0 0% 100% / 0.35);
+}
+/* chip's third slot is an invisible inset so lit <-> chip tweens slot for slot */
+.depth-chip {
+  background: hsl(240 5% 13%);
+  box-shadow:
+    4px 4px 9px hsl(var(--depth-dark) / 0.6),
+    -3px -3px 7px hsl(var(--depth-light) / 0.2),
+    inset 1px 1px 0 hsl(0 0% 100% / 0);
+}
+.depth-lit,
+.depth-chip {
+  transition:
+    background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.15s ease;
+}
+.depth-title {
+  text-shadow: 0 2px 0 hsl(var(--depth-dark) / 0.9), 0 14px 30px hsl(var(--depth-dark) / 0.55);
+}
+
+/* Tile tabs: raised (convex) at rest, sunk (concave) while its list is open */
+.depth-tile {
+  position: relative;
+  isolation: isolate;
+  background: hsl(240 5% 12.5%);
+  box-shadow:
+    9px 10px 22px hsl(var(--depth-dark) / 0.7),
+    -6px -6px 16px hsl(var(--depth-light) / 0.28),
+    inset 0 0 0 hsl(var(--depth-dark) / 0),
+    inset 0 0 0 hsl(var(--depth-light) / 0),
+    inset 0 0 0 1px hsl(var(--primary) / 0);
+  transition:
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.depth-tile::before,
+.depth-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.depth-tile::before { background: linear-gradient(145deg, hsl(0 0% 100% / 0.05), transparent 60%); }
+.depth-tile::after { background: linear-gradient(145deg, hsl(0 0% 0% / 0.28), transparent 65%); opacity: 0; }
+.depth-tile:active { transform: scale(0.97); }
+.depth-tile:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+.depth-tile[aria-expanded="true"] {
+  background: hsl(240 5% 11%);
+  box-shadow:
+    0 0 0 hsl(var(--depth-dark) / 0),
+    0 0 0 hsl(var(--depth-light) / 0),
+    inset 7px 7px 14px hsl(var(--depth-dark) / 0.8),
+    inset -5px -5px 12px hsl(var(--depth-light) / 0.24),
+    inset 0 0 0 1px hsl(var(--primary) / 0.35);
+}
+.depth-tile[aria-expanded="true"]::before { opacity: 0; }
+.depth-tile[aria-expanded="true"]::after { opacity: 1; }
+.depth-tile[aria-expanded="true"] .depth-dimple {
+  background: hsl(var(--primary));
+  color: hsl(240 8% 6%);
+  box-shadow:
+    inset 0 0 0 hsl(var(--depth-dark) / 0),
+    inset 0 0 0 hsl(var(--depth-light) / 0),
+    0 0 18px hsl(var(--primary) / 0.55);
+}
+
+/* The clip: a raised display that tilts toward the pointer (JS sets --tx/--ty
+   in -1..1) and throws its shadow the other way. Float and tilt live on
+   separate elements so neither animation overrides the other's transform. */
+.clip-float { animation: clipFloat 6s ease-in-out infinite; }
+@keyframes clipFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.clip-card {
+  --tx: 0;
+  --ty: 0;
+  position: relative;
+  padding: 7px;
+  border-radius: 30px;
+  background: linear-gradient(145deg, hsl(240 5% 15.5%), hsl(240 5% 10.5%));
+  transform: perspective(900px) rotateX(calc(var(--ty) * -7deg)) rotateY(calc(var(--tx) * 7deg));
+  box-shadow:
+    calc(10px - var(--tx) * 12px) calc(14px - var(--ty) * 12px) 30px hsl(var(--depth-dark) / 0.75),
+    -6px -6px 16px hsl(var(--depth-light) / 0.25),
+    inset 1px 1px 0 hsl(0 0% 100% / 0.08),
+    inset -1px -1px 0 hsl(0 0% 0% / 0.3);
+}
+.clip-screen { position: relative; border-radius: 23px; }
+.clip-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px hsl(0 0% 0% / 0.3), inset 0 3px 8px hsl(0 0% 0% / 0.22);
+}
+
+/* List rows rising into the tray, staggered by --i */
+@keyframes depthRise {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.depth-rise > * {
+  animation: depthRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.08s + var(--i, 0) * 0.06s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .clip-float,
+  .depth-rise > * { animation: none; }
+}
+
 /* Scanline overlay */
 .scanlines::after {
   content: '';

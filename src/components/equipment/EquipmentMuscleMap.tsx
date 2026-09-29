@@ -147,6 +147,7 @@ const Silhouette = ({
   paths,
   regions,
   roles,
+  focus,
   label,
   viewBox,
   primary,
@@ -155,6 +156,7 @@ const Silhouette = ({
   paths: MusclePath[];
   regions: ViewMapping;
   roles: Map<string, "primary" | "secondary">;
+  focus: string | null;
   label: string;
   viewBox: string;
   primary: string;
@@ -163,7 +165,11 @@ const Silhouette = ({
   <div className="flex flex-col items-center">
     <svg viewBox={viewBox} className="h-auto w-full max-w-[150px] sm:max-w-[180px]">
       {paths.map((m) => {
-        const role = pathRole(regions, m, roles);
+        const role = focus
+          ? (regions[pathRegion(m)] ?? []).includes(focus)
+            ? "primary"
+            : "none"
+          : pathRole(regions, m, roles);
         const fill = role === "primary" ? primary : role === "secondary" ? secondary : COLOR_NONE;
         return (
           <path
@@ -173,7 +179,8 @@ const Silhouette = ({
             stroke="rgba(255,255,255,0.2)"
             strokeWidth="0.75"
             style={{
-              transition: "fill 0.6s ease",
+              /* filter tweens from none too, so the glow fades with the fill */
+              transition: "fill 0.6s ease, filter 0.6s ease",
               filter: role === "primary" ? `drop-shadow(0 0 6px ${primary})` : "none",
             }}
           />
@@ -188,11 +195,16 @@ const EquipmentMuscleMap = ({
   muscles,
   mapping = DEFAULT_MAPPING,
   accent = DEFAULT_ACCENT,
+  focus = null,
+  focusLabel,
 }: {
   muscles: EquipmentMuscle[];
   mapping?: MuscleMapping;
   /** Highlight color (hex) — the library's color picker retints the map. */
   accent?: string;
+  /** Light only this muscle (e.g. a tapped chip); the legend becomes a caption. */
+  focus?: string | null;
+  focusLabel?: string;
 }) => {
   const roles = new Map(muscles.map((m) => [m.muscle, m.role]));
   const primary = accent;
@@ -201,6 +213,14 @@ const EquipmentMuscleMap = ({
   const secondary = accent.startsWith("#")
     ? blendOnDark(accent, 0.38)
     : `color-mix(in srgb, ${accent} 38%, rgb(42, 46, 56))`;
+  /* Some muscles (adductors, hip flexors) have no drawn region yet: focusing
+     one still dims the map (the lit chip should match what's lit) and the
+     caption says it isn't drawn. */
+  const drawn =
+    focus !== null &&
+    [mapping.front, mapping.back].some((view) =>
+      Object.values(view).some((list) => list.includes(focus)),
+    );
   return (
     <div>
       <div className="flex items-start justify-center gap-6 sm:gap-10">
@@ -208,6 +228,7 @@ const EquipmentMuscleMap = ({
           paths={MUSCLE_PATHS}
           regions={mapping.front}
           roles={roles}
+          focus={focus}
           label="Front"
           viewBox={FRONT_VIEWBOX}
           primary={primary}
@@ -217,6 +238,7 @@ const EquipmentMuscleMap = ({
           paths={BACK_PATHS}
           regions={mapping.back}
           roles={roles}
+          focus={focus}
           label="Back"
           viewBox={BACK_VIEWBOX}
           primary={primary}
@@ -224,17 +246,34 @@ const EquipmentMuscleMap = ({
         />
       </div>
       <div className="mt-3 flex items-center justify-center gap-5 text-xs text-muted-foreground">
-        <span className="flex items-center gap-1.5">
-          <span
-            className="h-2.5 w-2.5 rounded-full"
-            style={{ backgroundColor: primary, boxShadow: `0 0 6px ${primary}` }}
-          />
-          Primary
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: secondary }} />
-          Secondary
-        </span>
+        {focus ? (
+          drawn ? (
+            <span className="flex items-center gap-1.5">
+              <span
+                className="h-2.5 w-2.5 rounded-full"
+                style={{ backgroundColor: primary, boxShadow: `0 0 6px ${primary}` }}
+              />
+              <span className="font-medium text-foreground">{focusLabel ?? focus}</span>
+              <span>· tap again for all</span>
+            </span>
+          ) : (
+            <span>{focusLabel ?? focus}: not on the map yet</span>
+          )
+        ) : (
+          <>
+            <span className="flex items-center gap-1.5">
+              <span
+                className="h-2.5 w-2.5 rounded-full"
+                style={{ backgroundColor: primary, boxShadow: `0 0 6px ${primary}` }}
+              />
+              Primary
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: secondary }} />
+              Secondary
+            </span>
+          </>
+        )}
       </div>
     </div>
   );
