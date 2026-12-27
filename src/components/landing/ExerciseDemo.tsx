@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Clip from '@/components/Clip';
+import Man from './Man';
+import type { Lift } from './man/figure';
 import Say from './Say';
 import { HOME_EXERCISES } from '@/data/homeExercises';
 import { EXERCISE_COUNT } from '@/lib/site';
 
-/** Pick a lift, watch it. The working muscles are blue in the clip itself. */
+/** Pick a lift, watch it. It is the app's own 3D man, drawn live. */
 const ExerciseDemo = () => {
   const [slug, setSlug] = useState(HOME_EXERCISES[0].slug);
   const ex = HOME_EXERCISES.find((e) => e.slug === slug)!;
@@ -16,10 +17,10 @@ const ExerciseDemo = () => {
         <h2 className="h-section">
           <Say lines={['See what every lift works.']} />
         </h2>
-        <Clip
-          slug={ex.slug}
+        <Man
+          what={ex.slug as Lift}
           alt={`${ex.name}, with the working muscles in blue`}
-          className="show lift mx-auto my-5 w-full max-w-[calc(57svh*16/9)]"
+          className="show lift-live"
         />
         <div
           role="group"

@@ -8,10 +8,8 @@ const Hero = ({ next }: { next: () => void }) => (
   <section className="panel panel-first hero">
     <div className="panel-in hero-in">
       <Man
-        film="man"
+        what="man"
         alt="The 3D man from the RYZN app turning around, his muscles lighting up blue one after another"
-        width={960}
-        height={1280}
         className="hero-man"
       />
       <h1 className="hero-title">

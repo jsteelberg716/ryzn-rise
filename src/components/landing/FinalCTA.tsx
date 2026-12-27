@@ -7,10 +7,8 @@ import Say from './Say';
 const FinalCTA = () => (
   <section className="panel panel-last">
     <Man
-      film="back"
+      what="back"
       alt="The 3D man from behind, his back muscles glowing blue"
-      width={1440}
-      height={864}
       className="back-man"
     />
     <div className="panel-in relative text-center">
