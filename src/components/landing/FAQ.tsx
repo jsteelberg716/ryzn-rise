@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react';
+import Say from './Say';
 import { MIN_IOS } from '@/lib/site';
 import { NEW_APP_OUT } from '@/lib/release';
 
@@ -31,7 +32,9 @@ const FAQS = [
 const FAQ = () => (
   <section id="faq" className="panel">
     <div className="panel-in grid gap-6 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-      <h2 className="show h-section text-center lg:text-left">Questions</h2>
+      <h2 className="h-loud text-center lg:text-left">
+        <Say lines={['Questions']} />
+      </h2>
       <div className="show rows">
         {FAQS.map((f) => (
           <details key={f.q} name="faq" className="group">

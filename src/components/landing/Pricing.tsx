@@ -1,15 +1,20 @@
 import { useState } from 'react';
+import Say from './Say';
+import { useCount } from '@/lib/useCount';
 import { APP_STORE_URL, PRICES } from '@/lib/site';
 
 const Pricing = () => {
   const [yearly, setYearly] = useState(false);
+  const { ref, shown } = useCount<HTMLParagraphElement>(yearly ? PRICES.year : PRICES.month, 700);
   return (
     <section id="pricing" className="panel">
       <div className="panel-in text-center">
-        <h2 className="show h-section">One price. Everything in it.</h2>
+        <h2 className="h-section">
+          <Say lines={['One price. Everything in it.']} />
+        </h2>
 
         <div className="show">
-          <div role="group" aria-label="Billing" className="mt-8 inline-flex rounded-full bg-secondary p-1">
+          <div role="group" aria-label="Billing" className="mt-6 inline-flex rounded-full bg-secondary p-1">
             {[
               { label: 'Monthly', value: false },
               { label: 'Yearly', value: true },
@@ -28,20 +33,20 @@ const Pricing = () => {
             ))}
           </div>
 
-          <p className="mt-8 font-display font-bold tracking-tight" aria-live="polite">
-            <span style={{ fontSize: 'clamp(4rem, 9vw, 6.5rem)', lineHeight: 1 }}>
-              ${yearly ? PRICES.year : PRICES.month}
-            </span>
-            <span className="ml-3 text-xl font-medium tracking-normal text-muted-foreground">
-              a {yearly ? 'year' : 'month'}
+          <p ref={ref} className="price font-display font-bold tabular-nums">
+            <span aria-hidden>${shown}</span>
+            <span className="sr-only" aria-live="polite">
+              ${yearly ? PRICES.year : PRICES.month} a {yearly ? 'year' : 'month'}
             </span>
           </p>
-          <p className="mt-3 min-h-[1.75rem] text-[1.0625rem] text-muted-foreground">
-            {yearly ? `$${PRICES.yearPerMonth} a month. Save ${PRICES.yearSaves}.` : `First ${PRICES.trialDays} days free.`}
+          <p className="min-h-[1.75rem] text-xl text-muted-foreground">
+            {yearly
+              ? `A year. That is $${PRICES.yearPerMonth} a month.`
+              : `A month. First ${PRICES.trialDays} days free.`}
           </p>
         </div>
         <div className="show">
-          <a href={APP_STORE_URL} className="btn btn-blue mt-7">
+          <a href={APP_STORE_URL} className="btn btn-blue mt-6">
             Start free
           </a>
           <p className="mt-8 text-[0.9375rem] text-muted-foreground">

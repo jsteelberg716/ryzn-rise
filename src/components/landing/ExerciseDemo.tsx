@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Clip from '@/components/Clip';
+import Say from './Say';
 import { HOME_EXERCISES } from '@/data/homeExercises';
 import { EXERCISE_COUNT } from '@/lib/site';
 
@@ -12,11 +13,13 @@ const ExerciseDemo = () => {
   return (
     <section id="features" className="panel">
       <div className="panel-in text-center">
-        <h2 className="show h-section">See what every lift works.</h2>
+        <h2 className="h-section">
+          <Say lines={['See what every lift works.']} />
+        </h2>
         <Clip
           slug={ex.slug}
           alt={`${ex.name}, with the working muscles in blue`}
-          className="show mx-auto my-6 w-full max-w-[calc(56svh*16/9)]"
+          className="show lift mx-auto my-5 w-full max-w-[calc(57svh*16/9)]"
         />
         <div
           role="group"

@@ -3,7 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const DURATION = 0.95;
 /* Quick to answer the wheel, long and soft to land. */
 const glide = (t: number) => 1 - Math.pow(1 - t, 4);
-const EDGE = 4;
+/* Less than this hanging over is only empty space at the foot of a section. */
+const EDGE = 40;
 
 /** One scroll, one section.
  *
@@ -97,6 +98,7 @@ export function useSections() {
        pause, a push that grows again, or the even clicks of a mouse wheel
        count as a new scroll. */
     let last = 0;
+    let before = { at: -9999, move: 0 };
     let recent: number[] = [];
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || elsewhere(e.target)) return;
@@ -110,7 +112,11 @@ export function useSections() {
       if (gap > 140 || (recent.length && Math.sign(recent[0]) !== dir)) recent = [];
       const avg = recent.reduce((a, b) => a + Math.abs(b), 0) / (recent.length || 1);
       const clicks = recent.length > 2 && size >= 50 && recent.every((r) => Math.abs(r) === size);
-      const fresh = !recent.length || size > avg * 1.6 + 6 || clicks;
+      /* A stutter can break a flick in two; its weaker second half still belongs to it. */
+      const { at, move } = before;
+      const tail = e.timeStamp - at < 400 && Math.sign(move) === dir && size < Math.abs(move);
+      before = { at: e.timeStamp, move: dir * size };
+      const fresh = (!recent.length && !tail) || (recent.length > 0 && size > avg * 1.6 + 6) || clicks;
       recent = [dir * size, ...recent].slice(0, 5);
 
       if (moving && moving === dir) return;

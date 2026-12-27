@@ -1,23 +1,52 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-/** The app's turning 3D man. People who ask for less motion get him still. */
-const Man = ({ className = '' }: { className?: string }) => {
+/* Two films with a see-through background, so light and letters can sit behind
+   him. Safari needs its own format for that. */
+const APPLE = /apple/i.test(navigator.vendor);
+
+/** The app's 3D man. He only plays while he is on screen; people who ask for
+ *  less motion get him still. */
+const Man = ({
+  film,
+  alt,
+  width,
+  height,
+  className = '',
+}: {
+  film: 'man' | 'back';
+  alt: string;
+  width: number;
+  height: number;
+  className?: string;
+}) => {
   const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const alt = 'The 3D man from the RYZN app, turning around';
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true; // iOS only autoplays when the property itself is set
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
   return still ? (
-    <img src="/man.webp" alt={alt} width={560} height={960} className={`clip ${className}`} />
+    <img src={`/film/${film}.webp`} alt={alt} width={width} height={height} className={className} />
   ) : (
     <video
-      src="/man.mp4"
-      poster="/man.webp"
-      width={560}
-      height={960}
+      ref={ref}
+      src={`/film/${film}.${APPLE ? 'mov' : 'webm'}`}
+      poster={`/film/${film}.webp`}
+      width={width}
+      height={height}
       muted
       loop
-      autoPlay
       playsInline
+      preload={film === 'man' ? 'auto' : 'metadata'}
       aria-label={alt}
-      className={`clip ${className}`}
+      className={className}
     />
   );
 };

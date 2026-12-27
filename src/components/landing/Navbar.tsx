@@ -46,7 +46,11 @@ const Navbar = () => {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-[1000] transition-colors duration-300 ${
-        scrolled ? 'bg-background/90 backdrop-blur-xl' : ''
+        pathname === '/'
+          ? 'bg-gradient-to-b from-background/70 to-transparent'
+          : scrolled
+            ? 'bg-background/90 backdrop-blur-xl'
+            : ''
       }`}
     >
       <a

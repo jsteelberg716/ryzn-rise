@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import LazyFrame from '@/components/LazyFrame';
+import Say from './Say';
 
 /* The animation page is drawn at one size and scaled down as one picture, so
    nothing inside it reflows. ?fixed=1 pins it for Safari. */
@@ -21,7 +22,7 @@ const ScaledScan = () => {
   return (
     <div
       ref={host}
-      className="show scan relative mx-auto overflow-hidden"
+      className="show lean-right scan relative mx-auto overflow-hidden"
       style={{ aspectRatio: `${CROP.w} / ${CROP.h}` }}
     >
       <LazyFrame
@@ -43,10 +44,8 @@ const RyznTagSection = () => (
   <section id="ryzn-tag" className="panel">
     <div className="panel-in grid items-center gap-6 text-center lg:grid-cols-2 lg:gap-20 lg:text-left">
       <div>
-        <h2 className="show h-section">
-          Tap the machine.
-          <br />
-          Start the lift.
+        <h2 className="h-loud">
+          <Say lines={['Tap the machine.', 'Start the lift.']} />
         </h2>
         <p className="show lede mt-4 lg:mt-6">Your last weights are already in.</p>
       </div>

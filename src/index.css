@@ -181,7 +181,7 @@
   padding-inline: 1.5rem;
 }
 .scan {
-  width: min(100%, calc(66svh * 584 / 820));
+  width: min(100%, calc(60svh * 584 / 820));
   margin-bottom: -8svh;
 }
 @media (min-width: 1024px) {
@@ -240,12 +240,172 @@
   }
 }
 
-/* He stands well inside his film, so the sides can fade much wider. */
-.man {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 17%, #000 83%, transparent),
-    linear-gradient(transparent, #000 3.5%, #000 97%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 17%, #000 83%, transparent),
-    linear-gradient(transparent, #000 3.5%, #000 97%, transparent);
+/* Loud headline: beside a picture. */
+.h-loud {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-size: clamp(2.25rem, 6.4vw, 6rem);
+  line-height: 0.98;
+}
+.price {
+  font-size: clamp(9rem, min(30vw, 40svh), 24rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+@media (max-width: 1023px) {
+  .price { margin-block: 1rem 0.75rem; }
+}
+@media (min-width: 1024px) {
+  .price { margin-block: 1.75rem 1.25rem; }
+}
+
+/* The hero is a poster: he stands in the middle, the words beside him. */
+.hero { padding: 0; }
+.hero-in {
+  position: relative;
+  height: 100svh;
+  max-width: 1760px;
+}
+.hero-title {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+  text-wrap: nowrap;
+  font-size: clamp(3.25rem, 15.5vw, 6rem);
+}
+.hero-man {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 72svh;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(#000 62%, transparent 96%);
+  mask-image: linear-gradient(#000 62%, transparent 96%);
+}
+@media (max-width: 1023px) {
+  .hero-in { text-align: center; padding-top: 5.25rem; }
+  .hero-left br, .hero-right br { display: none; }
+  .hero-left, .hero-right { display: block; }
+  .hero-sub { position: absolute; inset-inline: 0; bottom: 1.25rem; }
+  .hero-cta {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 3.6rem;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-title { font-size: clamp(4.5rem, min(9vw, 19svh), 10rem); }
+  .hero-left, .hero-right { position: absolute; top: 50%; translate: 0 -58%; }
+  .hero-left { left: 1.5rem; }
+  .hero-right { right: 3.25rem; }
+  .hero-man { height: 97svh; }
+  .hero-sub { position: absolute; left: 1.75rem; bottom: 3.25rem; }
+  .hero-cta {
+    position: absolute;
+    right: 6.5rem;
+    bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-direction: row-reverse;
+  }
+}
+.back-man {
+  position: absolute;
+  left: 50%;
+  top: 3.75rem;
+  height: 56%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  opacity: 0.66;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent 97%);
+  mask-image: linear-gradient(#000 45%, transparent 97%);
+}
+
+@media (min-width: 1024px) {
+  .back-man { height: 74%; }
+  .panel-last > .panel-in { padding-top: 7svh; }
+}
+
+/* One blue light behind the page. It glides to whatever each section shows. */
+.aura {
+  position: fixed;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  width: 120vmax;
+  height: 120vmax;
+  margin: -60vmax 0 0 -60vmax;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    hsl(210 80% 50% / 0.34),
+    hsl(210 80% 48% / 0.16) 32%,
+    hsl(210 80% 46% / 0.05) 62%,
+    transparent
+  );
+  transform: translate(0, 4vh) scale(0.8);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+  will-change: transform;
+}
+.aura[data-at='1'] { transform: translate(0, 0) scale(0.62); opacity: 0.55; }
+.aura[data-at='2'] { transform: translate(0, 22vh) scale(0.6); }
+.aura[data-at='3'] { transform: translate(0, 22vh) scale(0.6); }
+.aura[data-at='4'] { transform: translate(0, 10vh) scale(0.6); opacity: 0.6; }
+.aura[data-at='5'] { transform: translate(0, -4vh) scale(0.7); opacity: 0.9; }
+.aura[data-at='6'] { transform: translate(0, -40vh) scale(0.6); opacity: 0.35; }
+.aura[data-at='7'] { transform: translate(0, -22vh) scale(0.85); }
+@media (min-width: 1024px) {
+  .aura[data-at='2'] { transform: translate(-24vw, 0) scale(0.66); }
+  .aura[data-at='3'] { transform: translate(22vw, 0) scale(0.66); }
+  .aura[data-at='4'] { transform: translate(22vw, 4vh) scale(0.6); }
+  .aura[data-at='6'] { transform: translate(-34vw, -16vh) scale(0.6); }
+}
+
+/* Clips are filmed on the page colour. Over the light only what is brighter
+   than the page shows, so there is no box around them. */
+.lift {
+  mix-blend-mode: lighten;
+  background: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(transparent, #000 8%, #000 92%, transparent);
+}
+
+/* A little grain, so the light does not break into rings. */
+.aura::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+  mask-image: radial-gradient(closest-side, #000, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word { display: inline-block; overflow: clip; overflow-clip-margin: 0.06em; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .word > span {
+    display: inline-block;
+    transform: translateY(115%) rotate(4deg);
+    transform-origin: 0 100%;
+    transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .panel.in .word > span { transform: none; }
+  /* Phones swing in to face you. */
+  .panel .show.lean-left { transform: perspective(1400px) translateX(-14%) rotateY(32deg) scale(0.9); }
+  .panel .show.lean-right { transform: perspective(1400px) translateX(14%) rotateY(-32deg) scale(0.9); }
+  .panel.in .show.lean-left,
+  .panel.in .show.lean-right { transform: perspective(1400px); transition-duration: 0.8s, 1.3s; }
+  .hero-man { animation: arrive 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateX(-50%) scale(1.14); }
+  to { opacity: 1; transform: translateX(-50%); }
 }
 
 /* One quiet entrance, used once per page. */

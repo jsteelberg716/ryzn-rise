@@ -1,24 +1,30 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Say from './Say';
+import { useCount } from '@/lib/useCount';
 import { EXAMPLES, heartRateCalories, ryznCalories } from '@/lib/calories';
 
-const Bar = ({ label, value, max, blue }: { label: string; value: number; max: number; blue?: boolean }) => (
-  <div>
-    <div className="flex items-baseline justify-between gap-4">
-      <span className="text-[1.0625rem]">{label}</span>
-      <span className="font-display text-3xl font-semibold tabular-nums">
-        {value}
-        <span className="ml-1.5 font-sans text-base font-normal text-muted-foreground">kcal</span>
-      </span>
+const Bar = ({ label, value, max, blue }: { label: string; value: number; max: number; blue?: boolean }) => {
+  const { ref, shown, seen } = useCount<HTMLDivElement>(value);
+  return (
+    <div ref={ref}>
+      <div className="flex items-baseline justify-between gap-4">
+        <span className="text-[1.0625rem]">{label}</span>
+        <span className="font-display text-4xl font-semibold tabular-nums lg:text-6xl">
+          <span aria-hidden>{shown}</span>
+          <span className="sr-only">{value}</span>
+          <span className="ml-1.5 font-sans text-base font-normal text-muted-foreground">kcal</span>
+        </span>
+      </div>
+      <div className="mt-3 h-3 overflow-hidden rounded-full bg-secondary lg:h-4">
+        <div
+          className={`h-full origin-left rounded-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${blue ? 'bg-primary' : 'bg-[#8E8E93]'}`}
+          style={{ transform: `scaleX(${seen ? value / max : 0})` }}
+        />
+      </div>
     </div>
-    <div className="mt-3 h-3 overflow-hidden rounded-full bg-secondary">
-      <div
-        className={`h-full origin-left rounded-full transition-transform duration-500 ease-out ${blue ? 'bg-primary' : 'bg-[#8E8E93]'}`}
-        style={{ transform: `scaleX(${value / max})` }}
-      />
-    </div>
-  </div>
-);
+  );
+};
 
 const CalorieEngine = () => {
   const [id, setId] = useState(EXAMPLES[0].id);
@@ -30,9 +36,11 @@ const CalorieEngine = () => {
   return (
     <section id="how-it-works" className="panel">
       <span id="calorie-engine" />
-      <div className="panel-in grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+      <div className="panel-in grid items-center gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
         <div className="text-center lg:text-left">
-          <h2 className="show h-section">Calories from the weight you moved.</h2>
+          <h2 className="h-loud">
+            <Say lines={['Calories from', 'the weight', 'you moved.']} />
+          </h2>
           <p className="show mt-5">
             <Link to="/validation" className="text-link text-[1.0625rem]">
               See the math

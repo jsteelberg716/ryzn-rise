@@ -43,8 +43,9 @@ const Index = () => {
 
   return (
     <>
+      <div aria-hidden className="aura" data-at={current} />
       <Navbar />
-      <main id="main">
+      <main id="main" className="relative z-[1]">
         <Hero next={() => go(1)} />
         <ExerciseDemo />
         <MealsSection />

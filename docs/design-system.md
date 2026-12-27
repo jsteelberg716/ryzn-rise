@@ -18,3 +18,5 @@ Exercise clips are in `public/clips`: `name.mp4`, `name.webp` and a small
 ## The home page
 
 One screen per section (`.panel`), one scroll per section (`src/lib/useSections.ts`; phones use the browser's own snapping). A headline and at most one short line each. What should rise in when a section arrives gets `.show`. No flat muscle drawing anywhere: the 3D man and the clips show the muscles.
+
+The hero is a poster: the 3D man in the middle, the line on both sides of him. On the last screen he turns his back. Both films (`public/film/`) were made in Blender from the app's own model, with a see-through background: `.webm` for most browsers, `.mov` for Safari, `.webp` as the still. One blue light (`.aura`) sits behind the page and glides to what each section shows; it is the only glow. Headlines go through `<Say>`, numbers that change through `useCount`.

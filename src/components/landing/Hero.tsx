@@ -1,34 +1,42 @@
 import { ChevronDown } from 'lucide-react';
 import Man from './Man';
+import Say from './Say';
 import { APP_STORE_URL, PRICES } from '@/lib/site';
 
+/** A poster: he stands in the middle, the two halves of the line beside him. */
 const Hero = ({ next }: { next: () => void }) => (
-  <section className="panel panel-first">
-    <div className="panel-in flex flex-col items-center justify-between gap-4 lg:flex-row lg:gap-10">
-      <div className="text-center lg:text-left">
-        <h1
-          className="show whitespace-nowrap font-bold tracking-[-0.04em]"
-          style={{ fontSize: 'clamp(3.25rem, 8vw, 7rem)', lineHeight: 0.98 }}
-        >
-          Log smarter.
-          <br />
-          Lift heavier.
-        </h1>
-        <p className="show mt-5 text-xl text-muted-foreground lg:mt-7">The gym log for iPhone.</p>
-        <div className="show mt-6 lg:mt-9">
-          <a href={APP_STORE_URL} className="btn btn-blue">
-            Get RYZN
-          </a>
-          <p className="mt-3 text-[0.9375rem] text-muted-foreground">{PRICES.trialDays} days free</p>
-        </div>
+  <section className="panel panel-first hero">
+    <div className="panel-in hero-in">
+      <Man
+        film="man"
+        alt="The 3D man from the RYZN app turning around, his muscles lighting up blue one after another"
+        width={960}
+        height={1280}
+        className="hero-man"
+      />
+      <h1 className="hero-title">
+        <span className="hero-left">
+          <Say lines={['Log', 'smarter.']} from={2} />
+        </span>{' '}
+        <span className="hero-right">
+          <Say lines={['Lift', 'heavier.']} from={5} />
+        </span>
+      </h1>
+      <p className="show hero-sub text-muted-foreground lg:text-xl">
+        The gym log for iPhone.
+      </p>
+      <div className="show hero-cta">
+        <a href={APP_STORE_URL} className="btn btn-blue">
+          Get RYZN
+        </a>
+        <span className="hidden text-[0.9375rem] text-muted-foreground lg:inline">{PRICES.trialDays} days free</span>
       </div>
-      <Man className="show man h-[clamp(200px,calc(100svh-24.5rem),46svh)] w-auto lg:mr-16 lg:h-[min(84svh,900px)]" />
     </div>
     <button
       type="button"
       onClick={next}
       aria-label="Next section"
-      className="absolute bottom-3 left-1/2 hidden h-12 w-12 -translate-x-1/2 place-items-center text-muted-foreground transition-colors hover:text-foreground lg:grid"
+      className="absolute bottom-2 left-1/2 z-10 hidden h-12 w-12 -translate-x-1/2 place-items-center text-foreground/80 transition-colors hover:text-foreground lg:grid"
     >
       <ChevronDown size={26} aria-hidden />
     </button>
