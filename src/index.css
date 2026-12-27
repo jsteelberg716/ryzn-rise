@@ -24,8 +24,9 @@
     --background: 240 3.4% 11.4%; /* #1C1C1E */
     --foreground: 240 11% 96.5%;  /* #F5F5F7 */
 
-    /* The one blue, #2C79C7. Fills and shapes. White text on it reads 4.5:1. */
-    --primary: 210 64% 47.6%;
+    /* The one blue, #2C79C7 in the app. A hair darker here, so white text on
+       it passes 4.5:1 in every browser. Fills and shapes. */
+    --primary: 210 64% 46.8%;
     --primary-foreground: 0 0% 100%;
     /* The same blue, lifted for words and thin lines on the dark page. */
     --primary-text: 210 88% 70%;

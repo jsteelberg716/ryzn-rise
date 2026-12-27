@@ -304,6 +304,7 @@ const MuscleMapper = () => {
               Live preview
             </h3>
             <select
+              aria-label="Exercise"
               value={previewSlug}
               onChange={(e) => setPreviewSlug(e.target.value)}
               className="rounded-xl bg-secondary px-3 py-2 text-sm text-foreground"
@@ -342,6 +343,7 @@ const MuscleMapper = () => {
             </span>
           </div>
           <textarea
+            aria-label="The mapping as text"
             readOnly
             value={json}
             onFocus={(e) => e.currentTarget.select()}
