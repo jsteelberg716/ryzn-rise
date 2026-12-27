@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import Clip from '@/components/Clip';
-import EquipmentMuscleMap from '@/components/equipment/EquipmentMuscleMap';
 import Navbar from '@/components/landing/Navbar';
 import Footer from '@/components/landing/Footer';
 import { APP_EXERCISES, APP_GROUPS, type AppExercise } from '@/data/appExercises';
+import { MUSCLE_LABELS } from '@/data/equipment';
 import { sentence } from '@/lib/text';
 import { usePageTitle } from '@/lib/usePageTitle';
 
@@ -53,9 +53,9 @@ const QuickLook = ({ ex, onClose }: { ex: AppExercise; onClose: () => void }) =>
         <div className="mt-5 grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <Clip slug={ex.slug} alt={`${ex.name}, with the working muscles in blue`} eager />
-            <div className="mt-6">
-              <EquipmentMuscleMap muscles={ex.muscles} size="max-w-[130px]" />
-            </div>
+            <p className="mt-4 text-center text-muted-foreground">
+              {ex.muscles.map(({ muscle }) => MUSCLE_LABELS[muscle] ?? muscle).join(', ')}
+            </p>
           </div>
           <div>
             <p className="leading-relaxed text-muted-foreground">{sentence(ex.setupNote)}</p>

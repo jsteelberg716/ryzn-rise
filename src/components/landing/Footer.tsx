@@ -5,8 +5,8 @@ import { APP_STORE_URL, MIN_IOS, SUPPORT_EMAIL } from '@/lib/site';
 const link = 'inline-block py-1.5 text-muted-foreground transition-colors hover:text-foreground';
 
 const Footer = () => (
-  <footer className="mx-auto max-w-[1200px] px-6 pb-28 pt-16 md:pb-16">
-    <div className="flex flex-col gap-10 border-t pt-10 md:flex-row md:justify-between">
+  <footer className="mx-auto w-full max-w-[1200px] px-6 pb-24 pt-8 md:pb-16 md:pt-16">
+    <div className="flex flex-col gap-6 border-t pt-8 md:pt-10 md:flex-row md:justify-between">
       <div>
         <RyznWordLogo height={24} />
         <p className="mt-4 text-[0.9375rem] text-muted-foreground">

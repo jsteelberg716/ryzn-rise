@@ -14,3 +14,7 @@ It looks like the app. The values live in `src/index.css`.
 
 Exercise clips are in `public/clips`: `name.mp4`, `name.webp` and a small
 `name-s.webp`. They are the app's own clips on the page color.
+
+## The home page
+
+One screen per section (`.panel`), one scroll per section (`src/lib/useSections.ts`; phones use the browser's own snapping). A headline and at most one short line each. What should rise in when a section arrives gets `.show`. No flat muscle drawing anywhere: the 3D man and the clips show the muscles.

@@ -5,8 +5,6 @@ import RyznWordLogo from '@/components/RyznWordLogo';
 import { APP_STORE_URL, scrollToId } from '@/lib/site';
 
 const LINKS = [
-  { label: 'Features', to: '/#features' },
-  { label: 'Calories', to: '/#how-it-works' },
   { label: 'Pricing', to: '/#pricing' },
   { label: 'Questions', to: '/#faq' },
   { label: 'Exercises', to: '/exercises' },

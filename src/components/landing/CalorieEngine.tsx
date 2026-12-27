@@ -28,24 +28,19 @@ const CalorieEngine = () => {
   const max = Math.max(...EXAMPLES.map(heartRateCalories));
 
   return (
-    <section id="how-it-works" className="mx-auto max-w-[1200px] px-6 py-20 lg:py-28">
+    <section id="how-it-works" className="panel">
       <span id="calorie-engine" />
-      <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div>
-          <h2 className="h-section">Calories from the weight you moved.</h2>
-          <p className="lede mt-5">
-            A heavy set makes your heart race, but so does a warm room. RYZN starts with the work
-            itself: how much you lifted, how far, and how many times. Then it adds your heart rate
-            and the time between sets.
-          </p>
-          <p className="mt-6">
+      <div className="panel-in grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+        <div className="text-center lg:text-left">
+          <h2 className="show h-section">Calories from the weight you moved.</h2>
+          <p className="show mt-5">
             <Link to="/validation" className="text-link text-[1.0625rem]">
               See the math
             </Link>
           </p>
         </div>
 
-        <div>
+        <div className="show">
           <div role="group" aria-label="Pick a workout" className="flex rounded-full bg-secondary p-1">
             {EXAMPLES.map((e) => (
               <button
@@ -61,17 +56,12 @@ const CalorieEngine = () => {
               </button>
             ))}
           </div>
-          <p className="mt-6 text-muted-foreground">
-            {w.who}. {w.minutes} minutes, {w.volumeKg.toLocaleString('en-US')} kg lifted in total,
-            average heart rate {w.avgHR}.
-          </p>
           <div className="mt-8 space-y-8">
             <Bar label="Heart rate formula" value={heart} max={max} />
             <Bar label="RYZN" value={ryzn.total} max={max} blue />
           </div>
-          <p className="mt-8 text-[0.9375rem] leading-relaxed text-muted-foreground">
-            An example, worked out with both formulas. Both are estimates, and RYZN has not been
-            tested against a lab yet.
+          <p className="mt-8 text-[0.9375rem] text-muted-foreground">
+            Example. Both are estimates, not lab tested.
           </p>
         </div>
       </div>

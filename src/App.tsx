@@ -13,7 +13,6 @@ const Reviews = lazy(() => import('./pages/Reviews'));
 const Feedback = lazy(() => import('./pages/Feedback'));
 const Equipment = lazy(() => import('./pages/Equipment'));
 const EquipmentIndex = lazy(() => import('./pages/EquipmentIndex'));
-const MuscleMapper = lazy(() => import('./pages/MuscleMapper'));
 const ExerciseLibrary = lazy(() => import('./pages/ExerciseLibrary'));
 const ExercisePage = lazy(() => import('./pages/ExercisePage'));
 const TagSetup = lazy(() => import('./pages/TagSetup'));
@@ -23,7 +22,7 @@ const ChatBubble = lazy(() => import('./components/ChatBubble'));
 
 /** Pages that are gone. vercel.json sends these home at the edge; this covers
  *  local development and links clicked inside the site. */
-const RETIRED = ['/coaches', '/wildcats', '/mobile', '/video-lab', '/team', '/leaderboard'];
+const RETIRED = ['/coaches', '/wildcats', '/mobile', '/video-lab', '/team', '/leaderboard', '/muscle-mapper'];
 
 /** The question button waits until the page itself is done. It stays off the
  *  exercise and tag pages, where someone is standing at a machine. */
@@ -63,7 +62,6 @@ const App = () => {
           <Route path="/equipment/:slug" element={<Equipment />} />
           <Route path="/tag-setup" element={<TagSetup />} />
           <Route path="/tag-admin" element={<TagAdmin />} />
-          <Route path="/muscle-mapper" element={<MuscleMapper />} />
           {RETIRED.map((path) => (
             <Route key={path} path={path} element={<Navigate to="/" replace />} />
           ))}

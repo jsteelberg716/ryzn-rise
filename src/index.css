@@ -151,6 +151,103 @@
   mask-composite: intersect;
 }
 
+/* The home page: one screen per section. */
+.panel {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100lvh;
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
+  padding: 5rem 0 5.5rem;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.panel-first {
+  min-height: 100svh;
+  padding-bottom: 2rem;
+}
+.panel-last {
+  padding-bottom: 0;
+}
+.panel-last > .panel-in {
+  margin-block: auto;
+}
+.panel-in {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+.scan {
+  width: min(100%, calc(66svh * 584 / 820));
+  margin-bottom: -8svh;
+}
+@media (min-width: 1024px) {
+  .panel {
+    padding-block: 4.5rem 2.5rem;
+  }
+  .panel-last {
+    padding-bottom: 0;
+  }
+  .scan {
+    /* The film has empty room above and below the phone; let it hang over. */
+    width: min(100%, calc(100svh * 584 / 820), 700px);
+    margin-block: -10svh;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Phones and tablets: the browser snaps to each section by itself. */
+  @media (pointer: coarse) {
+    html:has(.panel) {
+      scroll-snap-type: y mandatory;
+    }
+  }
+  /* What is inside a section rises in, one piece after the other. */
+  .panel .show {
+    opacity: 0;
+    transform: translateY(36px) scale(0.985);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .panel.in .show {
+    opacity: 1;
+    transform: none;
+  }
+  .panel.in .show:nth-child(2) { transition-delay: 0.08s; }
+  .panel.in .show:nth-child(3) { transition-delay: 0.16s; }
+  .panel.in .show:nth-child(4) { transition-delay: 0.24s; }
+
+  /* The section you leave sinks back while the next one slides over it. */
+  @supports (animation-timeline: view()) {
+    .panel {
+      view-timeline: --panel block;
+    }
+    .panel-in {
+      animation: leave linear both;
+      animation-timeline: --panel;
+      animation-range: exit 0% exit 90%;
+    }
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(22vh) scale(0.94);
+  }
+}
+
+/* He stands well inside his film, so the sides can fade much wider. */
+.man {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 17%, #000 83%, transparent),
+    linear-gradient(transparent, #000 3.5%, #000 97%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 17%, #000 83%, transparent),
+    linear-gradient(transparent, #000 3.5%, #000 97%, transparent);
+}
+
 /* One quiet entrance, used once per page. */
 @keyframes rise {
   from { opacity: 0; transform: translateY(12px); }

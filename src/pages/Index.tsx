@@ -4,17 +4,20 @@ import Hero from '@/components/landing/Hero';
 import ExerciseDemo from '@/components/landing/ExerciseDemo';
 import MealsSection from '@/components/landing/MealsSection';
 import RyznTagSection from '@/components/landing/RyznTagSection';
-import ShareCard from '@/components/landing/ShareCard';
 import CalorieEngine from '@/components/landing/CalorieEngine';
 import Pricing from '@/components/landing/Pricing';
 import FAQ from '@/components/landing/FAQ';
 import FinalCTA from '@/components/landing/FinalCTA';
-import Footer from '@/components/landing/Footer';
+import SectionDots from '@/components/landing/SectionDots';
 import { scrollToId } from '@/lib/site';
 import { usePageTitle } from '@/lib/usePageTitle';
+import { useSections } from '@/lib/useSections';
+
+const LABELS = ['Start', 'Lifts', 'Meals', 'Tags', 'Calories', 'Price', 'Questions', 'Download'];
 
 const Index = () => {
   usePageTitle(null);
+  const { current, go } = useSections();
 
   /* Links like /#pricing arrive before the section exists, so the browser's
      own jump finds nothing. Wait for it, then go. */
@@ -42,17 +45,16 @@ const Index = () => {
     <>
       <Navbar />
       <main id="main">
-        <Hero />
+        <Hero next={() => go(1)} />
         <ExerciseDemo />
         <MealsSection />
         <RyznTagSection />
         <CalorieEngine />
-        <ShareCard />
         <Pricing />
         <FAQ />
         <FinalCTA />
       </main>
-      <Footer />
+      <SectionDots labels={LABELS} current={current} go={go} />
     </>
   );
 };

@@ -1,43 +1,37 @@
-import PhoneMockup from './PhoneMockup';
-import { APP_STORE_URL, PRICES, scrollToId } from '@/lib/site';
+import { ChevronDown } from 'lucide-react';
+import Man from './Man';
+import { APP_STORE_URL, PRICES } from '@/lib/site';
 
-const Hero = () => (
-  <section className="mx-auto flex max-w-[1200px] flex-col items-center gap-14 px-6 pb-20 pt-32 lg:min-h-[100svh] lg:flex-row lg:justify-between lg:gap-10 lg:pb-16 lg:pt-24">
-    <div className="w-full max-w-[640px]">
-      <h1
-        className="font-bold tracking-[-0.04em]"
-        style={{ fontSize: 'clamp(3.25rem, 8vw, 6.75rem)', lineHeight: 0.98 }}
-      >
-        Log smarter.
-        <br />
-        Lift heavier.
-      </h1>
-      <p className="mt-7 max-w-[30rem] text-xl leading-relaxed text-muted-foreground">
-        RYZN is a gym log for iPhone. Track your sets, see which muscles you trained, and log a meal
-        with a photo.
-      </p>
-      <div className="mt-9 flex flex-wrap gap-3">
-        <a href={APP_STORE_URL} className="btn btn-blue">
-          Get RYZN
-        </a>
-        <a
-          href="#features"
-          className="btn btn-grey"
-          onClick={(e) => {
-            if (scrollToId('features')) e.preventDefault();
-          }}
+const Hero = ({ next }: { next: () => void }) => (
+  <section className="panel panel-first">
+    <div className="panel-in flex flex-col items-center justify-between gap-4 lg:flex-row lg:gap-10">
+      <div className="text-center lg:text-left">
+        <h1
+          className="show whitespace-nowrap font-bold tracking-[-0.04em]"
+          style={{ fontSize: 'clamp(3.25rem, 8vw, 7rem)', lineHeight: 0.98 }}
         >
-          See how it works
-        </a>
+          Log smarter.
+          <br />
+          Lift heavier.
+        </h1>
+        <p className="show mt-5 text-xl text-muted-foreground lg:mt-7">The gym log for iPhone.</p>
+        <div className="show mt-6 lg:mt-9">
+          <a href={APP_STORE_URL} className="btn btn-blue">
+            Get RYZN
+          </a>
+          <p className="mt-3 text-[0.9375rem] text-muted-foreground">{PRICES.trialDays} days free</p>
+        </div>
       </div>
-      <p className="mt-5 text-[0.9375rem] text-muted-foreground">
-        {PRICES.trialDays} days free, then ${PRICES.month} a month. Cancel anytime.
-      </p>
+      <Man className="show man h-[clamp(200px,calc(100svh-24.5rem),46svh)] w-auto lg:mr-16 lg:h-[min(84svh,900px)]" />
     </div>
-
-    <div className="phone-float lg:mr-10">
-      <PhoneMockup />
-    </div>
+    <button
+      type="button"
+      onClick={next}
+      aria-label="Next section"
+      className="absolute bottom-3 left-1/2 hidden h-12 w-12 -translate-x-1/2 place-items-center text-muted-foreground transition-colors hover:text-foreground lg:grid"
+    >
+      <ChevronDown size={26} aria-hidden />
+    </button>
   </section>
 );
 

@@ -4,7 +4,6 @@ import { ArrowLeft, Pause, Play } from 'lucide-react';
 import AppStoreBadge from '@/components/AppStoreBadge';
 import Clip from '@/components/Clip';
 import RyznWordLogo from '@/components/RyznWordLogo';
-import EquipmentMuscleMap from '@/components/equipment/EquipmentMuscleMap';
 import { MUSCLE_LABELS, prettyGymName } from '@/data/equipment';
 import { EXERCISE_REDIRECTS, LIMB_TOGGLES, getAppExercise } from '@/data/appExercises';
 import { sentence } from '@/lib/text';
@@ -33,7 +32,6 @@ const ExercisePage = () => {
   const toggle = ex ? LIMB_TOGGLES[ex.appId] : undefined;
   const singleEx = toggle ? getAppExercise(toggle.singleId) : undefined;
   const [single, setSingle] = useState(false);
-  const [focus, setFocus] = useState<string | null>(null);
   const [paused, setPaused] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
@@ -41,7 +39,6 @@ const ExercisePage = () => {
 
   useEffect(() => {
     setSingle(false);
-    setFocus(null);
     window.scrollTo(0, 0);
   }, [slug]);
 
@@ -169,29 +166,16 @@ const ExercisePage = () => {
 
           <section>
             <h2 className="text-2xl font-semibold">Muscles</h2>
-            {/* Tap a name and only that muscle stays lit; tap again for all. */}
-            <div className="mt-4 flex flex-wrap gap-2">
-              {ex.muscles.map(({ muscle }) => (
-                <button
-                  key={muscle}
-                  type="button"
-                  aria-pressed={focus === muscle}
-                  onClick={() => setFocus((f) => (f === muscle ? null : muscle))}
-                  className={`min-h-[44px] rounded-full px-4 text-[0.9375rem] font-medium transition-colors ${
-                    focus === muscle ? 'bg-primary text-white' : 'bg-secondary hover:bg-muted'
-                  }`}
-                >
+            <ul className="rows mt-2">
+              {ex.muscles.map(({ muscle, role }) => (
+                <li key={muscle} className="flex items-baseline justify-between gap-4 py-4 text-[1.0625rem]">
                   {MUSCLE_LABELS[muscle] ?? muscle}
-                </button>
+                  <span className={role === 'primary' ? 'text-primary' : 'text-muted-foreground'}>
+                    {role === 'primary' ? 'Main' : 'Helps'}
+                  </span>
+                </li>
               ))}
-            </div>
-            <div className="mt-8">
-              <EquipmentMuscleMap
-                muscles={ex.muscles}
-                focus={focus}
-                focusLabel={focus ? (MUSCLE_LABELS[focus] ?? focus) : undefined}
-              />
-            </div>
+            </ul>
           </section>
         </div>
 

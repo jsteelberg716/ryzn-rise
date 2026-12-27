@@ -6,12 +6,12 @@ Things only the next version has are already built but hidden.
 **To turn them on:** in `src/lib/release.ts` change `NEW_APP_OUT` from `false`
 to `true`, then publish.
 
-It turns on:
+It turns on one thing:
 
-1. The turning 3D man in the phone at the top of the home page. Until then the
-   phone shows the flat muscle drawing that 1.7 has.
-2. The question "Can it plan my week?" (Build my week). Until then the question
-   in that place is "Which workout plans are included?".
+The question "Can it plan my week?" (Build my week).
+
+The turning 3D man no longer waits for the switch: since December 27 he is on
+the home page, and the flat muscle drawing is gone from the whole site.
 
 **Change by hand once nobody uses 1.7 any more:** `src/pages/Privacy.tsx`
 describes both versions. Take out the part about teams and coaches, and what it
