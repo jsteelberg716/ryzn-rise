@@ -44,8 +44,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-bench-press.mp4",
-    posterUrl: "/video/exercises/barbell-bench-press-poster.webp",
+    videoUrl: "/clips/barbell-bench-press.mp4",
+    posterUrl: "/clips/barbell-bench-press.webp",
     tagline: "The classic barbell press for building your whole chest",
     muscles: [
       {
@@ -83,8 +83,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-floor-press.mp4",
-    posterUrl: "/video/exercises/barbell-floor-press-poster.webp",
+    videoUrl: "/clips/barbell-floor-press.mp4",
+    posterUrl: "/clips/barbell-floor-press.webp",
     tagline: "A bench press from the floor, easier on shoulders",
     muscles: [
       {
@@ -121,8 +121,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-chest-press.mp4",
-    posterUrl: "/video/exercises/cable-chest-press-poster.webp",
+    videoUrl: "/clips/cable-chest-press.mp4",
+    posterUrl: "/clips/cable-chest-press.webp",
     tagline: "A smooth, joint-friendly chest press using cables",
     muscles: [
       {
@@ -159,8 +159,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-pec-fly.mp4",
-    posterUrl: "/video/exercises/cable-pec-fly-poster.webp",
+    videoUrl: "/clips/cable-fly.mp4",
+    posterUrl: "/clips/cable-fly.webp",
     tagline: "Hugging motion that stretches and squeezes your chest",
     muscles: [
       {
@@ -197,8 +197,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-low-to-high-fly.mp4",
-    posterUrl: "/video/exercises/cable-low-to-high-fly-poster.webp",
+    videoUrl: "/clips/cable-low-to-high-fly.mp4",
+    posterUrl: "/clips/cable-low-to-high-fly.webp",
     tagline: "Upward cable sweep that targets your upper chest",
     muscles: [
       {
@@ -231,8 +231,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/parralel-bar-dips.mp4",
-    posterUrl: "/video/exercises/parralel-bar-dips-poster.webp",
+    videoUrl: "/clips/chest-dip.mp4",
+    posterUrl: "/clips/chest-dip.webp",
     tagline: "Bodyweight press on bars for chest and triceps",
     muscles: [
       {
@@ -268,8 +268,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/decline-barbell-bench-press.mp4",
-    posterUrl: "/video/exercises/decline-barbell-bench-press-poster.webp",
+    videoUrl: "/clips/decline-bench-press.mp4",
+    posterUrl: "/clips/decline-bench-press.webp",
     tagline: "Barbell press on a downward bench for lower chest",
     muscles: [
       {
@@ -306,8 +306,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-decline-bench-press.mp4",
-    posterUrl: "/video/exercises/dumbbell-decline-bench-press-poster.webp",
+    videoUrl: "/clips/decline-dumbbell-bench-press.mp4",
+    posterUrl: "/clips/decline-dumbbell-bench-press.webp",
     tagline: "Dumbbell press on a decline for lower chest",
     muscles: [
       {
@@ -344,8 +344,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-decline-chest-fly.mp4",
-    posterUrl: "/video/exercises/dumbbell-decline-chest-fly-poster.webp",
+    videoUrl: "/clips/decline-dumbbell-fly.mp4",
+    posterUrl: "/clips/decline-dumbbell-fly.webp",
     tagline: "Wide-arm stretch on a decline bench for your chest",
     muscles: [
       {
@@ -378,8 +378,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/decline-machine-chest-press.mp4",
-    posterUrl: "/video/exercises/decline-machine-chest-press-poster.webp",
+    videoUrl: "/clips/decline-machine-chest-press.mp4",
+    posterUrl: "/clips/decline-machine-chest-press.webp",
     tagline: "Guided machine press that hits your lower chest",
     muscles: [
       {
@@ -416,8 +416,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/decline-push-up.mp4",
-    posterUrl: "/video/exercises/decline-push-up-poster.webp",
+    videoUrl: "/clips/decline-push-up.mp4",
+    posterUrl: "/clips/decline-push-up.webp",
     tagline: "Push-up with feet raised to hit upper chest",
     muscles: [
       {
@@ -458,8 +458,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-bench-press.mp4",
-    posterUrl: "/video/exercises/dumbbell-bench-press-poster.webp",
+    videoUrl: "/clips/dumbbell-bench-press.mp4",
+    posterUrl: "/clips/dumbbell-bench-press.webp",
     tagline: "Chest press with dumbbells, each arm working alone",
     muscles: [
       {
@@ -496,8 +496,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/floor-press.mp4",
-    posterUrl: "/video/exercises/floor-press-poster.webp",
+    videoUrl: "/clips/dumbbell-floor-press.mp4",
+    posterUrl: "/clips/dumbbell-floor-press.webp",
     tagline: "Dumbbell press from the floor, gentle on shoulders",
     muscles: [
       {
@@ -534,8 +534,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-chest-fly.mp4",
-    posterUrl: "/video/exercises/dumbbell-chest-fly-poster.webp",
+    videoUrl: "/clips/dumbbell-fly.mp4",
+    posterUrl: "/clips/dumbbell-fly.webp",
     tagline: "Wide hugging motion that stretches your chest",
     muscles: [
       {
@@ -572,8 +572,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-high-to-low-fly.mp4",
-    posterUrl: "/video/exercises/cable-high-to-low-fly-poster.webp",
+    videoUrl: "/clips/high-cable-crossover.mp4",
+    posterUrl: "/clips/high-cable-crossover.webp",
     tagline: "Sweeping cable move that squeezes the lower chest",
     muscles: [
       {
@@ -606,8 +606,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-incline-bench-press.mp4",
-    posterUrl: "/video/exercises/barbell-incline-bench-press-poster.webp",
+    videoUrl: "/clips/incline-barbell-bench-press.mp4",
+    posterUrl: "/clips/incline-barbell-bench-press.webp",
     tagline: "Builds your upper chest and pressing strength",
     muscles: [
       {
@@ -645,8 +645,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-incline-chest-fly.mp4",
-    posterUrl: "/video/exercises/dumbbell-incline-chest-fly-poster.webp",
+    videoUrl: "/clips/incline-dumbbell-fly.mp4",
+    posterUrl: "/clips/incline-dumbbell-fly.webp",
     tagline: "Stretches and squeezes the upper chest",
     muscles: [
       {
@@ -683,8 +683,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-incline-bench-press.mp4",
-    posterUrl: "/video/exercises/dumbbell-incline-bench-press-poster.webp",
+    videoUrl: "/clips/incline-dumbbell-press.mp4",
+    posterUrl: "/clips/incline-dumbbell-press.webp",
     tagline: "Builds upper chest with each arm working on its own",
     muscles: [
       {
@@ -721,8 +721,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/incline-push-up.mp4",
-    posterUrl: "/video/exercises/incline-push-up-poster.webp",
+    videoUrl: "/clips/incline-push-up.mp4",
+    posterUrl: "/clips/incline-push-up.webp",
     tagline: "An easier push-up using a raised surface",
     muscles: [
       {
@@ -763,8 +763,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/landmine-press.mp4",
-    posterUrl: "/video/exercises/landmine-press-poster.webp",
+    videoUrl: "/clips/landmine-press.mp4",
+    posterUrl: "/clips/landmine-press.webp",
     tagline: "A shoulder-friendly press using an angled barbell",
     muscles: [
       {
@@ -805,8 +805,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-chest-press.mp4",
-    posterUrl: "/video/exercises/machine-chest-press-poster.webp",
+    videoUrl: "/clips/machine-chest-press.mp4",
+    posterUrl: "/clips/machine-chest-press.webp",
     tagline: "A guided press that keeps the movement safe and simple",
     muscles: [
       {
@@ -843,8 +843,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-dips.mp4",
-    posterUrl: "/video/exercises/machine-dips-poster.webp",
+    videoUrl: "/clips/machine-dips.mp4",
+    posterUrl: "/clips/machine-dips.webp",
     tagline: "Dips with the machine doing the balancing for you",
     muscles: [
       {
@@ -881,8 +881,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-pec-fly.mp4",
-    posterUrl: "/video/exercises/machine-pec-fly-poster.webp",
+    videoUrl: "/clips/machine-fly.mp4",
+    posterUrl: "/clips/machine-fly.webp",
     tagline: "A hugging motion that isolates your chest",
     muscles: [
       {
@@ -919,8 +919,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/incline-machine-chest-press.mp4",
-    posterUrl: "/video/exercises/incline-machine-chest-press-poster.webp",
+    videoUrl: "/clips/machine-incline-press.mp4",
+    posterUrl: "/clips/machine-incline-press.webp",
     tagline: "A guided press aimed at your upper chest",
     muscles: [
       {
@@ -957,8 +957,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/push-up.mp4",
-    posterUrl: "/video/exercises/push-up-poster.webp",
+    videoUrl: "/clips/push-up.mp4",
+    posterUrl: "/clips/push-up.webp",
     tagline: "The classic chest builder, no equipment needed",
     muscles: [
       {
@@ -999,8 +999,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/smith-machine-bench-press.mp4",
-    posterUrl: "/video/exercises/smith-machine-bench-press-poster.webp",
+    videoUrl: "/clips/smith-machine-bench-press.mp4",
+    posterUrl: "/clips/smith-machine-bench-press.webp",
     tagline: "Bench press on a guided bar path",
     muscles: [
       {
@@ -1037,8 +1037,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/smith-machine-incline-bench-press.mp4",
-    posterUrl: "/video/exercises/smith-machine-incline-bench-press-poster.webp",
+    videoUrl: "/clips/smith-machine-incline-bench-press.mp4",
+    posterUrl: "/clips/smith-machine-incline-bench-press.webp",
     tagline: "A guided incline press for your upper chest",
     muscles: [
       {
@@ -1075,8 +1075,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Resistance Band",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/band-assisted-pull-up.mp4",
-    posterUrl: "/video/exercises/band-assisted-pull-up-poster.webp",
+    videoUrl: "/clips/band-assisted-pull-up.mp4",
+    posterUrl: "/clips/band-assisted-pull-up.webp",
     tagline: "Real pull-ups with a boost while you build strength",
     muscles: [
       {
@@ -1117,8 +1117,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-bent-over-row.mp4",
-    posterUrl: "/video/exercises/barbell-bent-over-row-poster.webp",
+    videoUrl: "/clips/barbell-row.mp4",
+    posterUrl: "/clips/barbell-row.webp",
     tagline: "Builds a thick, strong back and better posture",
     muscles: [
       {
@@ -1164,8 +1164,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-shrug.mp4",
-    posterUrl: "/video/exercises/barbell-shrug-poster.webp",
+    videoUrl: "/clips/barbell-shrugs.mp4",
+    posterUrl: "/clips/barbell-shrugs.webp",
     tagline: "The simplest way to build your traps",
     muscles: [
       {
@@ -1201,8 +1201,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-behind-the-back-30-degree-shrug.mp4",
-    posterUrl: "/video/exercises/barbell-behind-the-back-30-degree-shrug-poster.webp",
+    videoUrl: "/clips/behind-the-back-barbell-shrug.mp4",
+    posterUrl: "/clips/behind-the-back-barbell-shrug.webp",
     tagline: "Trap shrug from a fresh angle",
     muscles: [
       {
@@ -1238,8 +1238,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-30-degree-shrug.mp4",
-    posterUrl: "/video/exercises/cable-30-degree-shrug-poster.webp",
+    videoUrl: "/clips/cable-30-degree-shrug.mp4",
+    posterUrl: "/clips/cable-30-degree-shrug.webp",
     tagline: "Shrugs angled to match your traps' pull",
     muscles: [
       {
@@ -1276,8 +1276,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-rope-pullover.mp4",
-    posterUrl: "/video/exercises/cable-rope-pullover-poster.webp",
+    videoUrl: "/clips/cable-pullover.mp4",
+    posterUrl: "/clips/cable-pullover.webp",
     tagline: "Feel your lats work without tiring your arms",
     muscles: [
       {
@@ -1314,8 +1314,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/chest-supported-t-bar-row.mp4",
-    posterUrl: "/video/exercises/chest-supported-t-bar-row-poster.webp",
+    videoUrl: "/clips/chest-supported-row.mp4",
+    posterUrl: "/clips/chest-supported-row.webp",
     tagline: "Rowing with zero strain on your lower back",
     muscles: [
       {
@@ -1360,8 +1360,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/chin-ups.mp4",
-    posterUrl: "/video/exercises/chin-ups-poster.webp",
+    videoUrl: "/clips/chin-up.mp4",
+    posterUrl: "/clips/chin-up.webp",
     tagline: "Bodyweight classic for back and biceps",
     muscles: [
       {
@@ -1405,8 +1405,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-deadlift.mp4",
-    posterUrl: "/video/exercises/barbell-deadlift-poster.webp",
+    videoUrl: "/clips/deadlift.mp4",
+    posterUrl: "/clips/deadlift.webp",
     tagline: "The fundamental lift: picking weight up safely",
     muscles: [
       {
@@ -1456,8 +1456,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-pullover.mp4",
-    posterUrl: "/video/exercises/barbell-pullover-poster.webp",
+    videoUrl: "/clips/dumbbell-pullover.mp4",
+    posterUrl: "/clips/dumbbell-pullover.webp",
     tagline: "One arc that stretches and builds lats and chest",
     muscles: [
       {
@@ -1497,8 +1497,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-row-bilateral.mp4",
-    posterUrl: "/video/exercises/dumbbell-row-bilateral-poster.webp",
+    videoUrl: "/clips/dumbbell-row.mp4",
+    posterUrl: "/clips/dumbbell-row.webp",
     tagline: "Builds your whole back with two dumbbells",
     muscles: [
       {
@@ -1543,8 +1543,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-shrug.mp4",
-    posterUrl: "/video/exercises/dumbbell-shrug-poster.webp",
+    videoUrl: "/clips/dumbbell-shrugs.mp4",
+    posterUrl: "/clips/dumbbell-shrugs.webp",
     tagline: "Easy trap builder with even left-right effort",
     muscles: [
       {
@@ -1580,8 +1580,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-face-pulls.mp4",
-    posterUrl: "/video/exercises/machine-face-pulls-poster.webp",
+    videoUrl: "/clips/face-pull.mp4",
+    posterUrl: "/clips/face-pull.webp",
     tagline: "Small move, big payoff for posture",
     muscles: [
       {
@@ -1618,8 +1618,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/hammer-strength-iso-lateral-row.mp4",
-    posterUrl: "/video/exercises/hammer-strength-iso-lateral-row-poster.webp",
+    videoUrl: "/clips/hammer-strength-iso-lateral-row.mp4",
+    posterUrl: "/clips/hammer-strength-iso-lateral-row.webp",
     tagline: "Guided row that's easy to learn, hard to cheat",
     muscles: [
       {
@@ -1664,8 +1664,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/inverted-row.mp4",
-    posterUrl: "/video/exercises/inverted-row-poster.webp",
+    videoUrl: "/clips/inverted-row.mp4",
+    posterUrl: "/clips/inverted-row.webp",
     tagline: "Builds your back and arms using just your bodyweight",
     muscles: [
       {
@@ -1706,8 +1706,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Kettlebell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/kettlebell-gorilla-row.mp4",
-    posterUrl: "/video/exercises/kettlebell-gorilla-row-poster.webp",
+    videoUrl: "/clips/kettlebell-gorilla-row.mp4",
+    posterUrl: "/clips/kettlebell-gorilla-row.webp",
     tagline: "Rows each side while your core fights to stay square",
     muscles: [
       {
@@ -1752,8 +1752,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Kettlebell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/kettlebell-row.mp4",
-    posterUrl: "/video/exercises/kettlebell-row-poster.webp",
+    videoUrl: "/clips/kettlebell-row.mp4",
+    posterUrl: "/clips/kettlebell-row.webp",
     tagline: "A simple bent-over pull for your whole back",
     muscles: [
       {
@@ -1794,8 +1794,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/lat-pulldown.mp4",
-    posterUrl: "/video/exercises/lat-pulldown-poster.webp",
+    videoUrl: "/clips/lat-pulldown.mp4",
+    posterUrl: "/clips/lat-pulldown.webp",
     tagline: "Builds a wider back, no pull-ups required",
     muscles: [
       {
@@ -1836,8 +1836,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-assisted-pull-up.mp4",
-    posterUrl: "/video/exercises/machine-assisted-pull-up-poster.webp",
+    videoUrl: "/clips/machine-assisted-pull-up.mp4",
+    posterUrl: "/clips/machine-assisted-pull-up.webp",
     tagline: "Real pull-up practice with the machine lifting part of you",
     muscles: [
       {
@@ -1878,8 +1878,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-45-degree-back-extension.mp4",
-    posterUrl: "/video/exercises/machine-45-degree-back-extension-poster.webp",
+    videoUrl: "/clips/machine-back-extension.mp4",
+    posterUrl: "/clips/machine-back-extension.webp",
     tagline: "Gently strengthens your lower back",
     muscles: [
       {
@@ -1916,8 +1916,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-pulldown.mp4",
-    posterUrl: "/video/exercises/machine-pulldown-poster.webp",
+    videoUrl: "/clips/machine-lat-pulldown.mp4",
+    posterUrl: "/clips/machine-lat-pulldown.webp",
     tagline: "The friendliest way to learn the pulldown",
     muscles: [
       {
@@ -1954,8 +1954,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-lat-pullover.mp4",
-    posterUrl: "/video/exercises/machine-lat-pullover-poster.webp",
+    videoUrl: "/clips/machine-lat-pullover.mp4",
+    posterUrl: "/clips/machine-lat-pullover.webp",
     tagline: "Works your lats through a big overhead stretch",
     muscles: [
       {
@@ -1992,8 +1992,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-neutral-row.mp4",
-    posterUrl: "/video/exercises/machine-neutral-row-poster.webp",
+    videoUrl: "/clips/machine-row.mp4",
+    posterUrl: "/clips/machine-row.webp",
     tagline: "Seated, supported rowing for a stronger upper back",
     muscles: [
       {
@@ -2034,8 +2034,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/meadows-row.mp4",
-    posterUrl: "/video/exercises/meadows-row-poster.webp",
+    videoUrl: "/clips/meadows-row.mp4",
+    posterUrl: "/clips/meadows-row.webp",
     tagline: "A one-arm barbell row that loads each side hard",
     muscles: [
       {
@@ -2080,8 +2080,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/neutral-grip-pull-up.mp4",
-    posterUrl: "/video/exercises/neutral-grip-pull-up-poster.webp",
+    videoUrl: "/clips/neutral-grip-pull-up.mp4",
+    posterUrl: "/clips/neutral-grip-pull-up.webp",
     tagline: "A shoulder-friendly pull-up on parallel handles",
     muscles: [
       {
@@ -2122,8 +2122,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-single-arm-row.mp4",
-    posterUrl: "/video/exercises/dumbbell-single-arm-row-poster.webp",
+    videoUrl: "/clips/one-arm-dumbbell-row.mp4",
+    posterUrl: "/clips/one-arm-dumbbell-row.webp",
     tagline: "Classic single-arm row with built-in support",
     muscles: [
       {
@@ -2164,8 +2164,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/pendlay-row.mp4",
-    posterUrl: "/video/exercises/pendlay-row-poster.webp",
+    videoUrl: "/clips/pendlay-row.mp4",
+    posterUrl: "/clips/pendlay-row.webp",
     tagline: "Powerful barbell rows from a dead stop every rep",
     muscles: [
       {
@@ -2210,8 +2210,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/pull-ups.mp4",
-    posterUrl: "/video/exercises/pull-ups-poster.webp",
+    videoUrl: "/clips/pull-up.mp4",
+    posterUrl: "/clips/pull-up.webp",
     tagline: "The classic test of upper-body pulling strength",
     muscles: [
       {
@@ -2251,8 +2251,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "advanced",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-rack-pull.mp4",
-    posterUrl: "/video/exercises/barbell-rack-pull-poster.webp",
+    videoUrl: "/clips/rack-pull.mp4",
+    posterUrl: "/clips/rack-pull.webp",
     tagline: "Builds a strong upper back with heavy partial deadlifts",
     muscles: [
       {
@@ -2302,8 +2302,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/reverse-hyperextension.mp4",
-    posterUrl: "/video/exercises/reverse-hyperextension-poster.webp",
+    videoUrl: "/clips/reverse-hyperextension.mp4",
+    posterUrl: "/clips/reverse-hyperextension.webp",
     tagline: "Strengthens glutes and lower back without loading your spine",
     muscles: [
       {
@@ -2340,8 +2340,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/seal-row.mp4",
-    posterUrl: "/video/exercises/seal-row-poster.webp",
+    videoUrl: "/clips/seal-row.mp4",
+    posterUrl: "/clips/seal-row.webp",
     tagline: "Strict rowing with zero cheating from your lower back",
     muscles: [
       {
@@ -2386,8 +2386,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-seated-cable-row.mp4",
-    posterUrl: "/video/exercises/machine-seated-cable-row-poster.webp",
+    videoUrl: "/clips/seated-cable-row.mp4",
+    posterUrl: "/clips/seated-cable-row.webp",
     tagline: "A smooth, beginner-friendly way to build a thicker back",
     muscles: [
       {
@@ -2433,8 +2433,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/smith-machine-bent-over-row.mp4",
-    posterUrl: "/video/exercises/smith-machine-bent-over-row-poster.webp",
+    videoUrl: "/clips/smith-machine-bent-over-row.mp4",
+    posterUrl: "/clips/smith-machine-bent-over-row.webp",
     tagline: "Rows on a fixed bar path for extra stability",
     muscles: [
       {
@@ -2479,8 +2479,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/straight-arm-lat-pulldown.mp4",
-    posterUrl: "/video/exercises/straight-arm-lat-pulldown-poster.webp",
+    videoUrl: "/clips/straight-arm-pulldown.mp4",
+    posterUrl: "/clips/straight-arm-pulldown.webp",
     tagline: "Isolates your lats so you feel them working",
     muscles: [
       {
@@ -2517,8 +2517,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/landmine-t-bar-rows.mp4",
-    posterUrl: "/video/exercises/landmine-t-bar-rows-poster.webp",
+    videoUrl: "/clips/t-bar-row.mp4",
+    posterUrl: "/clips/t-bar-row.webp",
     tagline: "Builds back thickness with a stable, easy-to-learn row",
     muscles: [
       {
@@ -2563,8 +2563,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/trap-bar-deadlift.mp4",
-    posterUrl: "/video/exercises/trap-bar-deadlift-poster.webp",
+    videoUrl: "/clips/trap-bar-deadlift.mp4",
+    posterUrl: "/clips/trap-bar-deadlift.webp",
     tagline: "The friendliest way to learn heavy lifting off the floor",
     muscles: [
       {
@@ -2614,8 +2614,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/trap-bar-shrug.mp4",
-    posterUrl: "/video/exercises/trap-bar-shrug-poster.webp",
+    videoUrl: "/clips/trap-bar-shrug.mp4",
+    posterUrl: "/clips/trap-bar-shrug.webp",
     tagline: "Builds your traps with a comfortable neutral grip",
     muscles: [
       {
@@ -2651,8 +2651,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/wide-grip-pull-up.mp4",
-    posterUrl: "/video/exercises/wide-grip-pull-up-poster.webp",
+    videoUrl: "/clips/wide-grip-pull-up.mp4",
+    posterUrl: "/clips/wide-grip-pull-up.webp",
     tagline: "The classic move for a wider back",
     muscles: [
       {
@@ -2694,8 +2694,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/yates-row.mp4",
-    posterUrl: "/video/exercises/yates-row-poster.webp",
+    videoUrl: "/clips/yates-row.mp4",
+    posterUrl: "/clips/yates-row.webp",
     tagline: "An upright underhand row that spares your lower back",
     muscles: [
       {
@@ -2740,8 +2740,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/arnold-press.mp4",
-    posterUrl: "/video/exercises/arnold-press-poster.webp",
+    videoUrl: "/clips/arnold-press.mp4",
+    posterUrl: "/clips/arnold-press.webp",
     tagline: "Rotating press that works every side of your shoulders",
     muscles: [
       {
@@ -2778,8 +2778,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Resistance Band",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/band-external-rotation.mp4",
-    posterUrl: "/video/exercises/band-external-rotation-poster.webp",
+    videoUrl: "/clips/band-external-rotation.mp4",
+    posterUrl: "/clips/band-external-rotation.webp",
     tagline: "Gentle rotator cuff work for healthy shoulders",
     muscles: [
       {
@@ -2812,8 +2812,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "advanced",
     isTimer: false,
-    videoUrl: "/video/exercises/behind-the-neck-press.mp4",
-    posterUrl: "/video/exercises/behind-the-neck-press-poster.webp",
+    videoUrl: "/clips/behind-the-neck-press.mp4",
+    posterUrl: "/clips/behind-the-neck-press.webp",
     tagline: "Overhead press from behind the head, demands mobile shoulders",
     muscles: [
       {
@@ -2854,8 +2854,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-external-rotation.mp4",
-    posterUrl: "/video/exercises/cable-external-rotation-poster.webp",
+    videoUrl: "/clips/cable-external-rotation.mp4",
+    posterUrl: "/clips/cable-external-rotation.webp",
     tagline: "Cable version of the rotator cuff essential",
     muscles: [
       {
@@ -2888,8 +2888,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-front-raise.mp4",
-    posterUrl: "/video/exercises/cable-front-raise-poster.webp",
+    videoUrl: "/clips/cable-front-raise.mp4",
+    posterUrl: "/clips/cable-front-raise.webp",
     tagline: "Smooth constant tension for the front of your shoulders",
     muscles: [
       {
@@ -2926,8 +2926,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/leaning-cable-lateral-raise.mp4",
-    posterUrl: "/video/exercises/leaning-cable-lateral-raise-poster.webp",
+    videoUrl: "/clips/cable-lateral-raise.mp4",
+    posterUrl: "/clips/cable-lateral-raise.webp",
     tagline: "Constant-tension raise for wider-looking shoulders",
     muscles: [
       {
@@ -2964,8 +2964,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-rear-delt-fly.mp4",
-    posterUrl: "/video/exercises/dumbbell-rear-delt-fly-poster.webp",
+    videoUrl: "/clips/cable-rear-delt-fly.mp4",
+    posterUrl: "/clips/cable-rear-delt-fly.webp",
     tagline: "Targets the often-forgotten back of your shoulders",
     muscles: [
       {
@@ -3002,8 +3002,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-overhead-press.mp4",
-    posterUrl: "/video/exercises/cable-overhead-press-poster.webp",
+    videoUrl: "/clips/cable-shoulder-press.mp4",
+    posterUrl: "/clips/cable-shoulder-press.webp",
     tagline: "Beginner-friendly press with smooth, even resistance",
     muscles: [
       {
@@ -3040,8 +3040,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/cuban-press.mp4",
-    posterUrl: "/video/exercises/cuban-press-poster.webp",
+    videoUrl: "/clips/cuban-press.mp4",
+    posterUrl: "/clips/cuban-press.webp",
     tagline: "Row, rotate, press, one move for shoulder health",
     muscles: [
       {
@@ -3082,8 +3082,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-seated-overhead-press.mp4",
-    posterUrl: "/video/exercises/dumbbell-seated-overhead-press-poster.webp",
+    videoUrl: "/clips/dumbbell-shoulder-press.mp4",
+    posterUrl: "/clips/dumbbell-shoulder-press.webp",
     tagline: "The classic move for building stronger shoulders",
     muscles: [
       {
@@ -3119,8 +3119,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-front-raise.mp4",
-    posterUrl: "/video/exercises/dumbbell-front-raise-poster.webp",
+    videoUrl: "/clips/front-raise.mp4",
+    posterUrl: "/clips/front-raise.webp",
     tagline: "Simple lift for the front of your shoulders",
     muscles: [
       {
@@ -3156,8 +3156,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Kettlebell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/kettlebell-push-press.mp4",
-    posterUrl: "/video/exercises/kettlebell-push-press-poster.webp",
+    videoUrl: "/clips/kettlebell-push-press.mp4",
+    posterUrl: "/clips/kettlebell-push-press.webp",
     tagline: "Use your legs to drive weight overhead",
     muscles: [
       {
@@ -3202,8 +3202,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-lateral-raise.mp4",
-    posterUrl: "/video/exercises/dumbbell-lateral-raise-poster.webp",
+    videoUrl: "/clips/lateral-raise.mp4",
+    posterUrl: "/clips/lateral-raise.webp",
     tagline: "The go-to move for wider shoulders",
     muscles: [
       {
@@ -3240,8 +3240,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-lateral-raise.mp4",
-    posterUrl: "/video/exercises/machine-lateral-raise-poster.webp",
+    videoUrl: "/clips/machine-lateral-raise.mp4",
+    posterUrl: "/clips/machine-lateral-raise.webp",
     tagline: "Guided side raise, great for learning the movement",
     muscles: [
       {
@@ -3278,8 +3278,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-front-military-press.mp4",
-    posterUrl: "/video/exercises/machine-front-military-press-poster.webp",
+    videoUrl: "/clips/machine-shoulder-press.mp4",
+    posterUrl: "/clips/machine-shoulder-press.webp",
     tagline: "Press overhead with the machine guiding the path",
     muscles: [
       {
@@ -3315,8 +3315,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-overhead-press.mp4",
-    posterUrl: "/video/exercises/barbell-overhead-press-poster.webp",
+    videoUrl: "/clips/overhead-press.mp4",
+    posterUrl: "/clips/overhead-press.webp",
     tagline: "The classic standing barbell press for strong shoulders",
     muscles: [
       {
@@ -3357,8 +3357,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Other",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/plate-front-raise.mp4",
-    posterUrl: "/video/exercises/plate-front-raise-poster.webp",
+    videoUrl: "/clips/plate-front-raise.mp4",
+    posterUrl: "/clips/plate-front-raise.webp",
     tagline: "Simple front-shoulder builder using a single plate",
     muscles: [
       {
@@ -3394,8 +3394,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-laying-reverse-fly.mp4",
-    posterUrl: "/video/exercises/dumbbell-laying-reverse-fly-poster.webp",
+    videoUrl: "/clips/reverse-fly.mp4",
+    posterUrl: "/clips/reverse-fly.webp",
     tagline: "Targets the small muscles on the back of shoulders",
     muscles: [
       {
@@ -3431,8 +3431,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/reverse-pec-deck.mp4",
-    posterUrl: "/video/exercises/reverse-pec-deck-poster.webp",
+    videoUrl: "/clips/reverse-machine-fly.mp4",
+    posterUrl: "/clips/reverse-machine-fly.webp",
     tagline: "Rear-shoulder work with the machine holding you steady",
     muscles: [
       {
@@ -3468,8 +3468,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-seated-rear-delt-fly.mp4",
-    posterUrl: "/video/exercises/dumbbell-seated-rear-delt-fly-poster.webp",
+    videoUrl: "/clips/seated-rear-delt-fly.mp4",
+    posterUrl: "/clips/seated-rear-delt-fly.webp",
     tagline: "Rear-shoulder fly done seated for extra stability",
     muscles: [
       {
@@ -3505,8 +3505,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/single-arm-dumbbell-overhead-press.mp4",
-    posterUrl: "/video/exercises/single-arm-dumbbell-overhead-press-poster.webp",
+    videoUrl: "/clips/single-arm-dumbbell-overhead-press.mp4",
+    posterUrl: "/clips/single-arm-dumbbell-overhead-press.webp",
     tagline: "One-arm press that also trains your core",
     muscles: [
       {
@@ -3547,8 +3547,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/single-arm-landmine-press.mp4",
-    posterUrl: "/video/exercises/single-arm-landmine-press-poster.webp",
+    videoUrl: "/clips/single-arm-landmine-press.mp4",
+    posterUrl: "/clips/single-arm-landmine-press.webp",
     tagline: "Press at an angle, easier on the shoulders",
     muscles: [
       {
@@ -3589,8 +3589,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/smith-machine-seated-overhead-press.mp4",
-    posterUrl: "/video/exercises/smith-machine-seated-overhead-press-poster.webp",
+    videoUrl: "/clips/smith-machine-seated-overhead-press.mp4",
+    posterUrl: "/clips/smith-machine-seated-overhead-press.webp",
     tagline: "Seated overhead press on a fixed, steady bar",
     muscles: [
       {
@@ -3627,8 +3627,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "advanced",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-upright-row.mp4",
-    posterUrl: "/video/exercises/barbell-upright-row-poster.webp",
+    videoUrl: "/clips/upright-row.mp4",
+    posterUrl: "/clips/upright-row.webp",
     tagline: "Barbell pull that builds shoulders and traps",
     muscles: [
       {
@@ -3669,8 +3669,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/z-press.mp4",
-    posterUrl: "/video/exercises/z-press-poster.webp",
+    videoUrl: "/clips/z-press.mp4",
+    posterUrl: "/clips/z-press.webp",
     tagline: "Seated-on-floor press that demands strict posture",
     muscles: [
       {
@@ -3710,8 +3710,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Resistance Band",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/band-curl.mp4",
-    posterUrl: "/video/exercises/band-curl-poster.webp",
+    videoUrl: "/clips/band-curl.mp4",
+    posterUrl: "/clips/band-curl.webp",
     tagline: "Builds your biceps anywhere with just a band",
     muscles: [
       {
@@ -3743,8 +3743,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-curl.mp4",
-    posterUrl: "/video/exercises/barbell-curl-poster.webp",
+    videoUrl: "/clips/barbell-curl.mp4",
+    posterUrl: "/clips/barbell-curl.webp",
     tagline: "The classic barbell move for bigger biceps",
     muscles: [
       {
@@ -3776,8 +3776,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-drag-curl.mp4",
-    posterUrl: "/video/exercises/barbell-drag-curl-poster.webp",
+    videoUrl: "/clips/barbell-drag-curl.mp4",
+    posterUrl: "/clips/barbell-drag-curl.webp",
     tagline: "Drags the bar up your body to isolate biceps",
     muscles: [
       {
@@ -3809,8 +3809,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/bayesian-curl.mp4",
-    posterUrl: "/video/exercises/bayesian-curl-poster.webp",
+    videoUrl: "/clips/bayesian-curl.mp4",
+    posterUrl: "/clips/bayesian-curl.webp",
     tagline: "Faces away from the cable for a deep biceps stretch",
     muscles: [
       {
@@ -3843,8 +3843,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/bench-dips.mp4",
-    posterUrl: "/video/exercises/bench-dips-poster.webp",
+    videoUrl: "/clips/bench-dip.mp4",
+    posterUrl: "/clips/bench-dip.webp",
     tagline: "Uses a bench to build triceps with bodyweight",
     muscles: [
       {
@@ -3881,8 +3881,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-bar-curl.mp4",
-    posterUrl: "/video/exercises/cable-bar-curl-poster.webp",
+    videoUrl: "/clips/cable-curl.mp4",
+    posterUrl: "/clips/cable-curl.webp",
     tagline: "Smooth, steady tension for learning the curl",
     muscles: [
       {
@@ -3915,8 +3915,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-rope-hammer-curl.mp4",
-    posterUrl: "/video/exercises/cable-rope-hammer-curl-poster.webp",
+    videoUrl: "/clips/cable-hammer-curl.mp4",
+    posterUrl: "/clips/cable-hammer-curl.webp",
     tagline: "Rope curl that hits biceps and forearms together",
     muscles: [
       {
@@ -3952,8 +3952,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-rope-overhead-tricep-extension.mp4",
-    posterUrl: "/video/exercises/cable-rope-overhead-tricep-extension-poster.webp",
+    videoUrl: "/clips/cable-overhead-tricep-extension.mp4",
+    posterUrl: "/clips/cable-overhead-tricep-extension.webp",
     tagline: "Works your triceps through a big overhead stretch",
     muscles: [
       {
@@ -3986,8 +3986,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-close-grip-bench-press.mp4",
-    posterUrl: "/video/exercises/barbell-close-grip-bench-press-poster.webp",
+    videoUrl: "/clips/close-grip-bench-press.mp4",
+    posterUrl: "/clips/close-grip-bench-press.webp",
     tagline: "A bench press shifted to load your triceps",
     muscles: [
       {
@@ -4023,8 +4023,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/diamond-push-ups.mp4",
-    posterUrl: "/video/exercises/diamond-push-ups-poster.webp",
+    videoUrl: "/clips/close-grip-push-up.mp4",
+    posterUrl: "/clips/close-grip-push-up.webp",
     tagline: "A push-up with narrow hands to target triceps",
     muscles: [
       {
@@ -4064,8 +4064,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-concentration-curl.mp4",
-    posterUrl: "/video/exercises/dumbbell-concentration-curl-poster.webp",
+    videoUrl: "/clips/concentration-curl.mp4",
+    posterUrl: "/clips/concentration-curl.webp",
     tagline: "Seated one-arm curl for a focused biceps squeeze",
     muscles: [
       {
@@ -4098,8 +4098,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cross-body-hammer-curl.mp4",
-    posterUrl: "/video/exercises/cross-body-hammer-curl-poster.webp",
+    videoUrl: "/clips/cross-body-hammer-curl.mp4",
+    posterUrl: "/clips/cross-body-hammer-curl.webp",
     tagline: "Curls across your body for thicker arms",
     muscles: [
       {
@@ -4135,8 +4135,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/diamond-push-ups.mp4",
-    posterUrl: "/video/exercises/diamond-push-ups-poster.webp",
+    videoUrl: "/clips/diamond-push-up.mp4",
+    posterUrl: "/clips/diamond-push-up.webp",
     tagline: "The toughest push-up for triceps, hands in a diamond",
     muscles: [
       {
@@ -4176,8 +4176,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-curl.mp4",
-    posterUrl: "/video/exercises/dumbbell-curl-poster.webp",
+    videoUrl: "/clips/dumbbell-curl.mp4",
+    posterUrl: "/clips/dumbbell-curl.webp",
     tagline: "The simplest way to start building your biceps",
     muscles: [
       {
@@ -4209,8 +4209,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/close-grip-barbell-curl.mp4",
-    posterUrl: "/video/exercises/close-grip-barbell-curl-poster.webp",
+    videoUrl: "/clips/ez-bar-curl.mp4",
+    posterUrl: "/clips/ez-bar-curl.webp",
     tagline: "Builds your biceps with a wrist-friendly bar",
     muscles: [
       {
@@ -4243,8 +4243,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/kettlebell-farmers-carry.mp4",
-    posterUrl: "/video/exercises/kettlebell-farmers-carry-poster.webp",
+    videoUrl: "/clips/farmers-carry.mp4",
+    posterUrl: "/clips/farmers-carry.webp",
     tagline: "Grip and core strength from carrying heavy weight",
     muscles: [
       {
@@ -4284,8 +4284,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-hammer-curl.mp4",
-    posterUrl: "/video/exercises/dumbbell-hammer-curl-poster.webp",
+    videoUrl: "/clips/hammer-curl.mp4",
+    posterUrl: "/clips/hammer-curl.webp",
     tagline: "Curls with palms facing in for thicker arms",
     muscles: [
       {
@@ -4317,8 +4317,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-incline-curl.mp4",
-    posterUrl: "/video/exercises/dumbbell-incline-curl-poster.webp",
+    videoUrl: "/clips/incline-dumbbell-curl.mp4",
+    posterUrl: "/clips/incline-dumbbell-curl.webp",
     tagline: "A deep stretch curl for your biceps",
     muscles: [
       {
@@ -4351,8 +4351,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-incline-hammer-curl.mp4",
-    posterUrl: "/video/exercises/dumbbell-incline-hammer-curl-poster.webp",
+    videoUrl: "/clips/incline-hammer-curl.mp4",
+    posterUrl: "/clips/incline-hammer-curl.webp",
     tagline: "Stretch-position curls for biceps and forearms",
     muscles: [
       {
@@ -4385,8 +4385,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "advanced",
     isTimer: false,
-    videoUrl: "/video/exercises/jm-press.mp4",
-    posterUrl: "/video/exercises/jm-press-poster.webp",
+    videoUrl: "/clips/jm-press.mp4",
+    posterUrl: "/clips/jm-press.webp",
     tagline: "Half press, half extension, a heavy triceps builder",
     muscles: [
       {
@@ -4423,8 +4423,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-decline-skullcrusher.mp4",
-    posterUrl: "/video/exercises/dumbbell-decline-skullcrusher-poster.webp",
+    videoUrl: "/clips/lying-dumbbell-tricep-extension.mp4",
+    posterUrl: "/clips/lying-dumbbell-tricep-extension.webp",
     tagline: "Works the back of your arms from a bench",
     muscles: [
       {
@@ -4456,8 +4456,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-preacher-curl.mp4",
-    posterUrl: "/video/exercises/machine-preacher-curl-poster.webp",
+    videoUrl: "/clips/machine-preacher-curl.mp4",
+    posterUrl: "/clips/machine-preacher-curl.webp",
     tagline: "Supported biceps curls, the machine keeps you honest",
     muscles: [
       {
@@ -4489,8 +4489,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-tricep-extension.mp4",
-    posterUrl: "/video/exercises/machine-tricep-extension-poster.webp",
+    videoUrl: "/clips/machine-tricep-extension.mp4",
+    posterUrl: "/clips/machine-tricep-extension.webp",
     tagline: "Machine-guided extensions for the back of your arms",
     muscles: [
       {
@@ -4523,8 +4523,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-seated-overhead-tricep-extension.mp4",
-    posterUrl: "/video/exercises/dumbbell-seated-overhead-tricep-extension-poster.webp",
+    videoUrl: "/clips/overhead-tricep-extension.mp4",
+    posterUrl: "/clips/overhead-tricep-extension.webp",
     tagline: "One dumbbell overhead to work the whole triceps",
     muscles: [
       {
@@ -4556,8 +4556,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Other",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/plate-pinch.mp4",
-    posterUrl: "/video/exercises/plate-pinch-poster.webp",
+    videoUrl: "/clips/plate-pinch-hold.mp4",
+    posterUrl: "/clips/plate-pinch-hold.webp",
     tagline: "Pinch a plate to build serious grip strength",
     muscles: [
       {
@@ -4593,8 +4593,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/ez-bar-preacher-curl.mp4",
-    posterUrl: "/video/exercises/ez-bar-preacher-curl-poster.webp",
+    videoUrl: "/clips/preacher-curl.mp4",
+    posterUrl: "/clips/preacher-curl.webp",
     tagline: "Bench-supported curls that isolate your biceps",
     muscles: [
       {
@@ -4627,8 +4627,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/reverse-grip-barbell-curl.mp4",
-    posterUrl: "/video/exercises/reverse-grip-barbell-curl-poster.webp",
+    videoUrl: "/clips/reverse-curl.mp4",
+    posterUrl: "/clips/reverse-curl.webp",
     tagline: "Palms-down curls that build forearms and grip",
     muscles: [
       {
@@ -4660,8 +4660,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-wrist-extension.mp4",
-    posterUrl: "/video/exercises/dumbbell-wrist-extension-poster.webp",
+    videoUrl: "/clips/reverse-wrist-curl.mp4",
+    posterUrl: "/clips/reverse-wrist-curl.webp",
     tagline: "Tiny lifts for the top of your forearms",
     muscles: [
       {
@@ -4690,8 +4690,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/reverse-grip-tricep-pushdown.mp4",
-    posterUrl: "/video/exercises/reverse-grip-tricep-pushdown-poster.webp",
+    videoUrl: "/clips/reverse-grip-pushdown.mp4",
+    posterUrl: "/clips/reverse-grip-pushdown.webp",
     tagline: "Works your triceps with palms facing up",
     muscles: [
       {
@@ -4725,8 +4725,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-rope-pushdown.mp4",
-    posterUrl: "/video/exercises/cable-rope-pushdown-poster.webp",
+    videoUrl: "/clips/rope-tricep-pushdown.mp4",
+    posterUrl: "/clips/rope-tricep-pushdown.webp",
     tagline: "Builds the back of your arms on the cable machine",
     muscles: [
       {
@@ -4759,8 +4759,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/single-arm-overhead-cable-extension.mp4",
-    posterUrl: "/video/exercises/single-arm-overhead-cable-extension-poster.webp",
+    videoUrl: "/clips/single-arm-overhead-cable-extension.mp4",
+    posterUrl: "/clips/single-arm-overhead-cable-extension.webp",
     tagline: "Stretches each triceps one arm at a time",
     muscles: [
       {
@@ -4797,8 +4797,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-skullcrusher.mp4",
-    posterUrl: "/video/exercises/dumbbell-skullcrusher-poster.webp",
+    videoUrl: "/clips/skull-crusher.mp4",
+    posterUrl: "/clips/skull-crusher.webp",
     tagline: "Lying barbell move that targets just your triceps",
     muscles: [
       {
@@ -4831,8 +4831,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/spider-curl.mp4",
-    posterUrl: "/video/exercises/spider-curl-poster.webp",
+    videoUrl: "/clips/spider-curl.mp4",
+    posterUrl: "/clips/spider-curl.webp",
     tagline: "Chest-down curl that keeps your biceps working the whole time",
     muscles: [
       {
@@ -4865,8 +4865,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/tate-press.mp4",
-    posterUrl: "/video/exercises/tate-press-poster.webp",
+    videoUrl: "/clips/tate-press.mp4",
+    posterUrl: "/clips/tate-press.webp",
     tagline: "Dumbbell press variation that targets your triceps",
     muscles: [
       {
@@ -4903,8 +4903,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/parralel-bar-dips.mp4",
-    posterUrl: "/video/exercises/parralel-bar-dips-poster.webp",
+    videoUrl: "/clips/tricep-dip.mp4",
+    posterUrl: "/clips/tricep-dip.webp",
     tagline: "Uses your bodyweight to build triceps anywhere",
     muscles: [
       {
@@ -4942,8 +4942,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-tricep-kickback.mp4",
-    posterUrl: "/video/exercises/dumbbell-tricep-kickback-poster.webp",
+    videoUrl: "/clips/tricep-kickback.mp4",
+    posterUrl: "/clips/tricep-kickback.webp",
     tagline: "A light dumbbell squeeze for the back of your arm",
     muscles: [
       {
@@ -4976,8 +4976,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-bar-pushdown.mp4",
-    posterUrl: "/video/exercises/cable-bar-pushdown-poster.webp",
+    videoUrl: "/clips/tricep-pushdown.mp4",
+    posterUrl: "/clips/tricep-pushdown.webp",
     tagline: "The classic cable move for the back of your arms",
     muscles: [
       {
@@ -5010,8 +5010,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-wrist-curl.mp4",
-    posterUrl: "/video/exercises/barbell-wrist-curl-poster.webp",
+    videoUrl: "/clips/wrist-curl.mp4",
+    posterUrl: "/clips/wrist-curl.webp",
     tagline: "Simple barbell move that strengthens your forearms",
     muscles: [
       {
@@ -5044,8 +5044,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Other",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/wrist-roller.mp4",
-    posterUrl: "/video/exercises/wrist-roller-poster.webp",
+    videoUrl: "/clips/wrist-roller.mp4",
+    posterUrl: "/clips/wrist-roller.webp",
     tagline: "Rolls a hanging weight up to build forearm strength",
     muscles: [
       {
@@ -5078,8 +5078,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/zottman-curl.mp4",
-    posterUrl: "/video/exercises/zottman-curl-poster.webp",
+    videoUrl: "/clips/zottman-curl.mp4",
+    posterUrl: "/clips/zottman-curl.webp",
     tagline: "Curl up, flip your grip, lower, biceps plus forearms",
     muscles: [
       {
@@ -5116,8 +5116,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/b-stance-hip-thrust.mp4",
-    posterUrl: "/video/exercises/b-stance-hip-thrust-poster.webp",
+    videoUrl: "/clips/b-stance-hip-thrust.mp4",
+    posterUrl: "/clips/b-stance-hip-thrust.webp",
     tagline: "One leg does most of the work for your glutes",
     muscles: [
       {
@@ -5154,8 +5154,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/back-extension.mp4",
-    posterUrl: "/video/exercises/back-extension-poster.webp",
+    videoUrl: "/clips/back-extension.mp4",
+    posterUrl: "/clips/back-extension.webp",
     tagline: "Strengthens your lower back, glutes, and hamstrings",
     muscles: [
       {
@@ -5192,8 +5192,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-squat.mp4",
-    posterUrl: "/video/exercises/barbell-squat-poster.webp",
+    videoUrl: "/clips/barbell-back-squat.mp4",
+    posterUrl: "/clips/barbell-back-squat.webp",
     tagline: "The classic full lower-body strength builder",
     muscles: [
       {
@@ -5239,8 +5239,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/band-glute-bridge.mp4",
-    posterUrl: "/video/exercises/band-glute-bridge-poster.webp",
+    videoUrl: "/clips/barbell-glute-bridge.mp4",
+    posterUrl: "/clips/barbell-glute-bridge.webp",
     tagline: "Floor-based glute builder, simpler than the hip thrust",
     muscles: [
       {
@@ -5277,8 +5277,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-split-squat.mp4",
-    posterUrl: "/video/exercises/barbell-split-squat-poster.webp",
+    videoUrl: "/clips/barbell-split-squat.mp4",
+    posterUrl: "/clips/barbell-split-squat.webp",
     tagline: "Trains each leg on its own for balanced strength",
     muscles: [
       {
@@ -5319,8 +5319,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/bodyweight-squat.mp4",
-    posterUrl: "/video/exercises/bodyweight-squat-poster.webp",
+    videoUrl: "/clips/bodyweight-squat.mp4",
+    posterUrl: "/clips/bodyweight-squat.webp",
     tagline: "The first squat everyone should learn",
     muscles: [
       {
@@ -5365,8 +5365,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/box-jump.mp4",
-    posterUrl: "/video/exercises/box-jump-poster.webp",
+    videoUrl: "/clips/box-jump.mp4",
+    posterUrl: "/clips/box-jump.webp",
     tagline: "Builds leg power with a safe, simple jump",
     muscles: [
       {
@@ -5407,8 +5407,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/bodyweight-box-squat.mp4",
-    posterUrl: "/video/exercises/bodyweight-box-squat-poster.webp",
+    videoUrl: "/clips/box-squat.mp4",
+    posterUrl: "/clips/box-squat.webp",
     tagline: "Squat to a box for consistent depth every rep",
     muscles: [
       {
@@ -5449,8 +5449,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/bulgarian-split-squat.mp4",
-    posterUrl: "/video/exercises/bulgarian-split-squat-poster.webp",
+    videoUrl: "/clips/bulgarian-split-squat.mp4",
+    posterUrl: "/clips/bulgarian-split-squat.webp",
     tagline: "Single-leg squat with your back foot raised",
     muscles: [
       {
@@ -5491,8 +5491,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-kickback.mp4",
-    posterUrl: "/video/exercises/cable-kickback-poster.webp",
+    videoUrl: "/clips/cable-glute-kickback.mp4",
+    posterUrl: "/clips/cable-glute-kickback.webp",
     tagline: "Isolates your glutes one leg at a time",
     muscles: [
       {
@@ -5525,8 +5525,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-pull-through.mp4",
-    posterUrl: "/video/exercises/cable-pull-through-poster.webp",
+    videoUrl: "/clips/cable-pull-through.mp4",
+    posterUrl: "/clips/cable-pull-through.webp",
     tagline: "Teaches the hip hinge and builds your glutes",
     muscles: [
       {
@@ -5563,8 +5563,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/horizontal-leg-press-calf-press.mp4",
-    posterUrl: "/video/exercises/horizontal-leg-press-calf-press-poster.webp",
+    videoUrl: "/clips/calf-press.mp4",
+    posterUrl: "/clips/calf-press.webp",
     tagline: "Trains your calves using the leg press machine",
     muscles: [
       {
@@ -5597,8 +5597,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/standing-calf-raise-machine.mp4",
-    posterUrl: "/video/exercises/standing-calf-raise-machine-poster.webp",
+    videoUrl: "/clips/calf-raise.mp4",
+    posterUrl: "/clips/calf-raise.webp",
     tagline: "The classic standing calf builder",
     muscles: [
       {
@@ -5631,8 +5631,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Resistance Band",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/band-hip-abduction.mp4",
-    posterUrl: "/video/exercises/band-hip-abduction-poster.webp",
+    videoUrl: "/clips/clamshell.mp4",
+    posterUrl: "/clips/clamshell.webp",
     tagline: "Wakes up the small glute muscles on your side",
     muscles: [
       {
@@ -5669,8 +5669,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/bodyweight-donkey-calf-raise.mp4",
-    posterUrl: "/video/exercises/bodyweight-donkey-calf-raise-poster.webp",
+    videoUrl: "/clips/donkey-calf-raise.mp4",
+    posterUrl: "/clips/donkey-calf-raise.webp",
     tagline: "Stretches and strengthens your calves through a big range",
     muscles: [
       {
@@ -5703,8 +5703,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-front-squat.mp4",
-    posterUrl: "/video/exercises/dumbbell-front-squat-poster.webp",
+    videoUrl: "/clips/dumbbell-front-squat.mp4",
+    posterUrl: "/clips/dumbbell-front-squat.webp",
     tagline: "A squat with dumbbells at your shoulders, extra quad focus",
     muscles: [
       {
@@ -5745,8 +5745,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-lateral-lunge.mp4",
-    posterUrl: "/video/exercises/dumbbell-lateral-lunge-poster.webp",
+    videoUrl: "/clips/dumbbell-lateral-lunge.mp4",
+    posterUrl: "/clips/dumbbell-lateral-lunge.webp",
     tagline: "A sideways lunge for inner thighs and glutes",
     muscles: [
       {
@@ -5791,8 +5791,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-sumo-squat.mp4",
-    posterUrl: "/video/exercises/dumbbell-sumo-squat-poster.webp",
+    videoUrl: "/clips/dumbbell-sumo-squat.mp4",
+    posterUrl: "/clips/dumbbell-sumo-squat.webp",
     tagline: "A wide squat that reaches your inner thighs",
     muscles: [
       {
@@ -5833,8 +5833,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/forward-lunge.mp4",
-    posterUrl: "/video/exercises/forward-lunge-poster.webp",
+    videoUrl: "/clips/forward-lunge.mp4",
+    posterUrl: "/clips/forward-lunge.webp",
     tagline: "A classic stepping lunge, no equipment needed",
     muscles: [
       {
@@ -5879,8 +5879,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/frog-pump.mp4",
-    posterUrl: "/video/exercises/frog-pump-poster.webp",
+    videoUrl: "/clips/frog-pump.mp4",
+    posterUrl: "/clips/frog-pump.webp",
     tagline: "A floor glute pump with feet pressed together",
     muscles: [
       {
@@ -5917,8 +5917,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/front-squat.mp4",
-    posterUrl: "/video/exercises/front-squat-poster.webp",
+    videoUrl: "/clips/front-squat.mp4",
+    posterUrl: "/clips/front-squat.webp",
     tagline: "A barbell squat held on your front shoulders",
     muscles: [
       {
@@ -5959,8 +5959,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/front-foot-elevated-split-squat.mp4",
-    posterUrl: "/video/exercises/front-foot-elevated-split-squat-poster.webp",
+    videoUrl: "/clips/front-foot-elevated-split-squat.mp4",
+    posterUrl: "/clips/front-foot-elevated-split-squat.webp",
     tagline: "A split squat with extra depth for the front leg",
     muscles: [
       {
@@ -6001,8 +6001,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/glute-bridge.mp4",
-    posterUrl: "/video/exercises/glute-bridge-poster.webp",
+    videoUrl: "/clips/glute-bridge.mp4",
+    posterUrl: "/clips/glute-bridge.webp",
     tagline: "A simple floor lift that wakes up your glutes",
     muscles: [
       {
@@ -6038,8 +6038,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "advanced",
     isTimer: false,
-    videoUrl: "/video/exercises/nordic-hamstring-curl.mp4",
-    posterUrl: "/video/exercises/nordic-hamstring-curl-poster.webp",
+    videoUrl: "/clips/glute-ham-raise.mp4",
+    posterUrl: "/clips/glute-ham-raise.webp",
     tagline: "A hard hamstring curl using your own body weight",
     muscles: [
       {
@@ -6080,8 +6080,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-goblet-squat.mp4",
-    posterUrl: "/video/exercises/dumbbell-goblet-squat-poster.webp",
+    videoUrl: "/clips/goblet-squat.mp4",
+    posterUrl: "/clips/goblet-squat.webp",
     tagline: "The friendliest way to learn the squat",
     muscles: [
       {
@@ -6122,8 +6122,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/good-mornings.mp4",
-    posterUrl: "/video/exercises/good-mornings-poster.webp",
+    videoUrl: "/clips/good-morning.mp4",
+    posterUrl: "/clips/good-morning.webp",
     tagline: "A hip hinge that builds hamstrings and lower back",
     muscles: [
       {
@@ -6160,8 +6160,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-hack-squat.mp4",
-    posterUrl: "/video/exercises/machine-hack-squat-poster.webp",
+    videoUrl: "/clips/hack-squat.mp4",
+    posterUrl: "/clips/hack-squat.webp",
     tagline: "A machine squat that loads your quads safely",
     muscles: [
       {
@@ -6202,8 +6202,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-hip-abduction.mp4",
-    posterUrl: "/video/exercises/machine-hip-abduction-poster.webp",
+    videoUrl: "/clips/hip-abduction.mp4",
+    posterUrl: "/clips/hip-abduction.webp",
     tagline: "Presses your knees apart to work outer glutes",
     muscles: [
       {
@@ -6240,8 +6240,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-hip-thrust.mp4",
-    posterUrl: "/video/exercises/barbell-hip-thrust-poster.webp",
+    videoUrl: "/clips/hip-thrust.mp4",
+    posterUrl: "/clips/hip-thrust.webp",
     tagline: "Builds strong glutes with your back braced on a bench",
     muscles: [
       {
@@ -6278,8 +6278,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-horizontal-leg-press.mp4",
-    posterUrl: "/video/exercises/machine-horizontal-leg-press-poster.webp",
+    videoUrl: "/clips/horizontal-leg-press.mp4",
+    posterUrl: "/clips/horizontal-leg-press.webp",
     tagline: "Works quads and glutes with full back support",
     muscles: [
       {
@@ -6319,8 +6319,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/jump-squats.mp4",
-    posterUrl: "/video/exercises/jump-squats-poster.webp",
+    videoUrl: "/clips/jump-squat.mp4",
+    posterUrl: "/clips/jump-squat.webp",
     tagline: "Builds leg power with an explosive bodyweight jump",
     muscles: [
       {
@@ -6361,8 +6361,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Kettlebell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/kettlebell-romanian-deadlift.mp4",
-    posterUrl: "/video/exercises/kettlebell-romanian-deadlift-poster.webp",
+    videoUrl: "/clips/kettlebell-romanian-deadlift.mp4",
+    posterUrl: "/clips/kettlebell-romanian-deadlift.webp",
     tagline: "Teaches the hip hinge while strengthening your hamstrings",
     muscles: [
       {
@@ -6403,8 +6403,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/seated-leg-curl.mp4",
-    posterUrl: "/video/exercises/seated-leg-curl-poster.webp",
+    videoUrl: "/clips/leg-curl.mp4",
+    posterUrl: "/clips/leg-curl.webp",
     tagline: "Isolates your hamstrings from a supported seat",
     muscles: [
       {
@@ -6436,8 +6436,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-leg-extension.mp4",
-    posterUrl: "/video/exercises/machine-leg-extension-poster.webp",
+    videoUrl: "/clips/leg-extension.mp4",
+    posterUrl: "/clips/leg-extension.webp",
     tagline: "Isolates your quads by straightening your legs against weight",
     muscles: [
       {
@@ -6469,8 +6469,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-leg-press.mp4",
-    posterUrl: "/video/exercises/machine-leg-press-poster.webp",
+    videoUrl: "/clips/leg-press.mp4",
+    posterUrl: "/clips/leg-press.webp",
     tagline: "Builds total leg strength on a guided sled",
     muscles: [
       {
@@ -6510,8 +6510,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/lying-leg-curl.mp4",
-    posterUrl: "/video/exercises/lying-leg-curl-poster.webp",
+    videoUrl: "/clips/lying-leg-curl.mp4",
+    posterUrl: "/clips/lying-leg-curl.webp",
     tagline: "Curls your hamstrings while lying face down",
     muscles: [
       {
@@ -6547,8 +6547,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/glute-kickback-machine.mp4",
-    posterUrl: "/video/exercises/glute-kickback-machine-poster.webp",
+    videoUrl: "/clips/machine-glute-kickback.mp4",
+    posterUrl: "/clips/machine-glute-kickback.webp",
     tagline: "Trains one glute at a time with a backward push",
     muscles: [
       {
@@ -6581,8 +6581,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-hip-adduction.mp4",
-    posterUrl: "/video/exercises/machine-hip-adduction-poster.webp",
+    videoUrl: "/clips/machine-hip-adduction.mp4",
+    posterUrl: "/clips/machine-hip-adduction.webp",
     tagline: "Strengthens your inner thighs with a seated squeeze",
     muscles: [
       {
@@ -6614,8 +6614,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-hip-thrust.mp4",
-    posterUrl: "/video/exercises/machine-hip-thrust-poster.webp",
+    videoUrl: "/clips/machine-hip-thrust.mp4",
+    posterUrl: "/clips/machine-hip-thrust.webp",
     tagline: "Hip thrust strength without setting up a barbell",
     muscles: [
       {
@@ -6651,8 +6651,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "advanced",
     isTimer: false,
-    videoUrl: "/video/exercises/nordic-hamstring-curl.mp4",
-    posterUrl: "/video/exercises/nordic-hamstring-curl-poster.webp",
+    videoUrl: "/clips/nordic-curl.mp4",
+    posterUrl: "/clips/nordic-curl.webp",
     tagline: "Lowers your body forward on hamstring strength alone",
     muscles: [
       {
@@ -6689,8 +6689,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/pendulum-squat-v-squat.mp4",
-    posterUrl: "/video/exercises/pendulum-squat-v-squat-poster.webp",
+    videoUrl: "/clips/pendulum-squat.mp4",
+    posterUrl: "/clips/pendulum-squat.webp",
     tagline: "Deep, guided squats with your back fully supported",
     muscles: [
       {
@@ -6730,8 +6730,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/reverse-hack-squat.mp4",
-    posterUrl: "/video/exercises/reverse-hack-squat-poster.webp",
+    videoUrl: "/clips/reverse-hack-squat.mp4",
+    posterUrl: "/clips/reverse-hack-squat.webp",
     tagline: "A hack squat facing in, shifting work toward glutes",
     muscles: [
       {
@@ -6772,8 +6772,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/bodyweight-reverse-lunge.mp4",
-    posterUrl: "/video/exercises/bodyweight-reverse-lunge-poster.webp",
+    videoUrl: "/clips/reverse-lunge.mp4",
+    posterUrl: "/clips/reverse-lunge.webp",
     tagline: "A knee-friendly lunge that steps backward instead of forward",
     muscles: [
       {
@@ -6814,8 +6814,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-romanian-deadlift.mp4",
-    posterUrl: "/video/exercises/barbell-romanian-deadlift-poster.webp",
+    videoUrl: "/clips/romanian-deadlift.mp4",
+    posterUrl: "/clips/romanian-deadlift.webp",
     tagline: "The hip hinge that builds hamstrings and glutes",
     muscles: [
       {
@@ -6856,8 +6856,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/seated-calf-raise.mp4",
-    posterUrl: "/video/exercises/seated-calf-raise-poster.webp",
+    videoUrl: "/clips/seated-calf-raise.mp4",
+    posterUrl: "/clips/seated-calf-raise.webp",
     tagline: "Builds the deep lower part of your calves",
     muscles: [
       {
@@ -6890,8 +6890,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/single-leg-standing-calf-raise.mp4",
-    posterUrl: "/video/exercises/single-leg-standing-calf-raise-poster.webp",
+    videoUrl: "/clips/single-leg-calf-raise.mp4",
+    posterUrl: "/clips/single-leg-calf-raise.webp",
     tagline: "Fixes strength gaps one calf at a time",
     muscles: [
       {
@@ -6923,8 +6923,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/single-leg-glute-bridge.mp4",
-    posterUrl: "/video/exercises/single-leg-glute-bridge-poster.webp",
+    videoUrl: "/clips/single-leg-glute-bridge.mp4",
+    posterUrl: "/clips/single-leg-glute-bridge.webp",
     tagline: "One glute at a time, no equipment needed",
     muscles: [
       {
@@ -6961,8 +6961,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/single-leg-hip-thrust.mp4",
-    posterUrl: "/video/exercises/single-leg-hip-thrust-poster.webp",
+    videoUrl: "/clips/single-leg-hip-thrust.mp4",
+    posterUrl: "/clips/single-leg-hip-thrust.webp",
     tagline: "A harder bridge with shoulders raised on a bench",
     muscles: [
       {
@@ -6999,8 +6999,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/single-leg-dumbbell-romanian-deadlift.mp4",
-    posterUrl: "/video/exercises/single-leg-dumbbell-romanian-deadlift-poster.webp",
+    videoUrl: "/clips/single-leg-romanian-deadlift.mp4",
+    posterUrl: "/clips/single-leg-romanian-deadlift.webp",
     tagline: "Balance and hamstring strength in one move",
     muscles: [
       {
@@ -7041,8 +7041,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/single-leg-step-down.mp4",
-    posterUrl: "/video/exercises/single-leg-step-down-poster.webp",
+    videoUrl: "/clips/single-leg-step-down.mp4",
+    posterUrl: "/clips/single-leg-step-down.webp",
     tagline: "Builds knee control one slow step at a time",
     muscles: [
       {
@@ -7083,8 +7083,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/sissy-squat.mp4",
-    posterUrl: "/video/exercises/sissy-squat-poster.webp",
+    videoUrl: "/clips/sissy-squat.mp4",
+    posterUrl: "/clips/sissy-squat.webp",
     tagline: "A deep quad burn using only your bodyweight",
     muscles: [
       {
@@ -7121,8 +7121,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/smith-machine-calf-raise.mp4",
-    posterUrl: "/video/exercises/smith-machine-calf-raise-poster.webp",
+    videoUrl: "/clips/smith-machine-calf-raise.mp4",
+    posterUrl: "/clips/smith-machine-calf-raise.webp",
     tagline: "Loaded calf raises with the bar held steady",
     muscles: [
       {
@@ -7155,8 +7155,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/smith-machine-squat.mp4",
-    posterUrl: "/video/exercises/smith-machine-squat-poster.webp",
+    videoUrl: "/clips/smith-machine-squat.mp4",
+    posterUrl: "/clips/smith-machine-squat.webp",
     tagline: "A guided squat, the bar balances for you",
     muscles: [
       {
@@ -7197,8 +7197,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/stability-ball-leg-curl.mp4",
-    posterUrl: "/video/exercises/stability-ball-leg-curl-poster.webp",
+    videoUrl: "/clips/stability-ball-leg-curl.mp4",
+    posterUrl: "/clips/stability-ball-leg-curl.webp",
     tagline: "Hamstring curls using a ball instead of a machine",
     muscles: [
       {
@@ -7235,8 +7235,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/standing-cable-hip-abduction.mp4",
-    posterUrl: "/video/exercises/standing-cable-hip-abduction-poster.webp",
+    videoUrl: "/clips/standing-cable-hip-abduction.mp4",
+    posterUrl: "/clips/standing-cable-hip-abduction.webp",
     tagline: "Strengthens the outer hip that steadies your stride",
     muscles: [
       {
@@ -7273,8 +7273,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/standing-calf-raise-machine.mp4",
-    posterUrl: "/video/exercises/standing-calf-raise-machine-poster.webp",
+    videoUrl: "/clips/standing-calf-raise.mp4",
+    posterUrl: "/clips/standing-calf-raise.webp",
     tagline: "The classic machine move for bigger calves",
     muscles: [
       {
@@ -7307,8 +7307,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/split-squat-isometric-hold.mp4",
-    posterUrl: "/video/exercises/split-squat-isometric-hold-poster.webp",
+    videoUrl: "/clips/static-split-squat.mp4",
+    posterUrl: "/clips/static-split-squat.webp",
     tagline: "Builds each leg on its own without moving your feet",
     muscles: [
       {
@@ -7350,8 +7350,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-stiff-leg-deadlifts.mp4",
-    posterUrl: "/video/exercises/barbell-stiff-leg-deadlifts-poster.webp",
+    videoUrl: "/clips/stiff-leg-deadlift.mp4",
+    posterUrl: "/clips/stiff-leg-deadlift.webp",
     tagline: "Stretches and strengthens your hamstrings from the hips",
     muscles: [
       {
@@ -7393,8 +7393,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/kettlebell-sumo-deadlift.mp4",
-    posterUrl: "/video/exercises/kettlebell-sumo-deadlift-poster.webp",
+    videoUrl: "/clips/sumo-deadlift.mp4",
+    posterUrl: "/clips/sumo-deadlift.webp",
     tagline: "A wide-stance deadlift that is easier on your lower back",
     muscles: [
       {
@@ -7443,8 +7443,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/tibialis-raise.mp4",
-    posterUrl: "/video/exercises/tibialis-raise-poster.webp",
+    videoUrl: "/clips/tibialis-raise.mp4",
+    posterUrl: "/clips/tibialis-raise.webp",
     tagline: "Strengthens your shins to protect knees and ankles",
     muscles: [
       {
@@ -7476,8 +7476,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/lunge-walking.mp4",
-    posterUrl: "/video/exercises/lunge-walking-poster.webp",
+    videoUrl: "/clips/walking-lunge.mp4",
+    posterUrl: "/clips/walking-lunge.webp",
     tagline: "Lunges that travel, legs, glutes, and balance in one",
     muscles: [
       {
@@ -7522,8 +7522,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: true,
-    videoUrl: "/video/exercises/wall-sit.mp4",
-    posterUrl: "/video/exercises/wall-sit-poster.webp",
+    videoUrl: "/clips/wall-sit.mp4",
+    posterUrl: "/clips/wall-sit.webp",
     tagline: "A no-movement quad burner you can do anywhere",
     muscles: [
       {
@@ -7559,8 +7559,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "advanced",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-step-up-low.mp4",
-    posterUrl: "/video/exercises/dumbbell-step-up-low-poster.webp",
+    videoUrl: "/clips/weighted-step-up.mp4",
+    posterUrl: "/clips/weighted-step-up.webp",
     tagline: "One-leg power from stepping onto a box with weight",
     muscles: [
       {
@@ -7605,8 +7605,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/zercher-squat.mp4",
-    posterUrl: "/video/exercises/zercher-squat-poster.webp",
+    videoUrl: "/clips/zercher-squat.mp4",
+    posterUrl: "/clips/zercher-squat.webp",
     tagline: "A squat with the bar cradled in your elbows",
     muscles: [
       {
@@ -7651,8 +7651,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/decline-crunch.mp4",
-    posterUrl: "/video/exercises/decline-crunch-poster.webp",
+    videoUrl: "/clips/bicycle-crunch.mp4",
+    posterUrl: "/clips/bicycle-crunch.webp",
     tagline: "Twisting crunch that works abs and obliques together",
     muscles: [
       {
@@ -7689,8 +7689,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/bird-dog.mp4",
-    posterUrl: "/video/exercises/bird-dog-poster.webp",
+    videoUrl: "/clips/bird-dog.mp4",
+    posterUrl: "/clips/bird-dog.webp",
     tagline: "Gentle balance move for a steadier core and back",
     muscles: [
       {
@@ -7731,8 +7731,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/kneeling-cable-crunch.mp4",
-    posterUrl: "/video/exercises/kneeling-cable-crunch-poster.webp",
+    videoUrl: "/clips/cable-crunch.mp4",
+    posterUrl: "/clips/cable-crunch.webp",
     tagline: "Kneeling crunch with weight your abs can grow with",
     muscles: [
       {
@@ -7765,8 +7765,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-side-bend.mp4",
-    posterUrl: "/video/exercises/cable-side-bend-poster.webp",
+    videoUrl: "/clips/cable-side-bend.mp4",
+    posterUrl: "/clips/cable-side-bend.webp",
     tagline: "Standing side bend that targets your obliques",
     muscles: [
       {
@@ -7803,8 +7803,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/captains-chair-knee-raise.mp4",
-    posterUrl: "/video/exercises/captains-chair-knee-raise-poster.webp",
+    videoUrl: "/clips/captains-chair-knee-raise.mp4",
+    posterUrl: "/clips/captains-chair-knee-raise.webp",
     tagline: "Knee raise on forearm pads, easier than hanging",
     muscles: [
       {
@@ -7840,8 +7840,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dead-bug.mp4",
-    posterUrl: "/video/exercises/dead-bug-poster.webp",
+    videoUrl: "/clips/dead-bug.mp4",
+    posterUrl: "/clips/dead-bug.webp",
     tagline: "Slow floor drill that teaches real core control",
     muscles: [
       {
@@ -7877,8 +7877,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/decline-sit-up.mp4",
-    posterUrl: "/video/exercises/decline-sit-up-poster.webp",
+    videoUrl: "/clips/decline-sit-up.mp4",
+    posterUrl: "/clips/decline-sit-up.webp",
     tagline: "Sit-up on a slope for extra range",
     muscles: [
       {
@@ -7915,8 +7915,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Dumbbell",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/dumbbell-side-bend.mp4",
-    posterUrl: "/video/exercises/dumbbell-side-bend-poster.webp",
+    videoUrl: "/clips/dumbbell-side-bend.mp4",
+    posterUrl: "/clips/dumbbell-side-bend.webp",
     tagline: "Simple waist move with a single dumbbell",
     muscles: [
       {
@@ -7953,8 +7953,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/hanging-knee-raises.mp4",
-    posterUrl: "/video/exercises/hanging-knee-raises-poster.webp",
+    videoUrl: "/clips/hanging-leg-raise.mp4",
+    posterUrl: "/clips/hanging-leg-raise.webp",
     tagline: "Hang from a bar and lift your legs",
     muscles: [
       {
@@ -7994,8 +7994,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-wood-chopper.mp4",
-    posterUrl: "/video/exercises/cable-wood-chopper-poster.webp",
+    videoUrl: "/clips/high-to-low-cable-chop.mp4",
+    posterUrl: "/clips/high-to-low-cable-chop.webp",
     tagline: "Diagonal pull that trains your core to rotate",
     muscles: [
       {
@@ -8032,8 +8032,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Kettlebell",
     difficulty: "advanced",
     isTimer: false,
-    videoUrl: "/video/exercises/kettlebell-windmill.mp4",
-    posterUrl: "/video/exercises/kettlebell-windmill-poster.webp",
+    videoUrl: "/clips/kettlebell-windmill.mp4",
+    posterUrl: "/clips/kettlebell-windmill.webp",
     tagline: "Advanced hip hinge with a kettlebell held overhead",
     muscles: [
       {
@@ -8078,8 +8078,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Machine",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/machine-crunch.mp4",
-    posterUrl: "/video/exercises/machine-crunch-poster.webp",
+    videoUrl: "/clips/machine-ab-crunch.mp4",
+    posterUrl: "/clips/machine-ab-crunch.webp",
     tagline: "Guided crunch machine with adjustable weight",
     muscles: [
       {
@@ -8111,8 +8111,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/mountain-climber.mp4",
-    posterUrl: "/video/exercises/mountain-climber-poster.webp",
+    videoUrl: "/clips/mountain-climber.mp4",
+    posterUrl: "/clips/mountain-climber.webp",
     tagline: "Running knees in a plank; core plus cardio",
     muscles: [
       {
@@ -8152,8 +8152,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/pallof-press.mp4",
-    posterUrl: "/video/exercises/pallof-press-poster.webp",
+    videoUrl: "/clips/pallof-press.mp4",
+    posterUrl: "/clips/pallof-press.webp",
     tagline: "Hold steady while the cable tries to twist you",
     muscles: [
       {
@@ -8190,8 +8190,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: true,
-    videoUrl: "/video/exercises/front-plank.mp4",
-    posterUrl: "/video/exercises/front-plank-poster.webp",
+    videoUrl: "/clips/plank.mp4",
+    posterUrl: "/clips/plank.webp",
     tagline: "Hold your body straight to build core endurance",
     muscles: [
       {
@@ -8232,8 +8232,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/bodyweight-russian-twist.mp4",
-    posterUrl: "/video/exercises/bodyweight-russian-twist-poster.webp",
+    videoUrl: "/clips/russian-twist.mp4",
+    posterUrl: "/clips/russian-twist.webp",
     tagline: "Rotate side to side to work your obliques",
     muscles: [
       {
@@ -8270,8 +8270,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: true,
-    videoUrl: "/video/exercises/elbow-side-plank.mp4",
-    posterUrl: "/video/exercises/elbow-side-plank-poster.webp",
+    videoUrl: "/clips/side-plank.mp4",
+    posterUrl: "/clips/side-plank.webp",
     tagline: "Hold sideways to strengthen the sides of your core",
     muscles: [
       {
@@ -8308,8 +8308,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/supermans.mp4",
-    posterUrl: "/video/exercises/supermans-poster.webp",
+    videoUrl: "/clips/superman.mp4",
+    posterUrl: "/clips/superman.webp",
     tagline: "Lift arms and legs to strengthen your lower back",
     muscles: [
       {
@@ -8349,8 +8349,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "advanced",
     isTimer: false,
-    videoUrl: "/video/exercises/toes-to-bar.mp4",
-    posterUrl: "/video/exercises/toes-to-bar-poster.webp",
+    videoUrl: "/clips/toes-to-bar.mp4",
+    posterUrl: "/clips/toes-to-bar.webp",
     tagline: "Hang from a bar and raise your toes to it",
     muscles: [
       {
@@ -8391,8 +8391,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/v-up.mp4",
-    posterUrl: "/video/exercises/v-up-poster.webp",
+    videoUrl: "/clips/v-up.mp4",
+    posterUrl: "/clips/v-up.webp",
     tagline: "Fold your body into a V to challenge your abs",
     muscles: [
       {
@@ -8429,8 +8429,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cable",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/cable-standing-low-to-high-wood-chopper.mp4",
-    posterUrl: "/video/exercises/cable-standing-low-to-high-wood-chopper-poster.webp",
+    videoUrl: "/clips/woodchop.mp4",
+    posterUrl: "/clips/woodchop.webp",
     tagline: "Pull the cable across your body like chopping wood",
     muscles: [
       {
@@ -8471,8 +8471,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Bodyweight",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/burpee.mp4",
-    posterUrl: "/video/exercises/burpee-poster.webp",
+    videoUrl: "/clips/burpee.mp4",
+    posterUrl: "/clips/burpee.webp",
     tagline: "A squat, plank, and jump strung into one move.",
     muscles: [
       {
@@ -8521,8 +8521,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "advanced",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-clean-and-press.mp4",
-    posterUrl: "/video/exercises/barbell-clean-and-press-poster.webp",
+    videoUrl: "/clips/clean-and-press.mp4",
+    posterUrl: "/clips/clean-and-press.webp",
     tagline: "Lift a barbell from floor to overhead in two moves.",
     muscles: [
       {
@@ -8572,8 +8572,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Kettlebell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/kettlebell-swing.mp4",
-    posterUrl: "/video/exercises/kettlebell-swing-poster.webp",
+    videoUrl: "/clips/kettlebell-swing.mp4",
+    posterUrl: "/clips/kettlebell-swing.webp",
     tagline: "Snap your hips to swing the bell to chest height.",
     muscles: [
       {
@@ -8619,8 +8619,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/push-jerk.mp4",
-    posterUrl: "/video/exercises/push-jerk-poster.webp",
+    videoUrl: "/clips/push-jerk.mp4",
+    posterUrl: "/clips/push-jerk.webp",
     tagline: "Use leg drive to send a barbell overhead.",
     muscles: [
       {
@@ -8666,8 +8666,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Barbell",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/barbell-thruster.mp4",
-    posterUrl: "/video/exercises/barbell-thruster-poster.webp",
+    videoUrl: "/clips/thruster.mp4",
+    posterUrl: "/clips/thruster.webp",
     tagline: "A front squat that flows into an overhead press.",
     muscles: [
       {
@@ -8713,8 +8713,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Other",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/wall-ball.mp4",
-    posterUrl: "/video/exercises/wall-ball-poster.webp",
+    videoUrl: "/clips/wall-ball.mp4",
+    posterUrl: "/clips/wall-ball.webp",
     tagline: "Squat and throw a medicine ball at a wall target.",
     muscles: [
       {
@@ -8763,8 +8763,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/assault-bike.mp4",
-    posterUrl: "/video/exercises/assault-bike-poster.webp",
+    videoUrl: "/clips/assault-bike.mp4",
+    posterUrl: "/clips/assault-bike.webp",
     tagline: "Arms and legs together for a full-body burn",
     muscles: [
       {
@@ -8809,8 +8809,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/battle-ropes.mp4",
-    posterUrl: "/video/exercises/battle-ropes-poster.webp",
+    videoUrl: "/clips/battle-ropes.mp4",
+    posterUrl: "/clips/battle-ropes.webp",
     tagline: "Big waves, big effort, easy on the joints",
     muscles: [
       {
@@ -8855,8 +8855,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/elliptical.mp4",
-    posterUrl: "/video/exercises/elliptical-poster.webp",
+    videoUrl: "/clips/elliptical.mp4",
+    posterUrl: "/clips/elliptical.webp",
     tagline: "Smooth, low-impact cardio that's easy on the knees",
     muscles: [
       {
@@ -8901,8 +8901,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/running-intervals.mp4",
-    posterUrl: "/video/exercises/running-intervals-poster.webp",
+    videoUrl: "/clips/hiit-intervals.mp4",
+    posterUrl: "/clips/hiit-intervals.webp",
     tagline: "Short hard bursts, real rest, big fitness payoff",
     muscles: [
       {
@@ -8947,8 +8947,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/jump-rope.mp4",
-    posterUrl: "/video/exercises/jump-rope-poster.webp",
+    videoUrl: "/clips/jump-rope.mp4",
+    posterUrl: "/clips/jump-rope.webp",
     tagline: "Light, quick cardio you can do anywhere",
     muscles: [
       {
@@ -8989,8 +8989,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/long-run.mp4",
-    posterUrl: "/video/exercises/long-run-poster.webp",
+    videoUrl: "/clips/outdoor-run.mp4",
+    posterUrl: "/clips/outdoor-run.webp",
     tagline: "The simplest cardio there is, one step at a time",
     muscles: [
       {
@@ -9039,8 +9039,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/rowing-machine-steady-state.mp4",
-    posterUrl: "/video/exercises/rowing-machine-steady-state-poster.webp",
+    videoUrl: "/clips/rower.mp4",
+    posterUrl: "/clips/rower.webp",
     tagline: "Full-body cardio powered mostly by your legs",
     muscles: [
       {
@@ -9089,8 +9089,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/running-intervals.mp4",
-    posterUrl: "/video/exercises/running-intervals-poster.webp",
+    videoUrl: "/clips/shuttle-run.mp4",
+    posterUrl: "/clips/shuttle-run.webp",
     tagline: "Short runs with quick turns, speed plus agility",
     muscles: [
       {
@@ -9135,8 +9135,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/ski-erg.mp4",
-    posterUrl: "/video/exercises/ski-erg-poster.webp",
+    videoUrl: "/clips/ski-erg.mp4",
+    posterUrl: "/clips/ski-erg.webp",
     tagline: "Cardio for your arms, back, and core",
     muscles: [
       {
@@ -9185,8 +9185,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/sled-pull.mp4",
-    posterUrl: "/video/exercises/sled-pull-poster.webp",
+    videoUrl: "/clips/sled-pull.mp4",
+    posterUrl: "/clips/sled-pull.webp",
     tagline: "Drag a sled backward, hard work, zero impact",
     muscles: [
       {
@@ -9231,8 +9231,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/sled-push.mp4",
-    posterUrl: "/video/exercises/sled-push-poster.webp",
+    videoUrl: "/clips/sled-push.mp4",
+    posterUrl: "/clips/sled-push.webp",
     tagline: "Push a heavy sled, all effort, no impact",
     muscles: [
       {
@@ -9277,8 +9277,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/running-intervals.mp4",
-    posterUrl: "/video/exercises/running-intervals-poster.webp",
+    videoUrl: "/clips/sprints.mp4",
+    posterUrl: "/clips/sprints.webp",
     tagline: "Short, fast runs with full rest between",
     muscles: [
       {
@@ -9327,8 +9327,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/stair-climber.mp4",
-    posterUrl: "/video/exercises/stair-climber-poster.webp",
+    videoUrl: "/clips/stairmaster.mp4",
+    posterUrl: "/clips/stairmaster.webp",
     tagline: "Steady stair climbing for legs and lungs",
     muscles: [
       {
@@ -9373,8 +9373,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/indoor-cycling-spin.mp4",
-    posterUrl: "/video/exercises/indoor-cycling-spin-poster.webp",
+    videoUrl: "/clips/stationary-bike.mp4",
+    posterUrl: "/clips/stationary-bike.webp",
     tagline: "The gentlest way into cardio",
     muscles: [
       {
@@ -9415,8 +9415,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "intermediate",
     isTimer: false,
-    videoUrl: "/video/exercises/freestyle-swim.mp4",
-    posterUrl: "/video/exercises/freestyle-swim-poster.webp",
+    videoUrl: "/clips/swim.mp4",
+    posterUrl: "/clips/swim.webp",
     tagline: "Full-body cardio that is easy on your joints",
     muscles: [
       {
@@ -9466,8 +9466,8 @@ export const APP_EXERCISES: AppExercise[] = [
     equipment: "Cardio",
     difficulty: "beginner",
     isTimer: false,
-    videoUrl: "/video/exercises/treadmill-run.mp4",
-    posterUrl: "/video/exercises/treadmill-run-poster.webp",
+    videoUrl: "/clips/treadmill.mp4",
+    posterUrl: "/clips/treadmill.webp",
     tagline: "Walk or run indoors at your own pace",
     muscles: [
       {

@@ -11,7 +11,7 @@ the app to these. (Name-based URLs like /exercise/barbell-bench-press also
 resolve, but the id form is the permanent one.)
 
 - Gym co-branding: append ?g=curl-fitness
-- Every page: Back to RYZN, name, animation (matching the app clip exactly), guide
+- Every page: back link, name, animation (matching the app clip exactly), guide
 
 ## Chest (27)
 

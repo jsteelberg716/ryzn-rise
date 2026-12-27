@@ -1,170 +1,131 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { EASING, DURATION } from '@/lib/animations';
 import RyznWordLogo from '@/components/RyznWordLogo';
-import RyznIconLogo from '@/components/RyznIconLogo';
-import { useIsWildcats } from '@/hooks/useIsWildcats';
+import { APP_STORE_URL, scrollToId } from '@/lib/site';
 
-// Hash-anchor links jump to in-page sections; route links navigate to
-// dedicated pages and sit to their right.
-const hashLinks = ['Features', 'How It Works', 'Pricing', 'FAQ'];
-// Trimmed per Jack 2026-09-01: Scan is no longer a page (tag taps hit
-// the /scan resolver directly — nothing to browse) and Reviews is
-// hidden for now (route still live at /reviews, just unlinked).
-// `external: true` = static file / hash target outside the React
-// Router table — must be a plain anchor so the browser full-loads it.
-// Order per Jack 2026-09-09: Exercises sits to the RIGHT of For Coaches.
-const routeLinks = [
-  { label: 'For Coaches', to: '/coaches', external: false },
-  { label: 'Exercises',   to: '/exercises', external: false },
+const LINKS = [
+  { label: 'Features', to: '/#features' },
+  { label: 'Calories', to: '/#how-it-works' },
+  { label: 'Pricing', to: '/#pricing' },
+  { label: 'Questions', to: '/#faq' },
+  { label: 'Exercises', to: '/exercises' },
 ];
 
+/** One bar for every page. See-through at the top, grey once you scroll. */
 const Navbar = () => {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const isWildcats = useIsWildcats();
-
-  // The nav bar CONTENTS are always visible. At the very top of the page
-  // the container is transparent (no glass, no border) so only the logo,
-  // links + CTA float over the hero. Once the visitor scrolls past the
-  // fold, the glass fill + border + shadow fade in, condensing it into
-  // the floating pill. Passive listener; primed on mount for deep links.
+  const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 64);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  /* A real <dialog>: Escape closes it, focus stays inside, and it returns to
+     the menu button afterwards. */
+  useEffect(() => {
+    const d = menuRef.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+
+  const follow = (to: string) => (e: React.MouseEvent) => {
+    setOpen(false);
+    const id = to.split('#')[1];
+    if (!id || pathname !== '/') return;
+    e.preventDefault();
+    window.history.replaceState(null, '', `#${id}`);
+    /* After the menu has closed, or the page would not scroll yet. */
+    requestAnimationFrame(() => scrollToId(id));
+  };
+
   return (
-    <nav
-      className={`fixed left-0 right-0 z-[1000] flex justify-center px-4 transition-all duration-500 ease-out ${
-        isWildcats ? 'top-[52px]' : 'top-3'
+    <header
+      className={`fixed inset-x-0 top-0 z-[1000] transition-colors duration-300 ${
+        scrolled ? 'bg-background/90 backdrop-blur-xl' : ''
       }`}
     >
-      <div
-        className={`w-full max-w-[1080px] h-14 rounded-full flex items-center justify-between pl-6 pr-3 transition-all duration-500 ease-out ${
-          scrolled
-            ? 'backdrop-blur-[20px] backdrop-saturate-[180%] bg-[rgba(8,8,14,0.72)] border border-primary/[0.12] shadow-[0_18px_50px_-12px_rgba(0,0,0,0.6)]'
-            : 'bg-transparent border border-transparent shadow-none'
-        }`}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
       >
-        <a href="/" className="flex items-center">
-          <RyznWordLogo height={28} />
-        </a>
+        Skip to content
+      </a>
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
+        <Link to="/" aria-label="RYZN home" className="-m-2 p-2">
+          <RyznWordLogo height={26} />
+        </Link>
 
-        <div className="hidden md:flex items-center gap-8">
-          {/* Rooted at /# so they work from ANY page (library, coaches…):
-              off-home they navigate to the homepage and scroll to the
-              section; on the homepage the browser just scrolls. */}
-          {hashLinks.map((link) => (
-            <a
-              key={link}
-              href={`/#${link.toLowerCase().replace(/\s/g, '-')}`}
-              className="text-muted-foreground text-[0.875rem] font-medium tracking-wide hover:text-foreground transition-colors duration-200 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+          {LINKS.map(({ label, to }) => (
+            <Link
+              key={label}
+              to={to}
+              onClick={follow(to)}
+              aria-current={pathname === to ? 'page' : undefined}
+              className="py-2 text-[0.9375rem] font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
             >
-              {link}
-            </a>
+              {label}
+            </Link>
           ))}
-          {routeLinks.map((link) => {
-            const className = "text-muted-foreground text-[0.875rem] font-medium tracking-wide hover:text-foreground transition-colors duration-200 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full";
-            return link.external ? (
-              <a key={link.label} href={link.to} className={className}>{link.label}</a>
-            ) : (
-              <Link key={link.label} to={link.to} className={className}>{link.label}</Link>
-            );
-          })}
-        </div>
+        </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <a
-            href={isWildcats ? '#pricing' : 'https://apps.apple.com/us/app/ryzn/id6761982333'}
-            {...(isWildcats ? {} : { target: '_blank', rel: 'noopener' })}
-            className="cta-primary px-5 py-2.5 rounded-pill bg-gradient-to-r from-primary to-accent-green text-foreground text-sm font-semibold"
+            href={APP_STORE_URL}
+            className="inline-flex min-h-[40px] items-center rounded-full bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-[hsl(210_64%_43%)]"
           >
-            {isWildcats ? 'Claim Free Account' : 'Get RYZN'}
+            Get RYZN
           </a>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-haspopup="dialog"
+            className="-mr-2.5 grid h-11 w-11 place-items-center md:hidden"
+          >
+            <Menu size={24} aria-hidden />
+          </button>
         </div>
-
-        <button className="md:hidden text-foreground" onClick={() => setMobileOpen(true)}>
-          <Menu size={24} />
-        </button>
       </div>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: DURATION.normal }}
-            className="fixed inset-0 z-[1001] bg-background/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8"
+      <dialog
+        ref={menuRef}
+        onClose={() => setOpen(false)}
+        aria-label="Menu"
+        className="m-0 h-[100dvh] max-h-none w-screen max-w-none bg-background p-0 text-foreground backdrop:bg-transparent"
+      >
+        <div className="flex h-16 items-center justify-between px-6">
+          <RyznWordLogo height={26} />
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close menu"
+            className="-mr-2.5 grid h-11 w-11 place-items-center"
           >
-            <button className="absolute top-5 right-6 text-foreground" onClick={() => setMobileOpen(false)}>
-              <X size={28} />
-            </button>
-            {hashLinks.map((link, i) => (
-              <motion.a
-                key={link}
-                href={`/#${link.toLowerCase().replace(/\s/g, '-')}`}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1, ease: EASING.smooth }}
-                className="text-2xl font-semibold text-foreground"
-                onClick={() => setMobileOpen(false)}
-              >
-                {link}
-              </motion.a>
-            ))}
-            {routeLinks.map((link, i) => (
-              <motion.div
-                key={link.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: (hashLinks.length + i) * 0.1,
-                  ease: EASING.smooth,
-                }}
-              >
-                {link.external ? (
-                  <a
-                    href={link.to}
-                    className="text-2xl font-semibold text-foreground"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                ) : (
-                  <Link
-                    to={link.to}
-                    className="text-2xl font-semibold text-foreground"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                )}
-              </motion.div>
-            ))}
-            <div className="mb-4">
-              <RyznIconLogo size={40} />
-            </div>
-            <motion.a
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              href={isWildcats ? '#pricing' : 'https://apps.apple.com/us/app/ryzn/id6761982333'}
-              {...(isWildcats ? {} : { target: '_blank', rel: 'noopener' })}
-              onClick={() => setMobileOpen(false)}
-              className="mt-4 px-8 py-3 rounded-pill bg-gradient-to-r from-primary to-accent-green text-foreground font-semibold"
+            <X size={26} aria-hidden />
+          </button>
+        </div>
+        <nav aria-label="Menu" className="rows px-6 pt-4">
+          {LINKS.map(({ label, to }) => (
+            <Link
+              key={label}
+              to={to}
+              onClick={follow(to)}
+              className="block py-5 font-display text-2xl font-semibold"
             >
-              {isWildcats ? 'Claim Free Account' : 'Get RYZN'}
-            </motion.a>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </dialog>
+    </header>
   );
 };
 

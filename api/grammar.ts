@@ -82,8 +82,8 @@ export default async function handler(req: Request): Promise<Response> {
     return json({ error: 'Cleanup failed. Keep your transcript as-is.' }, 500);
   }
 
-  const data: any = await resp.json();
-  const cleaned = ((data?.content as Array<{ type: string; text: string }>) ?? [])
+  const data = (await resp.json()) as { content?: { type: string; text: string }[] };
+  const cleaned = (data.content ?? [])
     .filter((b) => b.type === 'text')
     .map((b) => b.text)
     .join('\n')

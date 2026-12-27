@@ -91,6 +91,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error('[track] error', e);
-    return res.status(500).json({ error: 'track failed' });
+    // Counting is a nice-to-have: a failed count is not an error for the visitor.
+    return res.status(204).end();
   }
 }

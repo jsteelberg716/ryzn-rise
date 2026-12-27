@@ -3,31 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>RYZN tag. Tap to start workout</title>
-    <meta name="description" content="RyznTag: tap an NFC puck to instantly start a workout. Built into RYZN for iPhone.">
+  <meta name="color-scheme" content="dark">
+    <title>RYZN Tag animation</title>
+    <meta name="robots" content="noindex">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="theme-color" content="#0c0d10">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#1C1C1E">
     <style>
+        /* Only ever shown inside the home page (RyznTagSection). Same colours as
+           src/index.css. */
+        @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url('/fonts/inter.woff2') format('woff2'); }
         :root {
-            --bg: hsl(225, 8%, 7%);
-            --bg-2: hsl(225, 8%, 10%);
-            --fg: hsl(0, 0%, 100%);
-            --muted: hsl(0, 0%, 64%);
-            --tertiary: hsl(0, 0%, 38%);
-            /* Space-separated HSL so slash-notation alpha (e.g.
-               `hsl(var(--primary) / 0.5)`) works AND a theme picker
-               in the parent window can rewrite just the H/S/L values
-               via localStorage. See the inline script just below the
-               <body> tag for theme hydration. */
-            --primary: 145 72% 50%;
-            --primary-deep: 160 70% 42%;
-            --card: hsla(0, 0%, 100%, 0.04);
-            --border: hsla(0, 0%, 100%, 0.08);
-            --border-strong: hsla(0, 0%, 100%, 0.18);
-            --puck: hsl(40, 18%, 96%);
+            --bg: #1C1C1E;
+            --fg: #F5F5F7;
+            --muted: hsl(240 4% 69%);
+            --primary: 210 64% 47.6%;
+            --primary-text: 210 88% 70%;
         }
         * { box-sizing: border-box; }
         html {
@@ -52,147 +42,24 @@
         html::-webkit-scrollbar,
         body::-webkit-scrollbar,
         *::-webkit-scrollbar { width: 0; height: 0; display: none; }
-        .ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-        .ambient::before {
-            content: ""; position: absolute; top: -25%; left: 50%;
-            width: min(800px, 150vw); height: min(800px, 150vw);
-            background: radial-gradient(circle at center, hsl(var(--primary) / 0.25) 0%, transparent 60%);
-            transform: translateX(-50%);
-            animation: heroPulse 6s ease-in-out infinite;
-        }
-        @keyframes heroPulse {
-            0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(1); }
-            50%      { opacity: 1;    transform: translateX(-50%) scale(1.08); }
-        }
         @media (prefers-reduced-motion: reduce) {
-            .ambient::before { animation: none; }
-            .phone-rig, .sheet, .puck-on-surface, .scan-ripple { animation: none !important; }
+            /* One still moment: phone parked, exercise open. */
+            .phone-rig { animation: none !important; transform: translate(-50%, 0) rotateX(3deg); }
+            .sheet { animation: none !important; transform: none; opacity: 1; }
+            .puck-on-surface, .puck-on-surface::after, .scan-ripple::before, .scan-ripple::after { animation: none !important; }
         }
 
         /* Scroll-jank guard — when the stage is scrolled off-screen
            (embed mode shares the landing page's main thread + GPU),
            freeze every loop animation so it costs nothing. Toggled
            by the IntersectionObserver at the bottom of the page. */
-        body.anim-off .ambient::before,
         body.anim-off .hero *,
         body.anim-off .hero *::before,
         body.anim-off .hero *::after {
             animation-play-state: paused !important;
         }
 
-        /* ── Nav — floating pill matching the main site. Transparent at
-           the very top (only logo/links/CTA float over the hero); on
-           scroll past the fold the glass fill + border + shadow fade in,
-           condensing it into the floating pill. ── */
-        nav {
-            position: fixed; top: 12px; left: 0; right: 0;
-            display: flex; justify-content: center;
-            padding: 0 16px;
-            z-index: 1000;
-        }
-        nav .inner {
-            width: 100%; max-width: 1080px; height: 56px;
-            border-radius: 999px;
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 12px 0 24px;
-            gap: 12px;
-            border: 1px solid transparent;
-            background: transparent;
-            box-shadow: none;
-            transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, backdrop-filter 0.5s ease;
-        }
-        nav.scrolled .inner {
-            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-            background: rgba(8, 8, 14, 0.72);
-            border-color: hsl(var(--primary) / 0.12);
-            box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.6);
-        }
-        nav .brand { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
-        nav .brand svg { display: block; height: 28px; width: auto; }
-        nav .links {
-            display: flex; align-items: center; gap: 30px;
-        }
-        nav .links a {
-            color: var(--muted); font-size: 14px; font-weight: 500;
-            letter-spacing: 0.02em; text-decoration: none;
-            position: relative; white-space: nowrap;
-            transition: color 0.2s ease;
-        }
-        nav .links a::after {
-            content: ''; position: absolute; bottom: -4px; left: 0;
-            width: 0; height: 2px; background: hsl(var(--primary));
-            transition: width 0.3s ease;
-        }
-        nav .links a:hover { color: var(--fg); }
-        nav .links a:hover::after { width: 100%; }
-        nav .links a.current { color: var(--fg); }
-        @media (max-width: 860px) { nav .links { display: none; } }
-        nav .cta {
-            display: inline-flex; align-items: center; gap: 6px;
-            background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary-deep)));
-            color: var(--fg);
-            padding: 10px 20px;
-            border-radius: 999px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 13px;
-            white-space: nowrap;
-            box-shadow: 0 6px 18px hsl(var(--primary) / 0.32);
-            flex-shrink: 0;
-        }
-        nav .cta:active { transform: translateY(1px); }
-
-        main {
-            max-width: 720px; margin: 0 auto;
-            padding: 108px 18px 56px;
-            position: relative; z-index: 1;
-        }
-        section { margin-bottom: 56px; }
-
-        .reveal {
-            opacity: 0; transform: translateY(18px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.in { opacity: 1; transform: translateY(0); }
-        @media (prefers-reduced-motion: reduce) { .reveal { transition: none; opacity: 1; transform: none; } }
-
         .hero { text-align: center; }
-        .eyebrow {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 6px 12px; border-radius: 999px;
-            background: hsla(0, 0%, 100%, 0.05);
-            border: 1px solid var(--border);
-            font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
-            color: hsl(var(--primary)); margin-bottom: 18px;
-        }
-        .eyebrow .dot {
-            position: relative; width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--primary));
-        }
-        .eyebrow .dot::after {
-            content: ""; position: absolute; inset: -3px; border-radius: 50%;
-            background: hsl(var(--primary)); opacity: 0.4;
-            animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-        }
-        @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
-
-        h1 {
-            font-size: clamp(34px, 9vw, 54px);
-            font-weight: 800; line-height: 1.0;
-            letter-spacing: -0.035em;
-            margin: 0 0 14px;
-        }
-        h1 .accent {
-            background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary-deep)));
-            -webkit-background-clip: text; background-clip: text; color: transparent;
-        }
-        .hero .lede {
-            color: var(--muted);
-            font-size: clamp(14.5px, 4vw, 16.5px);
-            line-height: 1.55; max-width: 480px;
-            margin: 0 auto 26px;
-        }
-
         /* ═══════════════════════════════════════════════════════════
            STAGE, the cinematic NFC scan moment, ~7s infinite loop:
              0.0 – 1.0s   Phone slides in from the right, tilted
@@ -215,22 +82,6 @@
             perspective: 1400px;
             perspective-origin: 50% 35%;
         }
-        /* Subtle glow halo behind the puck — replaces the old
-           "surface line" since the puck is now floating in the upper
-           half of the composition rather than resting on a table. */
-        .stage .surface {
-            position: absolute;
-            left: 50%; top: 14%;
-            transform: translateX(-50%);
-            width: 75%; height: 240px;
-            background:
-                radial-gradient(ellipse 60% 50% at 50% 50%,
-                    hsl(var(--primary) / 0.18) 0%, transparent 70%);
-            pointer-events: none;
-            filter: blur(2px);
-        }
-        .stage .surface::after { content: none; }
-
         /* ── The puck — sized up dramatically so it reads as the
               focal point of the page. Roughly the width of the
               phone bezel below it, parked in the TOP half of the
@@ -317,7 +168,7 @@
         .scan-ripple::before, .scan-ripple::after {
             content: ""; position: absolute; inset: 0;
             border-radius: 50%;
-            border: 2px solid hsl(var(--primary) / 0.9);
+            border: 2px solid hsl(var(--primary-text) / 0.9);
             opacity: 0;
             animation: rippleBurst 7s cubic-bezier(0.16, 1, 0.3, 1) infinite;
         }
@@ -382,20 +233,14 @@
             width: 100%; height: 100%;
             border-radius: 34px;
             padding: 4px;
-            background:
-                linear-gradient(160deg,
-                    hsla(0, 0%, 100%, 0.22) 0%,
-                    hsl(var(--primary) / 0.12) 35%,
-                    hsla(0, 0%, 100%, 0.06) 100%);
-            box-shadow:
-                0 32px 50px -10px rgba(0,0,0,0.7),
-                0 0 60px hsl(var(--primary) / 0.13);
+            background: #48484C;
+            box-shadow: 0 32px 50px -10px rgba(0,0,0,0.6);
         }
         .phone-rig .screen {
             position: relative;
             width: 100%; height: 100%;
             border-radius: 30px;
-            background: radial-gradient(ellipse at top, hsl(240, 6%, 13%) 0%, hsl(240, 6%, 6%) 70%);
+            background: #1C1C1E;
             overflow: hidden;
             box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.04);
         }
@@ -446,7 +291,6 @@
             width: 58%;
             max-width: 96px;
             opacity: 0.85;
-            filter: drop-shadow(0 0 24px hsl(var(--primary) / 0.35));
         }
         .phone-rig .wallpaper .mark svg { display: block; width: 100%; height: auto; }
         .phone-rig .wallpaper .label {
@@ -469,9 +313,7 @@
             bottom: 5px;
             height: 56%;
             border-radius: 22px 22px 26px 26px;
-            background:
-                linear-gradient(180deg, rgba(45, 47, 53, 0.96), rgba(28, 30, 35, 0.97));
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            background: #2C2C2E;
             box-shadow:
                 0 -20px 50px rgba(0,0,0,0.55),
                 inset 0 1px 0 rgba(255,255,255,0.08);
@@ -498,9 +340,8 @@
         }
         .sheet .kicker {
             text-align: center;
-            font-size: 8px; font-weight: 800; letter-spacing: 0.2em;
-            color: hsl(var(--primary));
-            text-transform: uppercase;
+            font-size: 11px; font-weight: 600;
+            color: hsl(var(--primary-text));
             margin-bottom: 6px;
         }
         .sheet .ex-name {
@@ -512,17 +353,14 @@
         }
         .sheet .ex-meta {
             text-align: center;
-            font-size: 9px; font-weight: 600;
-            color: rgba(255,255,255,0.55);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
+            font-size: 11px; font-weight: 500;
+            color: var(--muted);
             margin-bottom: 10px;
         }
         /* The mini app-card preview inside the sheet — looks like
            a stylized workout-set readout from the actual app. */
         .sheet .ex-card {
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: #3A3A3C;
             border-radius: 12px;
             padding: 8px 10px;
             display: flex; align-items: center; justify-content: space-between;
@@ -548,189 +386,15 @@
         .sheet .start-btn {
             margin-top: auto;
             background: hsl(var(--primary));
-            color: rgba(0, 0, 0, 0.85);
+            color: #fff;
             border-radius: 10px;
             padding: 8px 10px;
             text-align: center;
             font-size: 11px; font-weight: 800;
             letter-spacing: 0.02em;
-            box-shadow: 0 4px 12px hsl(var(--primary) / 0.35);
         }
 
-        /* Scroll-down hint that lives under the stage. Disappears the
-           moment the visitor starts scrolling, its only job is to
-           tell them "there's more below" before they've made the
-           gesture. */
-        .hero-hint {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 16px;
-            font-size: 10.5px;
-            font-weight: 600;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--muted);
-            transition: opacity 0.45s ease, transform 0.45s ease;
-            pointer-events: none;
-        }
-        .hero-hint .arrow {
-            display: inline-block;
-            animation: hintBounce 1.6s ease-in-out infinite;
-        }
-        .hero-hint .arrow:last-child { animation-delay: 0.2s; }
-        @keyframes hintBounce {
-            0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(3px); }
-        }
-        .hero-hint.hide {
-            opacity: 0;
-            transform: translateY(-6px);
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .hero-hint .arrow { animation: none; }
-        }
-
-        .cta-primary {
-            display: inline-flex; align-items: center; gap: 10px;
-            background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary-deep)));
-            color: var(--fg);
-            padding: 16px 26px;
-            border-radius: 14px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 15px;
-            letter-spacing: -0.005em;
-            box-shadow: 0 8px 24px hsl(var(--primary) / 0.45);
-            transition: transform 0.18s, box-shadow 0.18s;
-        }
-        .cta-primary:active { transform: translateY(1px); }
-
-        /* Secondary CTA for the final card — links out to the rest
-           of ryznrise.com so visitors who landed here from an NFC
-           tap can see what else is on the site. */
-        .cta-secondary {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: transparent;
-            color: var(--fg);
-            padding: 15px 22px;
-            border-radius: 14px;
-            border: 1px solid var(--border-strong);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14.5px;
-            letter-spacing: -0.005em;
-            transition: border-color 0.18s, color 0.18s, transform 0.18s;
-        }
-        .cta-secondary:hover { border-color: hsl(var(--primary)); color: hsl(var(--primary)); }
-        .cta-secondary:active { transform: translateY(1px); }
-
-        /* Stacks the two CTAs vertically on phones, side-by-side once
-           the card has room. */
-        .cta-row {
-            position: relative;
-            display: inline-flex;
-            flex-direction: column;
-            gap: 10px;
-            align-items: stretch;
-        }
-        .cta-row .cta-primary,
-        .cta-row .cta-secondary {
-            justify-content: center;
-        }
-        @media (min-width: 460px) {
-            .cta-row { flex-direction: row; align-items: center; }
-        }
-
-        h2 {
-            font-size: clamp(22px, 6vw, 30px);
-            font-weight: 700;
-            margin: 0 0 22px;
-            letter-spacing: -0.025em;
-            text-align: center;
-        }
-        h2 .accent {
-            background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary-deep)));
-            -webkit-background-clip: text; background-clip: text; color: transparent;
-        }
-
-        .timeline { display: grid; gap: 14px; }
-        .step {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: 20px; padding: 20px 18px 20px 20px;
-            display: flex; gap: 16px; align-items: flex-start;
-            transition: transform 0.25s, border-color 0.25s;
-        }
-        .step:active { transform: scale(0.985); border-color: var(--border-strong); }
-        .step-num {
-            flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%;
-            background: linear-gradient(135deg, hsl(var(--primary) / 0.3), hsl(var(--primary) / 0.08));
-            color: hsl(var(--primary));
-            font-weight: 800; font-size: 16px;
-            display: flex; align-items: center; justify-content: center;
-            border: 1px solid hsl(var(--primary) / 0.4);
-        }
-        .step h3 { font-size: 16.5px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
-        .step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
-
-        .why { display: grid; grid-template-columns: 1fr; gap: 12px; }
-        @media (min-width: 540px) { .why { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
-        .why-card {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: 18px; padding: 18px;
-            display: flex; gap: 14px; align-items: flex-start;
-        }
-        .why-card .icon {
-            width: 36px; height: 36px; border-radius: 10px;
-            background: hsl(var(--primary) / 0.14);
-            color: hsl(var(--primary));
-            display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-        }
-        .why-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
-        .why-card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
-
-        .final-cta {
-            position: relative; text-align: center;
-            background:
-                linear-gradient(135deg, hsl(var(--primary) / 0.10), hsl(var(--primary-deep) / 0.06)),
-                var(--card);
-            border: 1px solid hsl(var(--primary) / 0.2);
-            border-radius: 24px;
-            padding: 28px 22px;
-            overflow: hidden;
-        }
-        .final-cta::before {
-            content: ""; position: absolute;
-            top: -40%; left: 50%; transform: translateX(-50%);
-            width: 120%; height: 180%;
-            background: radial-gradient(ellipse, hsl(var(--primary) / 0.22), transparent 60%);
-            pointer-events: none;
-        }
-        .final-cta .brand-large svg { display: inline-block; height: 26px; width: auto; position: relative; }
-        .final-cta h2 { position: relative; font-size: clamp(22px, 6.5vw, 28px); margin: 14px 0 10px; }
-        .final-cta p { position: relative; color: var(--muted); font-size: 14.5px; margin: 0 auto 22px; max-width: 420px; }
-        .final-cta .small { position: relative; display: block; color: var(--tertiary); font-size: 11.5px; margin-top: 14px; }
-
-        footer { text-align: center; color: var(--tertiary); padding-bottom: 28px; font-size: 12.5px; }
-        footer a { color: var(--muted); text-decoration: none; }
-        footer .dot-sep { opacity: 0.4; margin: 0 6px; }
-
-        /* ── Embed mode (?embed=1) ─────────────────────────────────
-           Hides nav, eyebrow, headline, the post-hero CTA, the scroll
-           hint, and every non-hero section so this page can be iframe'd
-           into the desktop landing as a clean animation-only panel.
-           The .stage itself is enlarged so the phone reads at desktop
-           scale rather than the mobile-default 380px max-width.
-           Activated by the inline script just below the body open tag. */
         body.embed { background: transparent; min-height: 0; overflow: hidden; }
-        body.embed .ambient { display: none; }
-        body.embed nav,
-        body.embed footer,
-        body.embed .hero-hint,
-        body.embed .hero > div:last-child,
-        body.embed .hero .eyebrow,
-        body.embed .hero h1,
-        body.embed main > section:not(.hero) { display: none !important; }
         /* Revert to flex-based layout (the version that visibly
            worked before any absolute-positioning experiments). The
            three changes from base embed mode that actually matter:
@@ -791,84 +455,14 @@
         if (new URLSearchParams(location.search).get('embed') === '1') {
             document.body.classList.add('embed');
             if (new URLSearchParams(location.search).get('fixed') === '1') document.body.classList.add('fixed');
+        } else {
+            location.replace('/#ryzn-tag');
         }
 
-        // Theme hydration — read the accent the visitor picked in the
-        // parent window (same origin, so localStorage is shared) and
-        // apply the same H S% L% triplet this page's --primary expects.
-        // Without this, the iframe's animation (puck, sheet, logo,
-        // eyebrow dot, button gradients) would stay green even when
-        // the rest of the site re-tinted. Listen for `storage` events
-        // too so picking a new theme in the parent updates the iframe
-        // immediately without a reload.
-        (function () {
-            var THEMES = {
-                emerald: '145 72% 50%',
-                coral:   '10 78% 55%',
-                ocean:   '210 64% 46%',
-                blush:   '340 65% 57%',
-                gold:    '45 75% 53%',
-                violet:  '270 47% 52%'
-            };
-            function apply(key) {
-                var v = THEMES[key];
-                if (!v) return;
-                document.documentElement.style.setProperty('--primary', v);
-                document.documentElement.style.setProperty('--primary-deep', v);
-            }
-            try {
-                apply(localStorage.getItem('ryzn-theme'));
-            } catch (_) { /* private mode, fall back to default */ }
-            window.addEventListener('storage', function (e) {
-                if (e.key === 'ryzn-theme') apply(e.newValue);
-            });
-        })();
     </script>
-    <div class="ambient" aria-hidden="true"></div>
-
-    <nav>
-        <div class="inner">
-            <a href="/" class="brand" aria-label="RYZN home">
-                <!-- Real RYZN wordmark, tight viewBox so it renders at full size in the nav -->
-                <svg viewBox="100 240 770 190" xmlns="http://www.w3.org/2000/svg">
-                    <path fill="#ffffff" d="m230.7223 418.38058l-124.59897 -122.248474l0 -43.200348l168.62993 165.44882z"/>
-                    <path fill="#ffffff" d="m106.123344 252.92651l168.62991 0l0 31.307068l-168.62991 0z"/>
-                    <path fill="#ffffff" d="m274.75235 252.93175l0 96.47243l-31.307068 0l0 -96.47243z"/>
-                    <path fill="#ffffff" d="m344.04776 419.14566l127.81052 -122.993164l0 -43.463516l-172.97638 166.45668z"/>
-                    <path fill="#ffffff" d="m243.4865 349.45587l-31.086609 -31.086609l61.92125 0.25198364z"/>
-                    <path fill="#ffffff" d="m542.53723 418.8832l127.81055 -122.993195l0 -43.4635l-172.97638 166.4567z"/>
-                    <path fill="#ffffff" d="m670.3478 387.57742l-134.96063 0l0 31.307098l134.96063 0z"/>
-                    <path fill="#ffffff" d="m695.8642 294.59564l122.993164 127.81052l43.4635 0l-166.45667 -172.97636z"/>
-                    <path fill="#ffffff" d="m727.1699 422.40616l0 -134.96063l-31.307068 0l0 134.96063z"/>
-                    <path fill="#ffffff" d="m497.20206 284.15747l109.60629 0l0 -31.307083l-109.60629 0z"/>
-                    <path fill="#ffffff" d="m606.81757 284.23343l-31.40155 -31.401566l62.677124 0.12597656z"/>
-                    <path fill="#ffffff" d="m830.48645 249.44894l0 109.60629l31.307129 0l0 -109.60629z"/>
-                    <path fill="#ffffff" d="m830.4105 359.06445l31.40155 -31.40158l-0.12597656 62.677185z"/>
-                    <path fill="#ffffff" d="m351.74777 340.42752l-48.408264 -47.723877l21.455841 -21.17862l48.408264 47.723877z"/>
-                    <path fill="#ffffff" d="m303.16803 292.83896l43.83972 0.5463867l-44.418335 -43.619125z"/>
-                    <path fill="hsl(var(--primary))" d="m145.47598 418.69028l-39.352623 -38.78952l0 -39.32071l79.24409 78.11023z"/>
-                </svg>
-            </a>
-            <div class="links">
-                <a href="/#features">Features</a>
-                <a href="/#how-it-works">How It Works</a>
-                <a href="/#pricing">Pricing</a>
-                <a href="/#faq">FAQ</a>
-                <a href="/scan/" class="current">Scan</a>
-                <a href="/reviews">Reviews</a>
-            </div>
-            <a href="https://apps.apple.com/us/app/ryzn/id6761982333" class="cta">Get RYZN</a>
-        </div>
-    </nav>
-
     <main>
         <section class="hero">
-            <span class="eyebrow reveal"><span class="dot"></span>You just tapped a tag</span>
-            <h1 class="reveal">Tap. Lift. <span class="accent">Repeat.</span></h1>
-
-            <div class="stage reveal" aria-label="Animation: iPhone slides in, taps an NFC puck, and an Exercise Detected sheet rises" role="img">
-                <div class="surface" aria-hidden="true"></div>
-
+            <div class="stage" aria-label="Animation: iPhone slides in, taps an NFC puck, and an Exercise Detected sheet rises" role="img">
                 <!-- The little square puck sitting on the surface -->
                 <div class="puck-on-surface" aria-hidden="true">
                     <svg viewBox="220 110 520 500" xmlns="http://www.w3.org/2000/svg">
@@ -901,7 +495,6 @@
                                         <path fill="hsl(var(--primary))" d="m351.50 596.87l-112.47 -110.86l0 -112.38l226.48 223.24z"/>
                                     </svg>
                                 </div>
-                                <div class="label">RYZN</div>
                             </div>
 
                             <!-- "Exercise detected" sheet pops halfway up.
@@ -910,9 +503,9 @@
                                  bottom. IDs anchor those swaps. -->
                             <div class="sheet">
                                 <div class="handle"></div>
-                                <div class="kicker">Exercise detected</div>
+                                <div class="kicker">From your tag</div>
                                 <div class="ex-name" id="ex-name">Bench Press</div>
-                                <div class="ex-meta" id="ex-meta">Last session · 4 sets</div>
+                                <div class="ex-meta" id="ex-meta">4 sets last time</div>
                                 <div class="ex-card" id="ex-card-1">
                                     <div class="left">
                                         <span class="reps">8<small>× 3</small></span>
@@ -925,79 +518,15 @@
                                     </div>
                                     <span class="lbs">205<small>lb</small></span>
                                 </div>
-                                <div class="start-btn">Start workout</div>
+                                <div class="start-btn">Log set</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="hero-hint reveal" id="hero-hint" aria-hidden="true">
-                <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                <span>Scroll to learn more</span>
-                <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </div>
-
-            <div class="reveal" style="margin-top: 32px;">
-                <a href="https://apps.apple.com/us/app/ryzn/id6761982333" class="cta-primary">
-                    Get RYZN on the App Store
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </a>
-            </div>
         </section>
 
-        <section>
-            <h2 class="reveal">What just <span class="accent">happened</span>?</h2>
-            <div class="timeline">
-                <div class="step reveal"><div class="step-num">1</div><div><h3>Phone met the tag</h3><p>Your iPhone read the NFC sticker, no app needed.</p></div></div>
-                <div class="step reveal"><div class="step-num">2</div><div><h3>iOS showed the URL</h3><p>Same banner any NFC tag triggers. Built into every iPhone since 2016.</p></div></div>
-                <div class="step reveal"><div class="step-num">3</div><div><h3>RYZN opens to your lift</h3><p>Last weights, sets, and reps already filled. You just lift.</p></div></div>
-            </div>
-        </section>
-
-        <section>
-            <div class="final-cta reveal">
-                <div class="brand-large">
-                    <svg viewBox="100 240 770 190" xmlns="http://www.w3.org/2000/svg">
-                        <path fill="#ffffff" d="m230.7223 418.38058l-124.59897 -122.248474l0 -43.200348l168.62993 165.44882z"/>
-                        <path fill="#ffffff" d="m106.123344 252.92651l168.62991 0l0 31.307068l-168.62991 0z"/>
-                        <path fill="#ffffff" d="m274.75235 252.93175l0 96.47243l-31.307068 0l0 -96.47243z"/>
-                        <path fill="#ffffff" d="m344.04776 419.14566l127.81052 -122.993164l0 -43.463516l-172.97638 166.45668z"/>
-                        <path fill="#ffffff" d="m243.4865 349.45587l-31.086609 -31.086609l61.92125 0.25198364z"/>
-                        <path fill="#ffffff" d="m542.53723 418.8832l127.81055 -122.993195l0 -43.4635l-172.97638 166.4567z"/>
-                        <path fill="#ffffff" d="m670.3478 387.57742l-134.96063 0l0 31.307098l134.96063 0z"/>
-                        <path fill="#ffffff" d="m695.8642 294.59564l122.993164 127.81052l43.4635 0l-166.45667 -172.97636z"/>
-                        <path fill="#ffffff" d="m727.1699 422.40616l0 -134.96063l-31.307068 0l0 134.96063z"/>
-                        <path fill="#ffffff" d="m497.20206 284.15747l109.60629 0l0 -31.307083l-109.60629 0z"/>
-                        <path fill="#ffffff" d="m606.81757 284.23343l-31.40155 -31.401566l62.677124 0.12597656z"/>
-                        <path fill="#ffffff" d="m830.48645 249.44894l0 109.60629l31.307129 0l0 -109.60629z"/>
-                        <path fill="#ffffff" d="m830.4105 359.06445l31.40155 -31.40158l-0.12597656 62.677185z"/>
-                        <path fill="#ffffff" d="m351.74777 340.42752l-48.408264 -47.723877l21.455841 -21.17862l48.408264 47.723877z"/>
-                        <path fill="#ffffff" d="m303.16803 292.83896l43.83972 0.5463867l-44.418335 -43.619125z"/>
-                        <path fill="hsl(var(--primary))" d="m145.47598 418.69028l-39.352623 -38.78952l0 -39.32071l79.24409 78.11023z"/>
-                    </svg>
-                </div>
-                <h2>The next tap opens <span class="accent">your workout</span>.</h2>
-                <p>Install RYZN once. From then on, every tap drops you straight into the lift.</p>
-                <div class="cta-row">
-                    <a href="https://apps.apple.com/us/app/ryzn/id6761982333" class="cta-primary">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg>
-                        Download now
-                    </a>
-                    <a href="/" class="cta-secondary">
-                        View full site
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </a>
-                </div>
-                <span class="small">iPhone · iOS 15.0+ · $10/month</span>
-            </div>
-        </section>
-
-        <footer class="reveal">
-            <a href="https://apps.apple.com/us/app/ryzn/id6761982333">Download on the App Store</a>
-            <span class="dot-sep">·</span>
-            <a href="/">Back to home</a>
-        </footer>
     </main>
 
     <script>
@@ -1006,22 +535,22 @@
         // 0 % / 100 % so the swap is never visible.
         (function () {
             var exercises = [
-                { name: 'Bench Press',    meta: 'Last session · 4 sets',
+                { name: 'Bench Press',    meta: '4 sets last time',
                   s1: { reps: '8',  rxr: '× 3', lbs: '185', unit: 'lb' },
                   s2: { reps: '6',  rxr: '× 1', lbs: '205', unit: 'lb' } },
-                { name: 'Back Squat',     meta: 'Last session · 5 sets',
+                { name: 'Back Squat',     meta: '5 sets last time',
                   s1: { reps: '5',  rxr: '× 5', lbs: '275', unit: 'lb' },
                   s2: { reps: '3',  rxr: '× 1', lbs: '315', unit: 'lb' } },
-                { name: 'Deadlift',       meta: 'Last session · 3 sets',
+                { name: 'Deadlift',       meta: '3 sets last time',
                   s1: { reps: '5',  rxr: '× 1', lbs: '365', unit: 'lb' },
                   s2: { reps: '3',  rxr: '× 2', lbs: '405', unit: 'lb' } },
-                { name: 'Overhead Press', meta: 'Last session · 4 sets',
+                { name: 'Overhead Press', meta: '4 sets last time',
                   s1: { reps: '8',  rxr: '× 3', lbs: '115', unit: 'lb' },
                   s2: { reps: '5',  rxr: '× 1', lbs: '135', unit: 'lb' } },
-                { name: 'Pull-up',        meta: 'Last session · 4 sets',
+                { name: 'Pull-up',        meta: '4 sets last time',
                   s1: { reps: '8',  rxr: '× 3', lbs: 'BW',  unit: ''   },
                   s2: { reps: '6',  rxr: '× 1', lbs: '+25', unit: 'lb' } },
-                { name: 'Barbell Row',    meta: 'Last session · 4 sets',
+                { name: 'Barbell Row',    meta: '4 sets last time',
                   s1: { reps: '8',  rxr: '× 3', lbs: '155', unit: 'lb' },
                   s2: { reps: '6',  rxr: '× 1', lbs: '175', unit: 'lb' } },
             ];
@@ -1049,51 +578,6 @@
                     apply();
                 });
             }
-        })();
-
-        // Floating-pill nav: transparent over the hero at the top, glass
-        // fill + border + shadow fade in once scrolled past the fold (same
-        // behaviour as the main-site Navbar). Primed on load for deep links.
-        (function () {
-            var nav = document.querySelector('nav');
-            if (!nav) return;
-            function onNavScroll() { nav.classList.toggle('scrolled', window.scrollY > 64); }
-            onNavScroll();
-            window.addEventListener('scroll', onNavScroll, { passive: true });
-        })();
-
-        // Hide the "scroll to learn more" hint the moment the user
-        // makes the gesture. It never comes back — it only exists
-        // to nudge first-time visitors below the fold.
-        (function () {
-            var hint = document.getElementById('hero-hint');
-            if (!hint) return;
-            function onScroll() {
-                if (window.scrollY > 32) {
-                    hint.classList.add('hide');
-                    window.removeEventListener('scroll', onScroll);
-                }
-            }
-            window.addEventListener('scroll', onScroll, { passive: true });
-        })();
-
-        // Reveal-on-scroll
-        (function () {
-            if (!('IntersectionObserver' in window)) {
-                document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-                return;
-            }
-            var io = new IntersectionObserver(function(entries){
-                entries.forEach(function(entry){
-                    if (entry.isIntersecting) {
-                        var sibs = Array.from(entry.target.parentElement?.querySelectorAll(':scope > .reveal') || []);
-                        var delay = Math.max(0, sibs.indexOf(entry.target)) * 80;
-                        setTimeout(function(){ entry.target.classList.add('in'); }, delay);
-                        io.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
-            document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
         })();
 
         // Scroll-jank guard — pause the 7s scan loop whenever the

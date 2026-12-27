@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
     <title>RYZN</title>
-    <meta name="description" content="RYZN, tap a tag, see the exercise.">
+    <meta name="description" content="Tap a RYZN Tag to see how to do the exercise.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="theme-color" content="#0c0d10">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#1C1C1E">
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <style>
+        @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url('/fonts/inter.woff2') format('woff2'); }
+        @font-face { font-family: 'Space Grotesk'; font-weight: 300 700; font-display: swap; src: url('/fonts/space-grotesk.woff2') format('woff2'); }
+        /* Same numbers as src/index.css. */
         :root {
-            --bg: hsl(225, 8%, 7%);
-            --fg: hsl(0, 0%, 100%);
-            --muted: hsl(0, 0%, 64%);
-            /* Space-separated HSL so alpha slash-notation works and the
-               theme picker can rewrite it via localStorage. */
-            --primary: 145 72% 50%;
-            --card: hsla(0, 0%, 100%, 0.04);
-            --border: hsla(0, 0%, 100%, 0.08);
+            --bg: #1C1C1E;
+            --fg: #F5F5F7;
+            --muted: hsl(240 4% 69%);
+            --primary: 210 64% 47.6%;
+            --primary-text: 210 88% 70%;
+            --line: hsl(240 2% 25%);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { background: var(--bg); color: var(--fg); overflow-x: clip; }
@@ -32,6 +32,8 @@
         html.gallery-active { height: auto; overflow-y: auto; }
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
         a { color: inherit; text-decoration: none; }
+        :focus-visible { outline: 2px solid hsl(var(--primary-text)); outline-offset: 3px; }
+        h1, h2 { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; letter-spacing: -0.02em; }
 
         /* ── Boot stage — the tag "ignition" while the lookup resolves ── */
         .boot {
@@ -49,23 +51,20 @@
         }
         .boot .track {
             width: 148px; height: 3px; border-radius: 99px; overflow: hidden;
-            background: hsla(0, 0%, 100%, 0.08);
+            background: #3A3A3C;
             animation: bootIn 0.55s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
         .boot .track::after {
             content: ""; display: block; height: 100%; width: 42%;
             border-radius: 99px;
-            background: linear-gradient(90deg, transparent, hsl(var(--primary)), transparent);
+            background: linear-gradient(90deg, transparent, hsl(var(--primary-text)), transparent);
             animation: sweep 1.1s ease-in-out infinite;
         }
         @keyframes sweep {
             0%   { transform: translateX(-110%); }
             100% { transform: translateX(360%); }
         }
-        .boot .hint {
-            font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-            color: var(--muted); opacity: 0; animation: fadeIn 0.5s 0.45s ease both;
-        }
+        .boot .hint { font-size: 15px; color: var(--muted); opacity: 0; animation: fadeIn 0.5s 0.45s ease both; }
         @keyframes fadeIn { to { opacity: 1; } }
 
         /* ── Unpaired fallback ── */
@@ -75,77 +74,57 @@
             gap: 0; padding: 24px; text-align: center;
         }
         body.show-fallback .fallback { display: flex; }
-        .fallback .card {
-            width: 100%; max-width: 380px; padding: 34px 28px;
-            background: var(--card); border: 1px solid var(--border); border-radius: 22px;
-            animation: bootIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-        .fallback .mini-mark { width: 96px; margin: 0 auto 18px; }
+        .fallback .card { width: 100%; max-width: 380px; animation: bootIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .fallback .mini-mark { width: 110px; margin: 0 auto 32px; }
         .fallback .mini-mark svg { width: 100%; height: auto; display: block; }
-        .fallback h1 { font-size: 1.45rem; font-weight: 800; margin-bottom: 10px; }
-        .fallback p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 22px; }
+        .fallback h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.15; margin-bottom: 12px; }
+        .fallback p { color: var(--muted); font-size: 1.0625rem; line-height: 1.55; margin-bottom: 28px; }
         .badge {
             display: inline-flex; align-items: center; gap: 10px;
             background: #fff; color: #000; border-radius: 14px; padding: 10px 20px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
         }
         .badge svg { width: 26px; height: 26px; }
         .badge .txt { display: flex; flex-direction: column; text-align: left; line-height: 1; }
-        .badge .txt small { font-size: 0.62rem; font-weight: 500; color: rgba(0,0,0,0.8); }
+        .badge .txt small { font-size: 0.75rem; }
         .badge .txt strong { font-size: 1.08rem; font-weight: 600; margin-top: 2px; }
-        .fallback .alt { display: block; margin-top: 18px; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
-        .fallback .alt:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+        .fallback .alt { display: block; margin-top: 18px; padding: 6px; font-size: 1rem; color: hsl(var(--primary-text)); text-decoration: underline; text-underline-offset: 4px; }
+        .fallback .badge + .alt { margin-top: 26px; }
+        .fallback .alt + .alt { margin-top: 4px; }
 
         /* ── Equipment gallery ── */
         .gal { display: none; padding: 34px 20px 60px; max-width: 640px; margin: 0 auto; }
         body.gallery-active .gal { display: block; }
         .gal .top-mark { width: 92px; margin-bottom: 26px; }
         .gal .top-mark svg { width: 100%; height: auto; display: block; }
-        .gal .eyebrow-line { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-        .gal .eyebrow-line .dot { width: 7px; height: 7px; border-radius: 50%; background: hsl(var(--primary)); box-shadow: 0 0 10px hsl(var(--primary) / 0.9); }
-        .gal h1 { font-size: clamp(2rem, 8vw, 2.8rem); font-weight: 800; margin: 14px 0 10px; }
-        .gal .tagline { color: var(--muted); font-size: 0.98rem; line-height: 1.5; margin-bottom: 26px; }
-        .gal h2.group { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: hsl(var(--primary)); margin: 26px 0 10px; }
-        /* Muscle-group accordion — big galleries collapse into tappable
-           sections so 45 rows don't wall the visitor. grid-template-rows
-           0fr→1fr is the smooth-height trick (no fixed max-height jank). */
-        .gal .acc { margin-bottom: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
-        .gal .acc-head { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; background: none; border: 0; color: var(--fg); font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        .gal .acc-head .left { display: flex; align-items: center; gap: 10px; }
-        .gal .acc-head .gdot { width: 7px; height: 7px; border-radius: 50%; background: hsl(var(--primary)); box-shadow: 0 0 10px hsl(var(--primary) / 0.9); flex: none; }
-        .gal .acc-head .count { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
-        .gal .acc-head .chev { display: flex; flex: none; opacity: 0.5; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+        .gal h1 { font-size: clamp(2.25rem, 9vw, 3rem); font-weight: 700; line-height: 1.05; margin-bottom: 12px; }
+        .gal .tagline { color: var(--muted); font-size: 1.0625rem; line-height: 1.5; margin-bottom: 22px; }
+        .gal h2.group { font-size: 1.25rem; font-weight: 600; margin: 34px 0 4px; }
+        .gal .count { font-family: 'Inter', sans-serif; font-size: 0.9375rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+        /* Long lists fold into one line per muscle. 0fr to 1fr animates the
+           height without a fixed maximum. */
+        .gal .acc, .gal a.row { border-top: 1px solid var(--line); }
+        .gal .acc:last-of-type { border-bottom: 1px solid var(--line); }
+        .gal .acc-head { display: flex; width: 100%; min-height: 62px; align-items: center; justify-content: space-between; gap: 12px; background: none; border: 0; color: var(--fg); font: 600 1.25rem 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.02em; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .gal .acc-head .left { display: flex; align-items: baseline; gap: 10px; }
+        .gal .acc-head .chev { display: flex; flex: none; color: var(--muted); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
         .gal .acc.open .acc-head .chev { transform: rotate(90deg); }
-        .gal .acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-        .gal .acc.open .acc-body { grid-template-rows: 1fr; }
+        .gal .acc-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s; }
+        .gal .acc.open .acc-body { grid-template-rows: 1fr; visibility: visible; }
         .gal .acc-inner { min-height: 0; overflow: hidden; }
-        .gal .acc-pad { padding: 2px 10px 12px; }
-        .gal .acc-pad a.row { margin-bottom: 6px; background: hsla(0, 0%, 100%, 0.03); }
-        .gal .acc-pad a.row:last-child { margin-bottom: 0; }
-        .gal .acc-pad a.row:hover { background: hsla(0, 0%, 100%, 0.07); }
-        .gal a.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; margin-bottom: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; color: var(--fg); font-weight: 600; font-size: 0.95rem; transition: border-color 0.2s ease, background 0.2s ease; }
-        .gal a.row:hover { border-color: hsl(var(--primary) / 0.5); background: hsla(0, 0%, 100%, 0.07); }
-        .gal a.row svg { flex: none; opacity: 0.45; }
-        .gal .home { display: inline-block; margin-top: 26px; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
-        .gal .home:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+        .gal a.row { display: flex; min-height: 54px; align-items: center; gap: 14px; padding: 7px 0; font-size: 1.0625rem; }
+        .gal a.row:first-of-type { border-top: 0; }
+        .gal a.row img { width: 88px; height: 50px; flex: none; object-fit: contain; }
+        .gal a.row span { flex: 1; }
+        .gal a.row svg { flex: none; color: var(--muted); }
+        .gal a.row:hover span { color: hsl(var(--primary-text)); }
+        .gal .home { display: inline-block; margin-top: 34px; padding: 6px 0; color: hsl(var(--primary-text)); text-decoration: underline; text-underline-offset: 4px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
     </style>
 </head>
 <body>
-    <script>
-        // Theme hydration — apply the accent picked on the main site
-        // before first paint (shared same-origin localStorage).
-        (function () {
-            var THEMES = {
-                emerald: '145 72% 50%', coral: '10 78% 55%', ocean: '210 64% 46%',
-                blush: '340 65% 57%', gold: '45 75% 53%', violet: '270 47% 52%'
-            };
-            try {
-                var v = THEMES[localStorage.getItem('ryzn-theme')];
-                if (v) document.documentElement.style.setProperty('--primary', v);
-            } catch (_) {}
-        })();
-    </script>
-
     <!-- Boot stage: shown instantly on tap, resolves into the exercise -->
     <div class="boot" id="boot" aria-label="Loading">
         <div class="mark">
@@ -178,14 +157,14 @@
             <div class="mini-mark">
                 
             </div>
-            <h1>This tag isn&rsquo;t paired yet</h1>
-            <p>Pair it in the RYZN app, or browse every exercise guide free.</p>
+            <h1>This tag is not set up yet</h1>
+            <p>Set it up in the RYZN app, or look at any exercise guide. They are free.</p>
             <a href="https://apps.apple.com/us/app/ryzn/id6761982333" class="badge">
                 <svg viewBox="0 0 384 512" fill="#000" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
                 <span class="txt"><small>Download on the</small><strong>App Store</strong></span>
             </a>
-            <a href="/exercises" class="alt">Browse the exercise library</a>
-            <a href="/" class="alt">ryznrise.com</a>
+            <a href="/exercises" class="alt">Browse all exercises</a>
+            <a href="/" class="alt">Go to ryznrise.com</a>
         </div>
     </div>
 
@@ -252,7 +231,7 @@
                 if (!items.length) { showFallback(); return; }
                 var chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
                 function rowHtml(x) {
-                    return '<a class="row" href="/exercise/' + encodeURIComponent(x.id) + rowSuffix + '">' + esc(x.name) + chev + '</a>';
+                    return '<a class="row" href="/exercise/' + encodeURIComponent(x.id) + rowSuffix + '">' + (x.slug ? '<img src="/clips/' + x.slug + '-s.webp" alt="" loading="lazy" width="88" height="50">' : '') + '<span>' + esc(x.name) + '</span>' + chev + '</a>';
                 }
                 var sections = [];
                 GROUPS.forEach(function (grp) {
@@ -264,30 +243,29 @@
                 // six-row list behind extra taps would just be friction.
                 var accordion = items.length > 10 && sections.length > 1;
                 var html = '<a href="/" aria-label="RYZN home"><div class="top-mark">' + markSvg + '</div></a>' +
-                    '<span class="eyebrow-line"><span class="dot"></span>Equipment tag</span>' +
                     '<h1>' + esc(title) + '</h1>' +
                     '<p class="tagline">' + (accordion
-                        ? 'What are you working? Pick a muscle group.'
-                        : 'Tap any exercise to see how it’s done, or get RYZN to log it automatically.') + '</p>';
+                        ? 'What do you want to train?'
+                        : 'Pick an exercise to see how it is done.') + '</p>';
                 sections.forEach(function (s) {
                     if (accordion) {
-                        html += '<section class="acc"><button type="button" class="acc-head">' +
-                            '<span class="left"><span class="gdot"></span>' + s.label +
+                        html += '<section class="acc"><button type="button" class="acc-head" aria-expanded="false">' +
+                            '<span class="left">' + s.label +
                             '<span class="count">' + s.rows.length + '</span></span>' +
                             '<span class="chev">' + chev + '</span></button>' +
-                            '<div class="acc-body"><div class="acc-inner"><div class="acc-pad">' +
+                            '<div class="acc-body"><div class="acc-inner"><div>' +
                             s.rows.map(rowHtml).join('') + '</div></div></div></section>';
                     } else {
                         html += '<h2 class="group">' + s.label + '</h2>' + s.rows.map(rowHtml).join('');
                     }
                 });
-                html += '<a href="/" class="home">Back to ryznrise.com</a>';
+                html += '<a href="/" class="home">Go to ryznrise.com</a>';
                 afterHold(function () {
                     var gal = document.getElementById('gal');
                     gal.innerHTML = html;
                     gal.addEventListener('click', function (e) {
                         var head = e.target && e.target.closest ? e.target.closest('.acc-head') : null;
-                        if (head) head.parentNode.classList.toggle('open');
+                        if (head) head.setAttribute('aria-expanded', String(head.parentNode.classList.toggle('open')));
                     });
                     document.getElementById('boot').classList.add('gone');
                     // body class drives .gal visibility; html class unlocks
@@ -333,6 +311,9 @@
 
             var id = new URLSearchParams(location.search).get('id');
             if (!id) { location.replace('/#ryzn-tag'); return; }
+            // Tags carry a UUID. Anything shaped like an exercise id is one: open it
+            // directly (old names included, /exercise/ redirects those).
+            if (goExercise(id)) return;
             fetch(SUPA + '/rest/v1/rpc/get_tag_public', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },

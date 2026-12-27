@@ -12,7 +12,8 @@ import {
   type MusclePath,
 } from "@/components/equipment/EquipmentMuscleMap";
 import EquipmentMuscleMap from "@/components/equipment/EquipmentMuscleMap";
-import { EQUIPMENT, MUSCLE_LABELS } from "@/data/equipment";
+import { APP_EXERCISES } from "@/data/appExercises";
+import { MUSCLE_LABELS } from "@/data/equipment";
 
 /* Internal tool (not linked anywhere): Jack clicks a region on the
    silhouette, tags which muscles it represents in each view, and copies
@@ -97,7 +98,7 @@ const MuscleMapper = () => {
   const [previewSlug, setPreviewSlug] = useState("lat-pulldown");
 
   useEffect(() => {
-    document.title = "Muscle Mapper | RYZN internal";
+    document.title = "Muscle mapper | RYZN";
   }, []);
 
   useEffect(() => {
@@ -140,7 +141,7 @@ const MuscleMapper = () => {
   const mappedCount = (v: View) =>
     VIEW_REGION_KEYS[v].filter((k) => (mapping[v][k] ?? []).length > 0).length;
 
-  const previewItem = EQUIPMENT.find((e) => e.slug === previewSlug) ?? EQUIPMENT[0];
+  const previewItem = APP_EXERCISES.find((e) => e.slug === previewSlug) ?? APP_EXERCISES[0];
 
   return (
     <main className="min-h-screen bg-background pb-20 text-foreground">
@@ -148,8 +149,8 @@ const MuscleMapper = () => {
         <Link to="/" aria-label="RYZN home" className="-m-2 p-2">
           <RyznWordLogo height={28} />
         </Link>
-        <span className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
-          Muscle Mapper · internal
+        <span className="text-sm text-muted-foreground">
+          For staff
         </span>
       </header>
 
@@ -163,16 +164,14 @@ const MuscleMapper = () => {
 
         {/* View toggle + progress */}
         <div className="mt-6 flex flex-wrap items-center gap-4">
-          <div className="glass-card inline-flex rounded-full p-1">
+          <div className="inline-flex rounded-full bg-secondary p-1">
             {(["front", "back"] as View[]).map((v) => (
               <button
                 key={v}
                 onClick={() => switchView(v)}
                 className={`rounded-full px-5 py-2 text-sm font-semibold capitalize transition-colors ${
                   view === v
-                    ? v === "back"
-                      ? "bg-[#45B7D1] text-black"
-                      : "bg-primary text-black"
+                    ? "bg-[#56565B] text-foreground"
                     : "text-muted-foreground"
                 }`}
               >
@@ -181,7 +180,7 @@ const MuscleMapper = () => {
             ))}
           </div>
           <span className="text-sm text-muted-foreground">
-            Front {mappedCount("front")}/{VIEW_REGION_KEYS.front.length} · Back{" "}
+            Front {mappedCount("front")}/{VIEW_REGION_KEYS.front.length}, back{" "}
             {mappedCount("back")}/{VIEW_REGION_KEYS.back.length} regions tagged
           </span>
         </div>
@@ -189,14 +188,11 @@ const MuscleMapper = () => {
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,380px)_1fr]">
           {/* Body */}
           <div
-            className="glass-card rounded-2xl p-4"
-            style={view === "back" ? { borderColor: "rgba(69,183,209,0.35)" } : undefined}
+            className="p-0"
           >
             <div className="mb-2 text-center">
               <span
-                className={`inline-block rounded-full px-4 py-1.5 text-sm font-bold uppercase tracking-[0.08em] ${
-                  view === "back" ? "bg-[#45B7D1] text-black" : "bg-primary text-black"
-                }`}
+                className="text-xl font-semibold"
               >
                 {view === "back" ? "Back view" : "Front view"}
               </span>
@@ -212,12 +208,12 @@ const MuscleMapper = () => {
                     d={m.d}
                     fill={
                       isSelected
-                        ? "rgba(34,197,94,0.85)"
+                        ? "hsl(var(--primary-text))"
                         : isMapped
-                          ? "rgba(34,197,94,0.28)"
+                          ? "hsl(var(--primary) / 0.45)"
                           : "rgba(140,146,164,0.18)"
                     }
-                    stroke={isSelected ? "#22C55E" : "rgba(255,255,255,0.15)"}
+                    stroke={isSelected ? "#FFFFFF" : "rgba(255,255,255,0.15)"}
                     strokeWidth={isSelected ? 1.5 : 0.75}
                     style={{ cursor: "pointer", transition: "fill 0.2s ease" }}
                     onClick={() => setSelected(region)}
@@ -225,19 +221,19 @@ const MuscleMapper = () => {
                 );
               })}
             </svg>
-            <p className="mt-2 text-center text-xs uppercase tracking-widest text-muted-foreground/50">
-              dim green = tagged · bright = selected
+            <p className="mt-2 text-center text-sm text-muted-foreground">
+              Dark blue is tagged, bright blue is selected.
             </p>
           </div>
 
           {/* Assignment panel */}
           <div className="flex flex-col gap-4">
-            <div className="glass-card rounded-2xl p-5">
+            <div className="border-t pt-6">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold">
                   {regionLabel(selected)}{" "}
                   <span className="text-sm font-normal text-muted-foreground">
-                    (both sides · {view})
+                    (both sides, {view})
                   </span>
                 </h2>
                 <button
@@ -259,8 +255,8 @@ const MuscleMapper = () => {
                       onClick={() => toggleMuscle(id)}
                       className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                         active
-                          ? "bg-primary font-semibold text-black"
-                          : "border border-primary/25 text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                          ? "bg-primary font-semibold text-white"
+                          : "bg-secondary text-muted-foreground hover:bg-muted hover:text-foreground"
                       }`}
                     >
                       {label}
@@ -271,8 +267,8 @@ const MuscleMapper = () => {
             </div>
 
             {/* Region summary for the current view */}
-            <div className="glass-card rounded-2xl p-5">
-              <h3 className="text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-primary">
+            <div className="border-t pt-6">
+              <h3 className="text-xl font-semibold">
                 {view} view summary
               </h3>
               <ul className="mt-3 space-y-1.5 text-sm">
@@ -291,7 +287,7 @@ const MuscleMapper = () => {
                       <span className="text-right text-muted-foreground">
                         {muscles.length
                           ? muscles.map((m) => MUSCLE_LABELS[m] ?? m).join(", ")
-                          : "·"}
+                          : "none"}
                       </span>
                     </li>
                   );
@@ -302,17 +298,17 @@ const MuscleMapper = () => {
         </div>
 
         {/* Live preview against a real exercise */}
-        <div className="glass-card mt-6 rounded-2xl p-5">
+        <div className="mt-6 border-t pt-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-primary">
+            <h3 className="text-xl font-semibold">
               Live preview
             </h3>
             <select
               value={previewSlug}
               onChange={(e) => setPreviewSlug(e.target.value)}
-              className="rounded-lg border border-primary/25 bg-background px-3 py-2 text-sm text-foreground"
+              className="rounded-xl bg-secondary px-3 py-2 text-sm text-foreground"
             >
-              {EQUIPMENT.map((e) => (
+              {APP_EXERCISES.map((e) => (
                 <option key={e.slug} value={e.slug}>
                   {e.name}
                 </option>
@@ -327,17 +323,17 @@ const MuscleMapper = () => {
         </div>
 
         {/* Export */}
-        <div className="glass-card mt-6 rounded-2xl p-5">
+        <div className="mt-6 border-t pt-6">
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={copyJson}
-              className="cta-primary rounded-lg bg-primary px-6 py-3 font-semibold text-black"
+              className="rounded-full bg-primary px-6 py-3 font-semibold text-white"
             >
-              {copied ? "Copied ✓" : "Copy JSON for Claude"}
+              {copied ? "Copied" : "Copy JSON for Claude"}
             </button>
             <button
               onClick={resetAll}
-              className="rounded-lg border border-primary/25 px-5 py-3 font-medium text-muted-foreground hover:text-foreground"
+              className="rounded-full bg-secondary px-5 py-3 font-medium text-muted-foreground hover:text-foreground"
             >
               Reset to defaults
             </button>
@@ -349,7 +345,7 @@ const MuscleMapper = () => {
             readOnly
             value={json}
             onFocus={(e) => e.currentTarget.select()}
-            className="mt-4 h-40 w-full rounded-lg border border-primary/15 bg-black/30 p-3 font-mono text-xs text-foreground/80"
+            className="mt-4 h-40 w-full rounded-xl bg-secondary p-3 font-mono text-xs text-foreground/80"
           />
         </div>
       </div>

@@ -3,35 +3,29 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark">
 <title>RYZN Fuel, snap to log</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
+  @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url('/fonts/inter.woff2') format('woff2'); }
   * { box-sizing: border-box; }
-  :root { --accent: 145 72% 50%; }   /* re-tinted from the parent's picked theme */
+  :root { --accent: 210 64% 47.6%; --accent-text: 210 88% 70%; }
   html, body {
     margin: 0; height: 100%; width: 100%;
     background: transparent; overflow: hidden;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
   }
   #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
-  #glow {
-    position: absolute; width: 72%; height: 60%;
-    background: radial-gradient(ellipse 60% 70% at 50% 55%, rgba(48,209,88,0.16) 0%, rgba(69,183,209,0.05) 45%, transparent 70%);
-    filter: blur(48px); pointer-events: none;
-  }
 
   /* phone — scaled to fit the iframe via --s (set in JS) */
   .phone-scale { position: relative; z-index: 2; transform: scale(var(--s, 0.52)); transform-origin: center; }
   .phone {
     position: relative; width: 640px; height: 1300px;
-    border-radius: 96px; padding: 20px; background: #1c1c1e;
+    border-radius: 96px; padding: 20px; background: #000; border: 3px solid #48484C;
     box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6);
   }
   #screen {
     position: relative; width: 100%; height: 100%;
-    border-radius: 78px; overflow: hidden; background: #0a0d12;
+    border-radius: 78px; overflow: hidden; background: #1c1c1e;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
   }
   #island {
@@ -59,7 +53,7 @@
   .fu-card {
     position: absolute; left: 22px; right: 22px; top: 96px;
     padding: 22px 22px 24px; border-radius: 30px;
-    background: rgba(18,20,24,0.82);
+    background: rgba(28,28,30,0.88);
     backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
     border: 0.5px solid rgba(255,255,255,0.12);
     box-shadow: 0 14px 40px rgba(0,0,0,0.5); z-index: 20;
@@ -91,7 +85,7 @@
   }
   .fu-apple {
     width: 46px; height: 46px;
-    background-image: url("/food/apple-scan-strip.png");
+    background-image: url("/food/apple-scan-strip.webp");
     background-repeat: no-repeat; background-size: 100% 9900%; background-position-y: 0%;
     opacity: 0; will-change: transform, filter, opacity;
   }
@@ -100,9 +94,9 @@
     text-shadow: 0 1px 10px rgba(0,0,0,0.8); opacity: 0;
   }
 
-  /* scan brackets — tinted by the selected theme accent */
+  /* scan brackets — in the app blue */
   .fu-frame { position: absolute; left: 46px; right: 46px; top: 340px; bottom: 322px; opacity: 0; will-change: transform, opacity; z-index: 6; }
-  .fu-c { position: absolute; width: 50px; height: 50px; border: 4px solid hsl(var(--accent)); }
+  .fu-c { position: absolute; width: 50px; height: 50px; border: 4px solid hsl(var(--accent-text)); }
   .fu-tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 18px; }
   .fu-tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 18px; }
   .fu-bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 18px; }
@@ -130,7 +124,7 @@
     background: rgba(40,42,46,0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border: 0.5px solid rgba(255,255,255,0.16);
   }
-  .fu-check { background: #30d158; opacity: 0; }
+  .fu-check { background: hsl(var(--accent)); opacity: 0; }
   .fu-cam svg { width: 47px; height: 47px; }
   .fu-check svg { width: 51px; height: 51px; }
 
@@ -138,27 +132,26 @@
   .fu-tabbar {
     position: absolute; left: 70px; right: 70px; bottom: 40px; height: 92px;
     padding: 0 8px; display: flex; align-items: center; justify-content: space-between;
-    background: rgba(14,16,20,0.86); border-radius: 999px;
+    background: rgba(44,44,46,0.9); border-radius: 999px;
     backdrop-filter: blur(26px) saturate(1.3); -webkit-backdrop-filter: blur(26px) saturate(1.3);
     border: 0.5px solid rgba(255,255,255,0.10);
     box-shadow: 0 16px 40px rgba(0,0,0,0.5); z-index: 30;
   }
   .fu-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; flex: 1; color: #85858e; font-size: 12px; font-weight: 600; padding: 10px 0; margin: 0 4px; border-radius: 999px; }
   .fu-tab svg { width: 25px; height: 25px; }
-  .fu-tab.active { color: hsl(var(--accent)); background: hsl(var(--accent) / 0.16); }
+  .fu-tab.active { color: #fff; background: hsl(var(--accent)); }
 </style>
 </head>
 <body>
   <div id="wrap">
-    <div id="glow"></div>
     <div class="phone-scale">
       <div class="phone">
         <div id="screen">
           <div id="island"></div>
 
-          <img class="fu-bg" src="/food/table-empty.jpg" alt="" draggable="false" />
+          <img class="fu-bg" src="/food/table-empty.webp" alt="" draggable="false" />
           <div class="fu-dim"></div>
-          <img class="fu-dish" src="/food/dish-cutout-v2.png" alt="" draggable="false" />
+          <img class="fu-dish" src="/food/dish-cutout-v2.webp" alt="" draggable="false" />
 
           <div id="fuel-ui">
             <div class="fu-frame">
@@ -168,7 +161,7 @@
 
             <div class="fu-scan">
               <div class="fu-apple"></div>
-              <div class="fu-status">Calculating your macros...</div>
+              <div class="fu-status">Working out your macros</div>
             </div>
 
             <div class="fu-card">
@@ -207,33 +200,12 @@
   </div>
 
 <script>
-  // Theme hydration — read the accent the visitor picked in the parent
-  // window (same origin, shared localStorage) and paint the same H S% L%
-  // triplet into --accent so the scan brackets + active Fuel tab re-tint
-  // in lockstep with the rest of the site. Listen for `storage` too so a
-  // fresh pick updates this iframe live without a reload.
-  (function () {
-    var THEMES = {
-      emerald: '145 72% 50%', coral: '10 78% 55%', ocean: '210 64% 46%',
-      blush: '340 65% 57%', gold: '45 75% 53%', violet: '270 47% 52%'
-    };
-    function apply(key) {
-      var v = THEMES[key];
-      if (v) document.documentElement.style.setProperty('--accent', v);
-    }
-    try { apply(localStorage.getItem('ryzn-theme')); } catch (_) {}
-    window.addEventListener('storage', function (e) {
-      if (e.key === 'ryzn-theme') apply(e.newValue);
-    });
-  })();
-
-  // five dishes rotate through: slide in from left → scan for macros → slide out right → next
-  // four meals across a healthy day — totals land around 2,400 cal
+  // Four meals, one after another: slide in, scan, count up, slide out.
   const DISHES = [
-    { img: "/food/dish-cutout-v2.png", cal: 640, p: 56, c: 62, f: 18 }, // chicken grain bowl
-    { img: "/food/steak-plate.png",    cal: 690, p: 54, c: 34, f: 38 }, // steak plate
-    { img: "/food/fruit-bowl.png",     cal: 430, p: 24, c: 60, f: 11 }, // fruit & yogurt bowl
-    { img: "/food/tuna-bowl.png",      cal: 640, p: 48, c: 54, f: 23 }, // seared tuna bowl
+    { img: "/food/dish-cutout-v2.webp", cal: 640, p: 56, c: 62, f: 18 }, // chicken grain bowl
+    { img: "/food/steak-plate.webp",    cal: 690, p: 54, c: 34, f: 38 }, // steak plate
+    { img: "/food/fruit-bowl.webp",     cal: 430, p: 24, c: 60, f: 11 }, // fruit & yogurt bowl
+    { img: "/food/tuna-bowl.webp",      cal: 640, p: 48, c: 54, f: 23 }, // seared tuna bowl
   ];
   // preload so the swap at each cycle boundary never flashes
   DISHES.forEach((d) => { const im = new Image(); im.src = d.img; });
@@ -298,18 +270,18 @@
   // the embed isn't actually visible; shift `start` on resume so the
   // animation continues exactly where it left off.
   let running = true, rafId = 0, pausedAt = 0, ioVisible = true, lastGlowStep = -1;
-  function syncRunning() {
+  let syncRunning = function () {
     const on = ioVisible && !document.hidden;
     if (on === running) return;
     running = on;
     if (!on) { cancelAnimationFrame(rafId); pausedAt = performance.now(); }
     else { start += performance.now() - pausedAt; rafId = requestAnimationFrame(frame); }
-  }
+  };
   if ("IntersectionObserver" in window) {
     new IntersectionObserver((es) => { ioVisible = es[0].isIntersecting; syncRunning(); })
       .observe(document.body);
   }
-  document.addEventListener("visibilitychange", syncRunning);
+  document.addEventListener("visibilitychange", () => syncRunning());
 
   function frame(now) {
     const elapsed = now - start;
@@ -371,7 +343,7 @@
     if (glowStep !== lastGlowStep) {
       lastGlowStep = glowStep;
       fu.apple.style.filter = glowStep > 0.01
-        ? "drop-shadow(0 0 " + (10 * glowStep).toFixed(1) + "px hsl(var(--accent) / 0.95)) drop-shadow(0 0 " + (24 * glowStep).toFixed(1) + "px hsl(var(--accent) / 0.5))"
+        ? "drop-shadow(0 0 " + (10 * glowStep).toFixed(1) + "px hsl(var(--accent-text) / 0.95)) drop-shadow(0 0 " + (24 * glowStep).toFixed(1) + "px hsl(var(--accent-text) / 0.5))"
         : "";
     }
     const stIn = easeOutCubic(win(lp, SC_S + 0.02, SC_S + 0.08));
@@ -386,7 +358,7 @@
       lerp(dish.s.f, dish.e.f, acc)
     );
 
-    // ── capture button: gray camera → green check once scanned ──
+    // ── capture button: gray camera → blue check once scanned ──
     const swapK = easeInOutCubic(win(lp, SC_E, SC_E + 0.06)) * (1 - win(lp, HOLD_E, HOLD_E + 0.04));
     fu.cam.style.opacity = String(1 - swapK);
     fu.check.style.opacity = String(swapK);
@@ -394,7 +366,15 @@
 
     rafId = requestAnimationFrame(frame);
   }
-  rafId = requestAnimationFrame(frame);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // One still picture: the first meal, scanned.
+    start = performance.now() - CYCLE * 0.7;
+    frame(performance.now());
+    cancelAnimationFrame(rafId);
+    syncRunning = function () {};
+  } else {
+    rafId = requestAnimationFrame(frame);
+  }
 </script>
 </body>
 </html>

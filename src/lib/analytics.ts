@@ -11,14 +11,14 @@ import { useLocation } from 'react-router-dom';
  */
 
 const VISITOR_KEY = 'ryzn_vid';
-const DEV = typeof import.meta !== 'undefined' && (import.meta as any).env?.DEV;
+const DEV = import.meta.env.DEV;
 
 function getVisitorId(): string {
   try {
     let id = localStorage.getItem(VISITOR_KEY);
     if (!id) {
       id =
-        (crypto as any)?.randomUUID?.() ??
+        crypto.randomUUID?.() ??
         Math.random().toString(36).slice(2) + Date.now().toString(36);
       localStorage.setItem(VISITOR_KEY, id);
     }
@@ -89,7 +89,6 @@ async function sendTrack(path: string) {
 
   if (DEV) {
     // In dev, just log — no backend required to see it working
-    // eslint-disable-next-line no-console
     console.log('[analytics] (dev)', payload);
     return;
   }

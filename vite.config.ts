@@ -1,27 +1,11 @@
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { componentTagger } from "lovable-tagger";
 
-// ─────────────────────────────────────────────────────────────────────
-// Edge-functions dev plugin
-//
-// In production, files under `api/*.ts` deploy as Vercel functions and
-// answer at `/api/<name>`. Vite's dev server doesn't know about them,
-// so `/api/chat` in localhost falls through to the SPA's HTML and the
-// chat widget chokes on JSON.parse. This plugin bridges that gap: when
-// the dev server sees POST /api/chat, it dynamically imports the same
-// `api/chat.ts` module that ships to prod, adapts the Node request to
-// a Web `Request`, calls the Edge handler, then writes the Web
-// `Response` back to Node. Single source of truth — no duplicated
-// OpenAI call, no drift between dev + prod.
-// ─────────────────────────────────────────────────────────────────────
-// Edge-runtime API routes that the dev shim should adapt. Each entry
-// maps a public path to the file under api/. Node-runtime routes
-// (/api/stats, /api/track — Vercel Node + Upstash Redis types) aren't
-// listed here; they need the real Vercel runtime in dev too.
+// The files in api/ run on Vercel. This lets the local server answer the two
+// that are plain Web handlers. /api/stats, /api/track and /api/tag need the
+// real thing.
 const EDGE_ROUTES: Record<string, string> = {
-  "/api/chat":     "api/chat.ts",
   "/api/feedback": "api/feedback.ts",
   "/api/grammar":  "api/grammar.ts",
 };
@@ -29,8 +13,8 @@ const EDGE_ROUTES: Record<string, string> = {
 const edgeFunctionsDevPlugin = () => ({
   name: "ryzn-edge-functions-dev",
   apply: "serve" as const,
-  configureServer(server: any) {
-    server.middlewares.use(async (req: any, res: any, next: any) => {
+  configureServer(server: ViteDevServer) {
+    server.middlewares.use(async (req, res, next) => {
       const url: string = req.url ?? "";
       const pathname = url.split("?")[0];
       const filePath = EDGE_ROUTES[pathname];
@@ -80,13 +64,8 @@ const edgeFunctionsDevPlugin = () => ({
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
-  // The Edge handler reads `process.env.OPENAI_API_KEY`. Vite loads
-  // `.env.local` into `import.meta.env`, not into `process.env`, so we
-  // copy it across for the dev-shim path.
+  // api/grammar.ts reads process.env; Vite keeps .env.local to itself.
   const env = loadEnv(mode, process.cwd(), "");
-  if (env.OPENAI_API_KEY && !process.env.OPENAI_API_KEY) {
-    process.env.OPENAI_API_KEY = env.OPENAI_API_KEY;
-  }
   if (env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_API_KEY) {
     process.env.ANTHROPIC_API_KEY = env.ANTHROPIC_API_KEY;
   }
@@ -101,7 +80,6 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       react(),
-      mode === "development" && componentTagger(),
       mode === "development" && edgeFunctionsDevPlugin(),
     ].filter(Boolean),
     resolve: {

@@ -1,20 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Mic, Square } from 'lucide-react';
+import Navbar from '@/components/landing/Navbar';
+import Footer from '@/components/landing/Footer';
+import { usePageTitle } from '@/lib/usePageTitle';
 
-// =============================================================================
-// /feedback — RYZN v2 questionnaire
-//
-// 8 questions with conditional logic on Q2 (frequency, shown only when the
-// visitor reports active usage) and Q7 (friction, shown only when they
-// don't). Q8 is open-ended and supports voice input via the Web Speech
-// API — on mic-stop the raw transcript is sent to /api/grammar for an
-// AI cleanup pass before being written back into the textarea.
-//
-// Submit calls /api/feedback (server-side Supabase insert). The admin
-// "View Responses" panel from the prototype is removed — RLS on the
-// `feedback_responses` table blocks anon reads, so responses are read
-// via the Supabase dashboard.
-// =============================================================================
+// Seven short questions and a text box. "How often" shows only to people who use
+// the app, "what made it hard" only to people who do not. The microphone uses
+// the browser's own speech recognition; /api/grammar then fixes punctuation.
+// Answers go to /api/feedback. Keep the option values in step with that file.
 
 type FieldKey =
   | 'using_app' | 'frequency' | 'food_logging' | 'lift_tracking'
@@ -51,7 +45,7 @@ const OPTIONS: Record<Exclude<FieldKey, 'open_feedback'>, Array<{ value: string;
     { value: 'rarely',    label: 'Rarely' },
   ],
   food_logging: [
-    { value: 'yes_consistently', label: 'Yes, consistently' },
+    { value: 'yes_consistently', label: 'Yes, most days' },
     { value: 'yes_sometimes',    label: 'Sometimes' },
     { value: 'tried_stopped',    label: 'I tried but stopped' },
     { value: 'never',            label: 'Never have' },
@@ -63,29 +57,29 @@ const OPTIONS: Record<Exclude<FieldKey, 'open_feedback'>, Array<{ value: string;
     { value: 'never',      label: 'Never have' },
   ],
   favorite_feature: [
-    { value: 'calorie_engine',    label: 'Calorie calculation accuracy' },
-    { value: 'workout_tracking',  label: 'Workout / lift tracking' },
-    { value: 'food_logging',      label: 'Food logging' },
-    { value: 'apple_watch',       label: 'Apple Watch integration' },
-    { value: 'nfc',               label: 'NFC gym tag auto-logging' },
-    { value: 'design',            label: 'Design / how it feels to use' },
-    { value: 'nothing_yet',       label: "Haven't found one yet" },
+    { value: 'calorie_engine',    label: 'Counting calories' },
+    { value: 'workout_tracking',  label: 'Tracking workouts' },
+    { value: 'food_logging',      label: 'Logging food' },
+    { value: 'apple_watch',       label: 'Apple Watch' },
+    { value: 'nfc',               label: 'RYZN Tags on machines' },
+    { value: 'design',            label: 'How it looks and feels' },
+    { value: 'nothing_yet',       label: 'Nothing yet' },
   ],
   would_recommend: [
-    { value: 'definitely', label: 'Definitely, already have' },
+    { value: 'definitely', label: 'Yes, I already have' },
     { value: 'probably',   label: 'Probably' },
-    { value: 'maybe',      label: 'Maybe, depends' },
+    { value: 'maybe',      label: 'Maybe' },
     { value: 'not_yet',    label: 'Not yet' },
     { value: 'no',         label: 'No' },
   ],
   friction: [
-    { value: 'forget',           label: 'I just forget to open it' },
-    { value: 'confusing',        label: 'UI is confusing or unclear' },
-    { value: 'too_much_input',   label: 'Takes too long to log things' },
-    { value: 'missing_features', label: 'Missing features I need' },
+    { value: 'forget',           label: 'I forget to open it' },
+    { value: 'confusing',        label: 'It is confusing' },
+    { value: 'too_much_input',   label: 'Logging takes too long' },
+    { value: 'missing_features', label: 'Something I need is missing' },
     { value: 'bugs',             label: 'Bugs or crashes' },
     { value: 'other_app',        label: 'I use a different app' },
-    { value: 'not_my_priority',  label: "Fitness tracking isn't my priority" },
+    { value: 'not_my_priority',  label: 'Tracking is not important to me' },
   ],
 };
 
@@ -114,6 +108,7 @@ function getSpeechCtor(): null | (new () => SpeechRecLike) {
 }
 
 const Feedback = () => {
+  usePageTitle('Feedback');
   const [form, setForm] = useState<FormState>(EMPTY);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -122,7 +117,7 @@ const Feedback = () => {
   // Voice input state
   const [isRecording, setIsRecording] = useState(false);
   const [micStatus, setMicStatus] = useState<'idle' | 'listening' | 'processing' | 'done' | 'error'>('idle');
-  const [micStatusText, setMicStatusText] = useState('Tap to record');
+  const [micStatusText, setMicStatusText] = useState('Tap to speak');
   const speechCtor = useMemo(() => getSpeechCtor(), []);
   const recognitionRef = useRef<SpeechRecLike | null>(null);
   const sessionStartRef = useRef<string>('');
@@ -156,7 +151,7 @@ const Feedback = () => {
     r.onstart = () => {
       setIsRecording(true);
       setMicStatus('listening');
-      setMicStatusText('Listening...');
+      setMicStatusText('Listening');
       sessionStartRef.current = form.open_feedback.trim();
       finalTranscriptRef.current = '';
     };
@@ -182,10 +177,10 @@ const Feedback = () => {
     r.onerror = (event) => {
       setIsRecording(false);
       setMicStatus('error');
-      if (event.error === 'no-speech') setMicStatusText('No speech detected');
+      if (event.error === 'no-speech') setMicStatusText('We did not hear anything.');
       else if (event.error === 'not-allowed' || event.error === 'service-not-allowed')
-        setMicStatusText('Mic access denied');
-      else setMicStatusText('Error: ' + event.error);
+        setMicStatusText('The microphone is blocked in your browser.');
+      else setMicStatusText('The microphone did not work.');
       scheduleStatusReset();
     };
 
@@ -198,12 +193,12 @@ const Feedback = () => {
       // Nothing new captured? Just reset.
       if (!raw || raw === sessionStartRef.current) {
         setMicStatus('idle');
-        setMicStatusText('Tap to record');
+        setMicStatusText('Tap to speak');
         return;
       }
       // Run grammar cleanup. On failure, keep the raw transcript.
       setMicStatus('processing');
-      setMicStatusText('Cleaning up grammar...');
+      setMicStatusText('Fixing punctuation');
       try {
         const resp = await fetch('/api/grammar', {
           method: 'POST',
@@ -215,13 +210,13 @@ const Feedback = () => {
         if (!data.text) throw new Error('Empty grammar response');
         setForm((prev) => ({ ...prev, open_feedback: data.text! }));
         setMicStatus('done');
-        setMicStatusText('✓ Cleaned up, tap to add more');
+        setMicStatusText('Added. Tap to say more.');
       } catch (err) {
         console.error('[feedback] grammar cleanup failed', err);
         // Keep the user's raw transcript exactly as captured — never
         // wipe content on failure.
         setMicStatus('error');
-        setMicStatusText("Saved as-is (couldn't auto-correct)");
+        setMicStatusText('Added as you said it.');
       }
       scheduleStatusReset();
     };
@@ -239,7 +234,7 @@ const Feedback = () => {
     if (statusTimeoutRef.current) clearTimeout(statusTimeoutRef.current);
     statusTimeoutRef.current = setTimeout(() => {
       setMicStatus('idle');
-      setMicStatusText('Tap to record');
+      setMicStatusText('Tap to speak');
     }, 2500);
   };
 
@@ -263,16 +258,17 @@ const Feedback = () => {
     ];
     for (const k of requiredKeys) {
       if (!form[k]) {
-        setErrorMsg('Please answer all the required questions above.');
+        document.querySelector<HTMLInputElement>(`input[name="${k}"]`)?.focus();
+        setErrorMsg('Please answer every question above. The last box is optional.');
         return;
       }
     }
     if (usesApp && !form.frequency) {
-      setErrorMsg('Please answer the frequency question.');
+      setErrorMsg('Please say how often you open the app.');
       return;
     }
     if (!usesApp && !form.friction) {
-      setErrorMsg('Please tell us what made it hard to use.');
+      setErrorMsg('Please say what made it hard to use.');
       return;
     }
 
@@ -297,528 +293,133 @@ const Feedback = () => {
         throw new Error(err.error ?? 'Save failed');
       }
       setSubmitted(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo(0, 0);
     } catch (err) {
       console.error('[feedback] submit failed', err);
-      setErrorMsg('Something went wrong saving. Please try again.');
+      setErrorMsg('Your answers were not saved. Please try again.');
     } finally {
       setSubmitting(false);
     }
   };
 
   // ── Render ──────────────────────────────────────────────────────
-  return (
-    <div className="feedback-root">
-      <div className="feedback-container">
-        <div className="feedback-header">
-          <Link to="/" className="feedback-logo">RY<span>Z</span>N</Link>
-          <div className="feedback-tag">Feedback · v2</div>
-        </div>
+  const set = (field: FieldKey) => (v: string) => setForm((p) => ({ ...p, [field]: v }));
 
+  return (
+    <>
+      <Navbar />
+      <main id="main" className="mx-auto min-h-[80vh] max-w-2xl px-6 pb-16 pt-28">
         {submitted ? (
-          <div className="feedback-thanks">
-            <div className="feedback-check">✓</div>
-            <h2>Thank you</h2>
-            <p>Every response shapes what comes next. Genuinely appreciated.</p>
-            <Link to="/mobile" className="feedback-thanks-back">← Back to RYZN</Link>
+          <div role="status">
+            <h1 className="h-section">Thank you.</h1>
+            <p className="lede mt-4">Your answers are saved. We read every one.</p>
+            <Link to="/" className="btn btn-blue mt-8">
+              Back to the home page
+            </Link>
           </div>
         ) : (
           <>
-            <h1>Help us make RYZN better</h1>
-            <p className="feedback-subtitle">
-              Two minutes of your time. Your honesty shapes what we build next.
-            </p>
+            <h1 className="h-section">Help us make RYZN better</h1>
+            <p className="lede mt-4">It takes about two minutes. Tell us what is good and what is not.</p>
 
-            <form onSubmit={handleSubmit}>
-              <QuestionCard
-                num="01"
-                kicker="Usage"
-                text="Have you been using the app?"
-                field="using_app"
-                value={form.using_app}
-                onChange={(v) => setForm((p) => ({ ...p, using_app: v }))}
-              />
-
+            <form onSubmit={handleSubmit} noValidate className="mt-10">
+              <Question text="Do you use the app?" field="using_app" value={form.using_app} onChange={set('using_app')} />
               {usesApp && (
-                <QuestionCard
-                  num="02"
-                  kicker="Frequency"
-                  text="How often do you open the app?"
-                  field="frequency"
-                  value={form.frequency}
-                  onChange={(v) => setForm((p) => ({ ...p, frequency: v }))}
-                />
+                <Question text="How often do you open it?" field="frequency" value={form.frequency} onChange={set('frequency')} />
               )}
-
-              <QuestionCard
-                num="03"
-                kicker="Nutrition"
-                text="Have you been logging your food?"
-                field="food_logging"
-                value={form.food_logging}
-                onChange={(v) => setForm((p) => ({ ...p, food_logging: v }))}
-              />
-
-              <QuestionCard
-                num="04"
-                kicker="Training"
-                text="Have you used it to track lifts / workouts?"
-                field="lift_tracking"
-                value={form.lift_tracking}
-                onChange={(v) => setForm((p) => ({ ...p, lift_tracking: v }))}
-              />
-
-              <QuestionCard
-                num="05"
-                kicker="What works"
-                text="Which feature has been most valuable to you?"
-                field="favorite_feature"
-                value={form.favorite_feature}
-                onChange={(v) => setForm((p) => ({ ...p, favorite_feature: v }))}
-              />
-
-              <QuestionCard
-                num="06"
-                kicker="Recommendation"
-                text="Would you recommend RYZN to a friend?"
-                field="would_recommend"
-                value={form.would_recommend}
-                onChange={(v) => setForm((p) => ({ ...p, would_recommend: v }))}
-              />
-
+              <Question text="Do you log your food?" field="food_logging" value={form.food_logging} onChange={set('food_logging')} />
+              <Question text="Do you track your workouts with it?" field="lift_tracking" value={form.lift_tracking} onChange={set('lift_tracking')} />
+              <Question text="What helps you most?" field="favorite_feature" value={form.favorite_feature} onChange={set('favorite_feature')} />
+              <Question text="Would you recommend RYZN to a friend?" field="would_recommend" value={form.would_recommend} onChange={set('would_recommend')} />
               {form.using_app && !usesApp && (
-                <QuestionCard
-                  num="07"
-                  kicker="Friction"
-                  text="What's made it hard to use? (Pick the biggest one)"
-                  field="friction"
-                  value={form.friction}
-                  onChange={(v) => setForm((p) => ({ ...p, friction: v }))}
-                />
+                <Question text="What made it hard to use? Pick the biggest one." field="friction" value={form.friction} onChange={set('friction')} />
               )}
 
-              {/* Q8 — open mic */}
-              <div className="feedback-card">
-                <div className="feedback-qnum">08 · Open mic</div>
-                <div className="feedback-qtext">
-                  Anything else? Bugs, feature requests, raw reactions.
-                </div>
-                <div className="feedback-mic-wrap">
-                  <textarea
-                    name="open_feedback"
-                    value={form.open_feedback}
-                    onChange={(e) => setForm((p) => ({ ...p, open_feedback: e.target.value }))}
-                    placeholder="Type or tap the mic to talk..."
-                  />
-                  {speechCtor ? (
-                    <div className="feedback-mic-row">
-                      <button
-                        type="button"
-                        className={`feedback-mic-btn ${isRecording ? 'recording' : ''}`}
-                        onClick={toggleMic}
-                        aria-label={isRecording ? 'Stop recording' : 'Start voice input'}
-                      >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
-                          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                          <line x1="12" y1="19" x2="12" y2="22"/>
-                        </svg>
-                      </button>
-                      <div className={`feedback-mic-status status-${micStatus}`}>
-                        {(micStatus === 'listening' || micStatus === 'processing') && (
-                          <span className="feedback-mic-dot" />
-                        )}
-                        {micStatusText}
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="feedback-mic-unsupported">
-                      Voice input isn't supported in this browser. Try Safari or Chrome.
-                    </div>
-                  )}
-                </div>
+              <div className="border-t py-8">
+                <label htmlFor="open_feedback" className="font-display text-xl font-semibold">
+                  Anything else?
+                </label>
+                <p id="open-hint" className="mt-1 text-muted-foreground">
+                  A bug, a wish, whatever is on your mind. This one is optional.
+                </p>
+                <textarea
+                  id="open_feedback"
+                  name="open_feedback"
+                  aria-describedby="open-hint"
+                  rows={5}
+                  maxLength={5000}
+                  value={form.open_feedback}
+                  onChange={(e) => set('open_feedback')(e.target.value)}
+                  className="field mt-4 min-h-[140px] resize-y"
+                />
+                {speechCtor && (
+                  <div className="mt-3 flex items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={toggleMic}
+                      disabled={micStatus === 'processing'}
+                      aria-label={isRecording ? 'Stop recording' : 'Speak instead of typing'}
+                      className={`grid h-12 w-12 shrink-0 place-items-center rounded-full transition-colors ${
+                        isRecording ? 'bg-primary text-white' : 'bg-secondary hover:bg-muted'
+                      }`}
+                    >
+                      {isRecording ? <Square size={16} fill="currentColor" aria-hidden /> : <Mic size={20} aria-hidden />}
+                    </button>
+                    <p role="status" className="text-muted-foreground">
+                      {micStatusText}
+                    </p>
+                  </div>
+                )}
               </div>
 
-              <div className="feedback-submit-row">
-                <button type="submit" className="feedback-submit" disabled={submitting}>
-                  {submitting ? 'Submitting...' : 'Submit Feedback'}
+              <div className="border-t pt-8">
+                {errorMsg && (
+                  <p role="alert" className="mb-4 text-[#FF8A84]">
+                    {errorMsg}
+                  </p>
+                )}
+                <button type="submit" className="btn btn-blue" disabled={submitting}>
+                  {submitting ? 'Sending' : 'Send feedback'}
                 </button>
               </div>
-              {errorMsg && <div className="feedback-error">{errorMsg}</div>}
             </form>
           </>
         )}
-      </div>
-
-      <FeedbackStyles />
-    </div>
+      </main>
+      <Footer />
+    </>
   );
 };
 
-// ─── Sub-components ───────────────────────────────────────────────────
-
-interface QuestionCardProps {
-  num: string;
-  kicker: string;
+interface QuestionProps {
   text: string;
   field: Exclude<FieldKey, 'open_feedback'>;
   value: string;
   onChange: (v: string) => void;
 }
 
-const QuestionCard = ({ num, kicker, text, field, value, onChange }: QuestionCardProps) => (
-  <div className="feedback-card">
-    <div className="feedback-qnum">{num} · {kicker}</div>
-    <div className="feedback-qtext">{text}</div>
-    <div className="feedback-options">
-      {OPTIONS[field].map((opt) => (
-        <label key={opt.value} className="feedback-opt">
+const Question = ({ text, field, value, onChange }: QuestionProps) => (
+  <fieldset className="border-t py-8">
+    <legend className="float-left mb-4 w-full font-display text-xl font-semibold">{text}</legend>
+    <div className="clear-both flex flex-wrap gap-2.5">
+      {OPTIONS[field].map((o) => (
+        <label
+          key={o.value}
+          className="flex min-h-[46px] cursor-pointer items-center rounded-full bg-secondary px-5 text-[0.9375rem] font-medium transition-colors hover:bg-muted has-[:checked]:bg-primary has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-white"
+        >
           <input
             type="radio"
             name={field}
-            value={opt.value}
-            checked={value === opt.value}
-            onChange={() => onChange(opt.value)}
+            value={o.value}
+            checked={value === o.value}
+            onChange={() => onChange(o.value)}
+            className="sr-only"
           />
-          <span className="feedback-opt-label">{opt.label}</span>
+          {o.label}
         </label>
       ))}
     </div>
-  </div>
-);
-
-// All styles are local to this page — keeps the prototype's visual
-// fidelity (dark glassmorphic, hsl(var(--primary)) green, Space Grotesk / Inter)
-// without polluting site-wide CSS.
-const FeedbackStyles = () => (
-  <style>{`
-    .feedback-root {
-      background: #0a0a0a;
-      color: #f5f5f5;
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
-    .feedback-root::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 20% 10%, hsl(var(--primary) / 0.08), transparent 40%),
-        radial-gradient(circle at 80% 80%, hsl(var(--primary) / 0.05), transparent 40%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .feedback-container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 60px 24px 100px;
-      position: relative;
-      z-index: 1;
-    }
-    .feedback-header {
-      text-align: center;
-      margin-bottom: 48px;
-    }
-    .feedback-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 28px;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-      color: #f5f5f5;
-      text-decoration: none;
-      display: inline-block;
-    }
-    .feedback-logo span { color: hsl(var(--primary)); }
-    .feedback-tag {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: #666;
-      font-weight: 500;
-      margin-top: 8px;
-    }
-    .feedback-container h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin: 32px 0 12px;
-      text-align: center;
-    }
-    .feedback-subtitle {
-      text-align: center;
-      color: #a0a0a0;
-      font-size: 16px;
-      margin: 0 auto 48px;
-      max-width: 480px;
-    }
-    .feedback-card {
-      background: rgba(255,255,255,0.03);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid hsl(var(--primary) / 0.12);
-      border-radius: 16px;
-      padding: 28px;
-      margin-bottom: 20px;
-      opacity: 0;
-      transform: translateY(16px);
-      animation: feedbackFadeUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards;
-    }
-    .feedback-card:nth-of-type(1) { animation-delay: 0.05s; }
-    .feedback-card:nth-of-type(2) { animation-delay: 0.13s; }
-    .feedback-card:nth-of-type(3) { animation-delay: 0.21s; }
-    .feedback-card:nth-of-type(4) { animation-delay: 0.29s; }
-    .feedback-card:nth-of-type(5) { animation-delay: 0.37s; }
-    .feedback-card:nth-of-type(6) { animation-delay: 0.45s; }
-    .feedback-card:nth-of-type(7) { animation-delay: 0.53s; }
-    .feedback-card:nth-of-type(8) { animation-delay: 0.61s; }
-    @keyframes feedbackFadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .feedback-qnum {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      color: hsl(var(--primary));
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .feedback-qtext {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.3;
-      margin-bottom: 20px;
-      letter-spacing: -0.01em;
-    }
-    .feedback-options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .feedback-opt {
-      display: block;
-      position: relative;
-      cursor: pointer;
-    }
-    .feedback-opt input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .feedback-opt-label {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 18px;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px;
-      font-size: 15px;
-      color: #f5f5f5;
-      transition: all 0.2s ease;
-    }
-    .feedback-opt-label::before {
-      content: '';
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1.5px solid #666;
-      flex-shrink: 0;
-      transition: all 0.2s ease;
-    }
-    .feedback-opt:hover .feedback-opt-label {
-      background: rgba(255,255,255,0.06);
-      border-color: hsl(var(--primary) / 0.12);
-    }
-    .feedback-opt input:checked ~ .feedback-opt-label {
-      background: hsl(var(--primary) / 0.08);
-      border-color: hsl(var(--primary) / 0.25);
-    }
-    .feedback-opt input:checked ~ .feedback-opt-label::before {
-      border-color: hsl(var(--primary));
-      background: hsl(var(--primary));
-      box-shadow: inset 0 0 0 3px #0a0a0a;
-    }
-    .feedback-card textarea {
-      width: 100%;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px;
-      padding: 14px 16px;
-      color: #f5f5f5;
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      resize: vertical;
-      min-height: 100px;
-      transition: all 0.2s ease;
-    }
-    .feedback-card textarea:focus {
-      outline: none;
-      border-color: hsl(var(--primary) / 0.25);
-      background: hsl(var(--primary) / 0.04);
-    }
-    .feedback-card textarea::placeholder { color: #666; }
-
-    .feedback-mic-wrap { position: relative; }
-    .feedback-mic-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .feedback-mic-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: hsl(var(--primary) / 0.08);
-      border: 1px solid hsl(var(--primary) / 0.25);
-      color: hsl(var(--primary));
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
-      flex-shrink: 0;
-      position: relative;
-    }
-    .feedback-mic-btn:hover {
-      background: hsl(var(--primary) / 0.15);
-      transform: scale(1.05);
-    }
-    .feedback-mic-btn:active { transform: scale(0.95); }
-    .feedback-mic-btn svg { width: 18px; height: 18px; }
-    .feedback-mic-btn.recording {
-      background: hsl(var(--primary));
-      color: #000;
-      border-color: hsl(var(--primary));
-    }
-    .feedback-mic-btn.recording::before {
-      content: '';
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      border: 2px solid hsl(var(--primary));
-      opacity: 0.5;
-      animation: feedbackPulseRing 1.4s ease-out infinite;
-    }
-    @keyframes feedbackPulseRing {
-      0%   { transform: scale(0.85); opacity: 0.6; }
-      100% { transform: scale(1.3);  opacity: 0; }
-    }
-    .feedback-mic-status {
-      font-size: 13px;
-      color: #a0a0a0;
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: 0.02em;
-    }
-    .feedback-mic-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: hsl(var(--primary));
-      margin-right: 6px;
-      vertical-align: middle;
-      animation: feedbackDotBlink 1s ease-in-out infinite;
-    }
-    .status-processing .feedback-mic-dot {
-      background: #a0a0a0;
-      animation: feedbackDotSpin 0.8s linear infinite;
-    }
-    @keyframes feedbackDotBlink {
-      0%, 100% { opacity: 1; }
-      50%      { opacity: 0.3; }
-    }
-    @keyframes feedbackDotSpin {
-      0%   { transform: scale(0.5); opacity: 0.4; }
-      50%  { transform: scale(1);   opacity: 1; }
-      100% { transform: scale(0.5); opacity: 0.4; }
-    }
-    .feedback-mic-unsupported {
-      font-size: 12px;
-      color: #666;
-      margin-top: 8px;
-      font-style: italic;
-    }
-    .feedback-submit-row {
-      margin-top: 32px;
-      display: flex;
-      justify-content: center;
-    }
-    .feedback-submit {
-      background: hsl(var(--primary));
-      color: #000;
-      border: none;
-      padding: 16px 40px;
-      border-radius: 12px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
-      box-shadow: 0 4px 20px hsl(var(--primary) / 0.12);
-    }
-    .feedback-submit:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px hsl(var(--primary) / 0.4);
-    }
-    .feedback-submit:active:not(:disabled) { transform: scale(0.97); }
-    .feedback-submit:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-    .feedback-error {
-      color: #ef4444;
-      font-size: 13px;
-      margin-top: 16px;
-      text-align: center;
-    }
-    .feedback-thanks {
-      text-align: center;
-      padding: 60px 20px;
-      animation: feedbackFadeUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards;
-      opacity: 0;
-    }
-    .feedback-check {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: hsl(var(--primary) / 0.12);
-      border: 1.5px solid hsl(var(--primary));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 24px;
-      color: hsl(var(--primary));
-      font-size: 28px;
-    }
-    .feedback-thanks h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-    .feedback-thanks p { color: #a0a0a0; }
-    .feedback-thanks-back {
-      display: inline-block;
-      margin-top: 24px;
-      color: hsl(var(--primary));
-      text-decoration: none;
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 600;
-    }
-    .feedback-thanks-back:hover { text-decoration: underline; }
-  `}</style>
+  </fieldset>
 );
 
 export default Feedback;

@@ -1,10 +1,7 @@
 import type { EquipmentMuscle } from "@/data/equipment";
 
-/* Muscle silhouette for equipment tag pages. Same MUSCLE_PATHS as the
-   landing MuscleMapSection / PhoneMockup (copied, not imported — importing
-   a landing component would drag the marketing chunk onto tag routes).
-   Front + back views use the app's convention: the back view reuses the
-   front silhouette with posterior muscles remapped onto its regions. */
+/* The flat body, front and back, the same drawing the app uses. Also the source
+   for the phone on the home page and for /muscle-mapper. */
 
 export const MUSCLE_PATHS = [
   { id: "m_delt_right", d: "m372.48596 203.93178c-3.5957947 -0.6938019 -5.6671143 -4.3372803 -5.968506 -10.40683c-0.3013916 -6.0695496 1.444458 -18.554245 4.160095 -26.010498c2.7156677 -7.456253 5.891083 -14.912079 12.133881 -18.727036c6.2427673 -3.8149567 18.546783 -4.509186 25.322815 -4.162735c6.7760315 0.34646606 14.639557 3.8136597 15.3333435 6.2414703c0.6937866 2.427826 -7.355652 5.2038574 -11.170593 8.32547c-3.814972 3.1215973 -8.552063 6.4160004 -11.719177 10.40419c-3.1670837 3.9881897 -5.202545 8.842957 -7.2834473 13.524933c-2.0809326 4.6819763 -1.7340393 11.098434 -5.202118 14.56694c-3.468048 3.4685059 -12.010498 6.9378815 -15.606293 6.244095z" },
@@ -112,21 +109,11 @@ export const DEFAULT_MAPPING: MuscleMapping = {
 export type MusclePath = { id: string; d: string; region?: string };
 export const pathRegion = (p: MusclePath) => p.region ?? regionOf(p.id);
 
-const COLOR_NONE = "#454B59"; /* pre-blended: opaque so glass never bleeds through */
-
-/* Default accent tracks the live theme variable so maps retint the moment
-   the visitor picks a new site color — no re-render plumbing needed. */
-export const DEFAULT_ACCENT = "hsl(var(--primary))";
-
-const blendOnDark = (hex: string, alpha: number) => {
-  // Pre-blend accent onto the dark panel base so fills stay fully opaque.
-  const base = [42, 46, 56];
-  const n = parseInt(hex.slice(1), 16);
-  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c, i) =>
-    Math.round(c * alpha + base[i] * (1 - alpha)),
-  );
-  return `rgb(${ch[0]},${ch[1]},${ch[2]})`;
-};
+/* Resting muscles in the app's control grey; trained ones in the blue. The
+   second tone is mixed into the grey so fills stay solid. */
+export const COLOR_NONE = "#45454A";
+const PRIMARY = "hsl(var(--primary-text))";
+const SECONDARY = "color-mix(in srgb, hsl(var(--primary)) 62%, #45454A)";
 
 const pathRole = (
   regions: ViewMapping,
@@ -150,8 +137,7 @@ const Silhouette = ({
   focus,
   label,
   viewBox,
-  primary,
-  secondary,
+  size,
 }: {
   paths: MusclePath[];
   regions: ViewMapping;
@@ -159,63 +145,57 @@ const Silhouette = ({
   focus: string | null;
   label: string;
   viewBox: string;
-  primary: string;
-  secondary: string;
+  size: string;
 }) => (
-  <div className="flex flex-col items-center">
-    <svg viewBox={viewBox} className="h-auto w-full max-w-[150px] sm:max-w-[180px]">
+  <figure className="flex w-full flex-col items-center">
+    <svg viewBox={viewBox} aria-hidden className={`h-auto w-full ${size}`}>
       {paths.map((m) => {
         const role = focus
           ? (regions[pathRegion(m)] ?? []).includes(focus)
             ? "primary"
             : "none"
           : pathRole(regions, m, roles);
-        const fill = role === "primary" ? primary : role === "secondary" ? secondary : COLOR_NONE;
         return (
           <path
             key={m.id}
             d={m.d}
-            fill={fill}
-            stroke="rgba(255,255,255,0.2)"
-            strokeWidth="0.75"
             style={{
-              /* filter tweens from none too, so the glow fades with the fill */
-              transition: "fill 0.6s ease, filter 0.6s ease",
-              filter: role === "primary" ? `drop-shadow(0 0 6px ${primary})` : "none",
+              fill: role === "primary" ? PRIMARY : role === "secondary" ? SECONDARY : COLOR_NONE,
+              transition: "fill 0.4s ease",
             }}
           />
         );
       })}
     </svg>
-    <p className="mt-1 text-[10px] uppercase tracking-widest text-muted-foreground/40">{label}</p>
-  </div>
+    <figcaption className="mt-2 text-sm text-muted-foreground">{label}</figcaption>
+  </figure>
+);
+
+const Key = ({ color, children }: { color: string; children: React.ReactNode }) => (
+  <span className="flex items-center gap-2">
+    <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />
+    {children}
+  </span>
 );
 
 const EquipmentMuscleMap = ({
   muscles,
   mapping = DEFAULT_MAPPING,
-  accent = DEFAULT_ACCENT,
   focus = null,
   focusLabel,
+  size = "max-w-[180px]",
 }: {
   muscles: EquipmentMuscle[];
   mapping?: MuscleMapping;
-  /** Highlight color (hex) — the library's color picker retints the map. */
-  accent?: string;
-  /** Light only this muscle (e.g. a tapped chip); the legend becomes a caption. */
+  /** Light only this muscle (a tapped name); the key becomes a caption. */
   focus?: string | null;
   focusLabel?: string;
+  /** Width limit of each body. */
+  size?: string;
 }) => {
   const roles = new Map(muscles.map((m) => [m.muscle, m.role]));
-  const primary = accent;
-  /* Secondary stays opaque either way: hex accents pre-blend in JS; the
-     var()-based default blends in CSS so it can follow theme changes live. */
-  const secondary = accent.startsWith("#")
-    ? blendOnDark(accent, 0.38)
-    : `color-mix(in srgb, ${accent} 38%, rgb(42, 46, 56))`;
-  /* Some muscles (adductors, hip flexors) have no drawn region yet: focusing
-     one still dims the map (the lit chip should match what's lit) and the
-     caption says it isn't drawn. */
+  /* Some muscles (adductors, hip flexors) have no shape on the drawing yet:
+     say so instead of showing an unlit body without a reason. */
   const drawn =
     focus !== null &&
     [mapping.front, mapping.back].some((view) =>
@@ -223,7 +203,7 @@ const EquipmentMuscleMap = ({
     );
   return (
     <div>
-      <div className="flex items-start justify-center gap-6 sm:gap-10">
+      <div className="flex items-start justify-center gap-4 sm:gap-8">
         <Silhouette
           paths={MUSCLE_PATHS}
           regions={mapping.front}
@@ -231,8 +211,7 @@ const EquipmentMuscleMap = ({
           focus={focus}
           label="Front"
           viewBox={FRONT_VIEWBOX}
-          primary={primary}
-          secondary={secondary}
+          size={size}
         />
         <Silhouette
           paths={BACK_PATHS}
@@ -241,37 +220,25 @@ const EquipmentMuscleMap = ({
           focus={focus}
           label="Back"
           viewBox={BACK_VIEWBOX}
-          primary={primary}
-          secondary={secondary}
+          size={size}
         />
       </div>
-      <div className="mt-3 flex items-center justify-center gap-5 text-xs text-muted-foreground">
+      <div
+        aria-live="polite"
+        className="mt-4 flex min-h-6 items-center justify-center gap-6 text-sm text-muted-foreground"
+      >
         {focus ? (
           drawn ? (
-            <span className="flex items-center gap-1.5">
-              <span
-                className="h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: primary, boxShadow: `0 0 6px ${primary}` }}
-              />
-              <span className="font-medium text-foreground">{focusLabel ?? focus}</span>
-              <span>· tap again for all</span>
-            </span>
+            <Key color={PRIMARY}>
+              <span className="text-foreground">{focusLabel ?? focus}</span>
+            </Key>
           ) : (
-            <span>{focusLabel ?? focus}: not on the map yet</span>
+            <span>{focusLabel ?? focus} can't be shown on this drawing</span>
           )
         ) : (
           <>
-            <span className="flex items-center gap-1.5">
-              <span
-                className="h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: primary, boxShadow: `0 0 6px ${primary}` }}
-              />
-              Primary
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: secondary }} />
-              Secondary
-            </span>
+            <Key color={PRIMARY}>Main muscles</Key>
+            <Key color={SECONDARY}>Helping muscles</Key>
           </>
         )}
       </div>

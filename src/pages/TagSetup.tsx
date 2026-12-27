@@ -1,47 +1,31 @@
-import { useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import RyznWordLogo from "@/components/RyznWordLogo";
+import { Link, useSearchParams } from 'react-router-dom';
+import Navbar from '@/components/landing/Navbar';
+import { usePageTitle } from '@/lib/usePageTitle';
 
-// Landing spot for a tapped tag that hasn't been assigned yet.
-
+/** Where a tapped tag lands when nobody has set it up. */
 const TagSetup = () => {
+  usePageTitle('Tag not set up');
   const [search] = useSearchParams();
-  const code = search.get("code");
-
-  useEffect(() => {
-    document.title = "Tag setup | RYZN";
-  }, []);
-
+  const code = search.get('code');
   return (
-    <main className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="mx-auto flex w-full max-w-xl items-center justify-between px-6 pt-6">
-        <Link to="/" aria-label="RYZN home" className="-m-2 p-2">
-          <RyznWordLogo height={28} />
+    <>
+      <Navbar />
+      <main id="main" className="mx-auto flex min-h-[90vh] max-w-[1200px] flex-col items-start justify-center px-6">
+        <h1 className="h-section">This tag is not set up yet.</h1>
+        <p className="lede mt-4">You can still look up any exercise.</p>
+        <Link to="/exercises" className="btn btn-blue mt-8">
+          Browse all exercises
         </Link>
-      </header>
-      <div className="flex flex-1 items-center justify-center px-6 pb-16">
-        <div className="glass-card w-full max-w-md rounded-2xl p-8 text-center equipment-reveal">
-          <h1 className="text-2xl font-bold">This tag isn&apos;t set up yet</h1>
-          <p className="mt-3 text-muted-foreground">
-            It&apos;ll be live soon. In the meantime, every exercise guide is a tap away.
+        {code && (
+          <p className="mt-10 text-[0.9375rem] text-muted-foreground">
+            Work here?{' '}
+            <Link to={`/tag-admin?code=${encodeURIComponent(code)}`} className="text-link">
+              Set up tag {code}
+            </Link>
           </p>
-          <Link
-            to="/exercises"
-            className="cta-primary mt-6 inline-block rounded-lg bg-primary px-6 py-3 font-semibold text-black"
-          >
-            Browse the exercise library
-          </Link>
-          {code && (
-            <p className="mt-8 text-xs text-muted-foreground/60">
-              Staff?{" "}
-              <Link to={`/tag-admin?code=${code}`} className="underline underline-offset-2">
-                Set up tag {code}
-              </Link>
-            </p>
-          )}
-        </div>
-      </div>
-    </main>
+        )}
+      </main>
+    </>
   );
 };
 

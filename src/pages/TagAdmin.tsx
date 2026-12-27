@@ -26,7 +26,7 @@ const BASE_STORAGE = "ryzn-tag-base-url";
 const DESTINATIONS = [
   ...EQUIPMENT.map((eq) => ({
     value: `/equipment/${eq.slug}`,
-    label: `${eq.name}${eq.exercises?.length ? ` (station · ${eq.exercises.length} exercises)` : " (machine)"}`,
+    label: `${eq.name} (machine)`,
   })),
   ...APP_EXERCISES.map((ex) => ({
     value: `/exercise/${ex.slug}`,
@@ -132,8 +132,8 @@ const TagAdmin = () => {
         <Link to="/" aria-label="RYZN home" className="-m-2 p-2">
           <RyznWordLogo height={28} />
         </Link>
-        <span className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
-          Tag Admin · internal
+        <span className="text-sm text-muted-foreground">
+          For staff
         </span>
       </header>
 
@@ -147,42 +147,42 @@ const TagAdmin = () => {
         {/* Key + base URL */}
         <div className="mt-6 flex flex-wrap items-end gap-3">
           <label className="block">
-            <span className="text-xs uppercase tracking-[0.08em] text-muted-foreground">Admin key</span>
+            <span className="text-sm text-muted-foreground">Admin key</span>
             <input
               type="password"
               value={key}
               onChange={(e) => setKey(e.target.value)}
-              className="mt-1 block rounded-lg border border-primary/20 bg-black/20 px-3 py-2 text-sm"
+              className="mt-1 block rounded-xl bg-secondary px-3 py-2 text-sm"
             />
           </label>
           <label className="block flex-1 min-w-[260px]">
-            <span className="text-xs uppercase tracking-[0.08em] text-muted-foreground">
-              Tag base URL (⚠ confirm before writing tags)
+            <span className="text-sm text-muted-foreground">
+              Tag base URL (check before writing tags)
             </span>
             <input
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
-              className="mt-1 block w-full rounded-lg border border-primary/20 bg-black/20 px-3 py-2 font-mono text-sm"
+              className="mt-1 block w-full rounded-xl bg-secondary px-3 py-2 font-mono text-sm"
             />
           </label>
           <button
             onClick={load}
-            className="rounded-lg border border-primary/25 px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+            className="rounded-lg bg-secondary px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
           >
             Refresh
           </button>
         </div>
-        {error && <p className="mt-3 text-sm text-[#FF6B6B]">{error}</p>}
+        {error && <p className="mt-3 text-sm text-[#FF8A84]">{error}</p>}
         {stats && (
           <p className="mt-3 text-sm text-muted-foreground">
-            {stats.total} tags · {stats.installed} installed · {stats.taps} total taps
+            {stats.total} tags, {stats.installed} installed, {stats.taps} taps
           </p>
         )}
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="mt-6 grid gap-10 md:grid-cols-2">
           {/* Mint */}
-          <div className="glass-card rounded-2xl p-5">
-            <h2 className="text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-primary">
+          <div className="border-t pt-6">
+            <h2 className="text-xl font-semibold">
               Mint codes
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -191,16 +191,17 @@ const TagAdmin = () => {
             <div className="mt-3 flex items-center gap-3">
               <input
                 type="number"
+                aria-label="How many codes"
                 min={1}
                 max={500}
                 value={mintCount}
                 onChange={(e) => setMintCount(Number(e.target.value))}
-                className="w-24 rounded-lg border border-primary/20 bg-black/20 px-3 py-2 text-sm"
+                className="w-24 rounded-xl bg-secondary px-3 py-2 text-sm"
               />
               <button
                 onClick={mint}
                 disabled={busy || !key}
-                className="cta-primary rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-black disabled:opacity-40"
+                className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
               >
                 {busy ? "Working…" : "Mint + download CSV"}
               </button>
@@ -208,8 +209,8 @@ const TagAdmin = () => {
           </div>
 
           {/* Assign */}
-          <div className="glass-card rounded-2xl p-5">
-            <h2 className="text-[0.8125rem] font-medium uppercase tracking-[0.08em] text-primary">
+          <div className="border-t pt-6">
+            <h2 className="text-xl font-semibold">
               Assign a tag
             </h2>
             <div className="mt-3 grid gap-2">
@@ -217,12 +218,14 @@ const TagAdmin = () => {
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="Code (e.g. 7KQ2MD)"
-                className="rounded-lg border border-primary/20 bg-black/20 px-3 py-2 font-mono text-sm uppercase"
+                aria-label="Code"
+                className="rounded-xl bg-secondary px-3 py-2 font-mono text-sm uppercase"
               />
               <select
+                aria-label="Opens"
                 value={dest}
                 onChange={(e) => setDest(e.target.value)}
-                className="rounded-lg border border-primary/20 bg-background px-3 py-2 text-sm"
+                className="rounded-xl bg-secondary px-3 py-2 text-sm"
               >
                 {DESTINATIONS.map((d) => (
                   <option key={d.value} value={d.value}>
@@ -235,19 +238,21 @@ const TagAdmin = () => {
                   value={gym}
                   onChange={(e) => setGym(e.target.value)}
                   placeholder="Gym slug"
-                  className="flex-1 rounded-lg border border-primary/20 bg-black/20 px-3 py-2 text-sm"
+                  aria-label="Gym"
+                  className="flex-1 rounded-xl bg-secondary px-3 py-2 text-sm"
                 />
                 <input
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Location note"
-                  className="flex-1 rounded-lg border border-primary/20 bg-black/20 px-3 py-2 text-sm"
+                  aria-label="Where it is"
+                  className="flex-1 rounded-xl bg-secondary px-3 py-2 text-sm"
                 />
               </div>
               <button
                 onClick={assign}
                 disabled={busy || !key || !code.trim()}
-                className="cta-primary rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-black disabled:opacity-40"
+                className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
               >
                 Assign, live on next tap
               </button>
@@ -257,10 +262,10 @@ const TagAdmin = () => {
 
         {/* Table */}
         {tags && tags.length > 0 && (
-          <div className="glass-card mt-6 overflow-x-auto rounded-2xl p-5">
+          <div className="mt-10 overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
-                <tr className="text-xs uppercase tracking-[0.08em] text-muted-foreground">
+                <tr className="text-sm text-muted-foreground">
                   <th className="pb-2 pr-4">Code</th>
                   <th className="pb-2 pr-4">Status</th>
                   <th className="pb-2 pr-4">Destination</th>
@@ -272,7 +277,7 @@ const TagAdmin = () => {
               </thead>
               <tbody>
                 {tags.map((t) => (
-                  <tr key={t.code} className="border-t border-white/5">
+                  <tr key={t.code} className="border-t border-border">
                     <td className="py-2 pr-4 font-mono">{t.code}</td>
                     <td className="py-2 pr-4">
                       <span
@@ -280,16 +285,16 @@ const TagAdmin = () => {
                           t.status === "installed"
                             ? "text-primary"
                             : t.status === "retired"
-                              ? "text-[#FF6B6B]"
+                              ? "text-[#FF8A84]"
                               : "text-muted-foreground"
                         }
                       >
                         {t.status}
                       </span>
                     </td>
-                    <td className="py-2 pr-4">{t.label || t.dest || "·"}</td>
-                    <td className="py-2 pr-4">{t.gym || "·"}</td>
-                    <td className="py-2 pr-4">{t.note || "·"}</td>
+                    <td className="py-2 pr-4">{t.label || t.dest || "none"}</td>
+                    <td className="py-2 pr-4">{t.gym || "none"}</td>
+                    <td className="py-2 pr-4">{t.note || "none"}</td>
                     <td className="py-2 pr-4 text-right font-mono">{t.taps ?? 0}</td>
                     <td className="py-2 text-right">
                       <button
@@ -306,7 +311,7 @@ const TagAdmin = () => {
                       {t.status !== "retired" && (
                         <button
                           onClick={() => post({ action: "retire", code: t.code })}
-                          className="ml-3 text-xs text-[#FF6B6B]/80 underline-offset-2 hover:underline"
+                          className="ml-3 text-xs text-[#FF8A84]/80 underline-offset-2 hover:underline"
                         >
                           retire
                         </button>

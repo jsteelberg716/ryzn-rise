@@ -1,5 +1,5 @@
 const RyznWordLogo = ({ className = '', height = 32 }: { className?: string; height?: number }) => {
-  // Combined Word_White + Word_Color (green accent on the "Z" dot)
+  // Combined Word_White + Word_Color (the blue corner)
   // Both SVGs share the same viewBox 0 0 960 720, so we merge paths
   const aspectRatio = 960 / 720;
   const w = height * aspectRatio;
@@ -29,7 +29,7 @@ const RyznWordLogo = ({ className = '', height = 32 }: { className?: string; hei
       <path fill="#ffffff" d="m830.4105 359.06445l31.40155 -31.40158l-0.12597656 62.677185z" />
       <path fill="#ffffff" d="m351.74777 340.42752l-48.408264 -47.723877l21.455841 -21.17862l48.408264 47.723877z" />
       <path fill="#ffffff" d="m303.16803 292.83896l43.83972 0.5463867l-44.418335 -43.619125z" />
-      {/* Green accent — dot on Z */}
+      {/* The blue corner */}
       <path fill="hsl(var(--primary))" d="m145.47598 418.69028l-39.352623 -38.78952l0 -39.32071l79.24409 78.11023z" />
     </svg>
   );

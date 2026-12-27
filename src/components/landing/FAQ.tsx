@@ -1,88 +1,78 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { fadeUpVariant, staggerContainer } from '@/lib/animations';
+import { Plus } from 'lucide-react';
+import { EXERCISE_COUNT, MIN_IOS, PRICES } from '@/lib/site';
+import { NEW_APP_OUT } from '@/lib/release';
 
-const faqs = [
-  { q: "What's included with RYZN?", a: "Everything. Full access to the AI progression engine, muscle map, all workout programs, challenges, badges, shareable cards, recipes, articles, and all customization options. One plan, no tiers, no upsells." },
-  { q: "What are RYZN Tags?", a: "Tiny NFC stickers you place on any machine, rack, or bench. Tap your phone to one and RYZN opens straight to that exercise with sets and target weight loaded. No searching, no menus, no typing. Tap, lift, repeat." },
-  { q: "How does RYZN track calories burned without a heart-rate strap?", a: "The patent-pending engine measures the actual mechanical work you do: weight moved through real range of motion, every set and rep. Most apps guess from heart rate. RYZN is built for lifting, so strength work finally counts accurately." },
-  { q: "Can I really log a meal from a single photo?", a: "Yes. Point your camera at your plate and RYZN's AI identifies the food and estimates calories and macros in seconds. You can fine-tune anything, and voice or text logging is there when a photo isn't practical." },
-  { q: "What is the muscle map?", a: "A real-time anatomical heatmap that lights up the exact muscles each exercise trains, based on activation data for 150+ movements. See where your volume lands and which muscles you've been skipping, every session." },
-  { q: "Does RYZN work with Apple Health?", a: "Yes. RYZN syncs workouts to and from Apple Health, including calories burned, workout duration, and exercise records. Enable it in Settings." },
-  { q: "Can I import my workouts from another app?", a: "Direct imports aren't available at launch, but you can rebuild your routines quickly using our exercise library. We're working on import support for major apps." },
-  { q: "How does the progression engine decide what weight to suggest?", a: "It analyzes your last 6 sessions on each exercise, detects plateaus (reps dropping at the same weight), calculates your natural ceiling based on bodyweight and muscle group, and adjusts increments as you approach it. It also auto-accepts a new baseline if you consistently drop weight." },
-  { q: "Is this available on Android?", a: "RYZN is a native iOS app built in SwiftUI and uses Apple-only integrations (HealthKit, iCloud, StoreKit). An Android version is not planned at this time." },
-  { q: "What workout splits are included?", a: "Push/Pull/Legs (PPL), Upper/Lower, Arnold Split, Bro Split, and Full Body. Each has a full exercise list, day structure, and animated preview. You can also build completely custom splits from scratch." },
-  { q: "How do the shareable workout cards work?", a: "After you finish any workout, RYZN automatically generates a branded summary card with your stats, PRs, and a muscle heatmap. You get multiple style options and can share directly to Instagram Stories, TikTok, iMessage, or anywhere via the iOS Share Sheet." },
-  { q: "Is there a free trial?", a: "Yes. Every new subscription starts with a 3-day free trial and you're not charged until day 4. Cancel any time during the trial in iPhone Settings → Apple ID → Subscriptions and you won't be billed at all." },
-  { q: "Can I cancel my subscription?", a: "Yes. Cancel anytime through your iPhone's App Store subscriptions page. You keep access until the end of your current billing period." },
+const FAQS = [
+  {
+    q: 'What do I need to use RYZN?',
+    a: `An iPhone with ${MIN_IOS} or later. An Apple Watch is optional. There is no Android version.`,
+  },
+  {
+    q: 'What does it cost?',
+    a: `$${PRICES.month} a month or $${PRICES.year} a year, after ${PRICES.trialDays} free days. Everything is included.`,
+  },
+  {
+    q: 'How do I cancel?',
+    a: 'Open Settings on your iPhone, tap your name, then Subscriptions, then RYZN. You keep access until the end of the time you paid for. Cancel during the free days and you pay nothing.',
+  },
+  {
+    q: 'What are RYZN Tags?',
+    a: 'Small stickers a gym puts on its machines. Hold your phone to one and that exercise opens with your last weights in place. If your gym has none, you can ask for them in the app under My Gyms.',
+  },
+  {
+    q: 'Do tags work without the app?',
+    a: 'Yes. The tap opens a free page with a clip, the steps and form tips for that machine.',
+  },
+  {
+    q: 'How good are the calories from a photo?',
+    a: 'They are an estimate. A camera cannot see oil, sauce or what is under the rice, so you can say or type what it missed, and change any number yourself.',
+  },
+  {
+    q: 'Does it work with Apple Health and Apple Watch?',
+    a: 'Yes. With your permission RYZN reads things like heart rate, sleep and steps, and saves your workouts to Apple Health. On the watch you see your heart rate, mark sets done and follow the rest timer.',
+  },
+  NEW_APP_OUT
+    ? {
+        q: 'Can it plan my week?',
+        a: 'Yes. On an empty Workout page, tap Build my week, say how many days you can train and what you want to work on, and it fills in your days. You can change everything afterwards.',
+      }
+    : {
+        q: 'Which workout plans are included?',
+        a: 'Push Pull Legs, Upper Lower, Arnold Split, Bro Split and Full Body. You can change any of them or build your own.',
+      },
+  {
+    q: 'Which exercises are in it?',
+    a: `${EXERCISE_COUNT}, from the bench press to cable work and cardio machines. You can look at all of them on the Exercises page.`,
+  },
+  {
+    q: 'Can I bring my workouts from another app?',
+    a: 'Not yet.',
+  },
 ];
 
-const FAQ = () => {
-  const [open, setOpen] = useState<number | null>(null);
-
-  return (
-    <section id="faq" className="relative bg-card py-20 lg:py-32 section-glow section-inset">
-      <motion.div
-        className="max-w-[720px] mx-auto px-6"
-        variants={staggerContainer}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-100px' }}
-      >
-        <motion.div variants={fadeUpVariant} className="text-center mb-12">
-          <span className="dmd-concave inline-block px-3 py-1 rounded-full text-xs font-medium tracking-widest uppercase text-primary">
-            FREQUENTLY ASKED QUESTIONS
-          </span>
-          <h2
-            className="mt-4 font-bold tracking-tight text-foreground"
-            style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', lineHeight: 1.15 }}
-          >
-            Got questions? We've got answers.
-          </h2>
-        </motion.div>
-
-        <div className="space-y-3">
-          {faqs.map((faq, i) => (
-            <motion.div
-              key={i}
-              variants={fadeUpVariant}
-              custom={i * 0.05}
-              className="dmd-convex rounded-2xl overflow-hidden"
-            >
-              <button
-                className="w-full flex items-center justify-between p-5 text-left"
-                onClick={() => setOpen(open === i ? null : i)}
-              >
-                <span className="text-foreground font-semibold text-sm pr-4">{faq.q}</span>
-                <span
-                  className="text-primary text-xl flex-shrink-0 transition-transform duration-300"
-                  style={{ transform: open === i ? 'rotate(45deg)' : 'rotate(0deg)' }}
-                >
-                  +
-                </span>
-              </button>
-              <AnimatePresence>
-                {open === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="overflow-hidden"
-                  >
-                    <p className="px-5 pb-5 text-muted-foreground text-sm leading-relaxed">
-                      {faq.a}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
-  );
-};
+/** Native <details>: works with a keyboard, with find-in-page and without
+ *  JavaScript. */
+const FAQ = () => (
+  <section id="faq" className="mx-auto max-w-[1200px] px-6 py-20 lg:py-28">
+    <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+      <h2 className="h-section">Questions</h2>
+      <div className="rows">
+        {FAQS.map((f) => (
+          <details key={f.q} className="group">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <Plus
+                size={20}
+                aria-hidden
+                className="shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-45"
+              />
+            </summary>
+            <p className="max-w-[40rem] pb-6 leading-relaxed text-muted-foreground">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default FAQ;

@@ -1,6 +1,12 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 
+declare global {
+  interface Window {
+    __lenis?: Lenis;
+  }
+}
+
 export function useLenis() {
   useEffect(() => {
     // Lenis applies a `transform: translate3d(...)` to the page content
@@ -13,7 +19,8 @@ export function useLenis() {
     const isTouch =
       typeof window !== 'undefined' &&
       window.matchMedia('(pointer: coarse)').matches;
-    if (isTouch) return;
+    // Someone who asked for less motion gets the browser's own scrolling.
+    if (isTouch || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const lenis = new Lenis({
       duration: 1.15,
@@ -25,7 +32,7 @@ export function useLenis() {
 
     // Expose the instance so pages can hash-scroll THROUGH Lenis —
     // its raf loop overrides native scrollTo/scrollIntoView every frame.
-    (window as any).__lenis = lenis;
+    window.__lenis = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -36,7 +43,7 @@ export function useLenis() {
 
     return () => {
       cancelAnimationFrame(rafId);
-      if ((window as any).__lenis === lenis) delete (window as any).__lenis;
+      if (window.__lenis === lenis) delete window.__lenis;
       lenis.destroy();
     };
   }, []);

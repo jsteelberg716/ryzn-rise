@@ -1,307 +1,79 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { FlaskConical, ArrowRight, Gauge, Dumbbell, Heart, Sparkles } from 'lucide-react';
-import { fadeUpVariant, staggerContainer } from '@/lib/animations';
+import { EXAMPLES, heartRateCalories, ryznCalories } from '@/lib/calories';
 
-/* ---------- Three worked examples ----------
-   Numbers computed from public formulas:
-     • Wearables: Keytel (2005) HR equation × per-device motion factor
-       (Apple ×0.95 · Fitbit ×0.85 · Whoop ×1.10)
-     • RYZN: published patent formula (USPTO #64/021,144)
-   Same math is shown reproducibly on /validation
-*/
-const workouts = [
-  {
-    id: 'heavy',
-    label: 'Heavy Compound',
-    icon: Dumbbell,
-    meta: '25y M · 90 kg · 60 min · 28,000 kg vol · 130 avg HR / 170 peak',
-    ryzn: 345,
-    fitbit: 608,
-    apple: 679,
-    whoop: 786,
-  },
-  {
-    id: 'hyp',
-    label: 'Hypertrophy',
-    icon: Heart,
-    meta: '28y F · 60 kg · 45 min · 8,000 kg vol · 135 avg HR / 160 peak',
-    ryzn: 90,
-    fitbit: 315,
-    apple: 352,
-    whoop: 408,
-  },
-  {
-    id: 'mod',
-    label: 'Moderate',
-    icon: Sparkles,
-    meta: '50y M · 85 kg · 50 min · 14,000 kg vol · 115 avg HR / 140 peak',
-    ryzn: 116,
-    fitbit: 451,
-    apple: 504,
-    whoop: 584,
-  },
-] as const;
-
-/* ---------- Animated counter (RAF-based, no deps) ---------- */
-
-const AnimatedNumber = ({ value, duration = 900 }: { value: number; duration?: number }) => {
-  const [display, setDisplay] = useState(value);
-  const rafRef = useRef<number>();
-
-  useEffect(() => {
-    const start = display;
-    const diff = value - start;
-    if (diff === 0) return;
-    const startAt = performance.now();
-
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - startAt) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setDisplay(Math.round(start + diff * eased));
-      if (t < 1) rafRef.current = requestAnimationFrame(tick);
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
-
-  return <>{display.toLocaleString()}</>;
-};
-
-/* ---------- Section ---------- */
+const Bar = ({ label, value, max, blue }: { label: string; value: number; max: number; blue?: boolean }) => (
+  <div>
+    <div className="flex items-baseline justify-between gap-4">
+      <span className="text-[1.0625rem]">{label}</span>
+      <span className="font-display text-3xl font-semibold tabular-nums">
+        {value}
+        <span className="ml-1.5 font-sans text-base font-normal text-muted-foreground">kcal</span>
+      </span>
+    </div>
+    <div className="mt-3 h-3 overflow-hidden rounded-full bg-secondary">
+      <div
+        className={`h-full origin-left rounded-full transition-transform duration-500 ease-out ${blue ? 'bg-primary' : 'bg-[#8E8E93]'}`}
+        style={{ transform: `scaleX(${value / max})` }}
+      />
+    </div>
+  </div>
+);
 
 const CalorieEngine = () => {
-  const [activeId, setActiveId] = useState<(typeof workouts)[number]['id']>('heavy');
-  const active = workouts.find((w) => w.id === activeId)!;
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [40, -40]);
-
-  const competitors = [
-    { name: 'Fitbit', value: active.fitbit },
-    { name: 'Apple Watch', value: active.apple },
-    { name: 'Whoop', value: active.whoop },
-  ];
+  const [id, setId] = useState(EXAMPLES[0].id);
+  const w = EXAMPLES.find((e) => e.id === id)!;
+  const ryzn = ryznCalories(w);
+  const heart = heartRateCalories(w);
+  const max = Math.max(...EXAMPLES.map(heartRateCalories));
 
   return (
-    <section
-      ref={sectionRef}
-      id="calorie-engine"
-      {...{ 'data-anchor': 'how-it-works' }}
-      className="relative bg-background py-24 md:py-28 px-6 section-glow overflow-hidden"
-    >
-      {/* Preserve existing #how-it-works anchors from Hero + Navbar */}
-      <span id="how-it-works" className="absolute -top-16" aria-hidden="true" />
-      {/* Soft aurora */}
-      <motion.div
-        style={{ y: parallaxY }}
-        className="absolute inset-0 pointer-events-none opacity-60"
-      >
-        <div
-          className="w-full h-full"
-          style={{
-            background:
-              'radial-gradient(ellipse 60% 50% at 50% 25%, hsl(var(--primary) / 0.10), transparent 70%)',
-          }}
-        />
-      </motion.div>
+    <section id="how-it-works" className="mx-auto max-w-[1200px] px-6 py-20 lg:py-28">
+      <span id="calorie-engine" />
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <h2 className="h-section">Calories from the weight you moved.</h2>
+          <p className="lede mt-5">
+            A heavy set makes your heart race, but so does a warm room. RYZN starts with the work
+            itself: how much you lifted, how far, and how many times. Then it adds your heart rate
+            and the time between sets.
+          </p>
+          <p className="mt-6">
+            <Link to="/validation" className="text-link text-[1.0625rem]">
+              See the math
+            </Link>
+          </p>
+        </div>
 
-      <div className="relative max-w-[900px] mx-auto">
-        {/* Compact header — the whole thing collapses to "a button" */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="text-center"
-        >
-          <motion.span
-            variants={fadeUpVariant}
-            className="dmd-concave inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium tracking-widest uppercase text-accent-green"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-accent-green animate-pulse" />
-            The Calorie Engine · Patent Pending
-          </motion.span>
-          <motion.h2
-            variants={fadeUpVariant}
-            className="mt-4 font-bold tracking-tight text-foreground"
-            style={{ fontSize: 'clamp(1.9rem, 4.5vw, 3rem)', lineHeight: 1.15 }}
-          >
-            Calories, <span className="gradient-text">actually calculated.</span>
-          </motion.h2>
-          <motion.p
-            variants={fadeUpVariant}
-            className="mt-4 text-muted-foreground leading-relaxed mx-auto max-w-[560px]"
-            style={{ fontSize: '1.0625rem' }}
-          >
-            Other apps guess from heart rate. RYZN measures the actual work you
-            do and proves it with physics.
-          </motion.p>
-        </motion.div>
-
-        {/* Interactive proof + formula — slides in on scroll */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
-              <div className="mt-10 dmd-convex rounded-[28px] p-5 sm:p-8 relative overflow-hidden">
-                <div
-                  className="absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl pointer-events-none"
-                  style={{ background: 'radial-gradient(circle, hsl(var(--primary) / 0.18), transparent 70%)' }}
-                />
-
-                {/* Workout selector */}
-                <div className="relative flex flex-wrap gap-2 justify-center mb-2">
-                  {workouts.map((w) => {
-                    const Icon = w.icon;
-                    const isActive = activeId === w.id;
-                    return (
-                      <button
-                        key={w.id}
-                        onClick={() => setActiveId(w.id)}
-                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-pill text-sm font-medium transition-all duration-300 ${
-                          isActive
-                            ? 'bg-gradient-to-r from-primary to-accent-green text-foreground shadow-[0_4px_20px_hsl(var(--primary) / 0.3)]'
-                            : 'glass-card text-muted-foreground hover:text-foreground hover:border-primary/25'
-                        }`}
-                        aria-pressed={isActive}
-                      >
-                        <Icon size={14} />
-                        {w.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Workout meta */}
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={activeId}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative text-center text-xs text-muted-foreground/70 mb-8 font-mono tracking-tight"
-                  >
-                    {active.meta}
-                  </motion.p>
-                </AnimatePresence>
-
-                {/* RYZN (large) + 3 competitors (stacked) */}
-                <div className="relative grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="dmd-convex rounded-[22px] p-6 md:p-8 relative overflow-hidden">
-                    <div
-                      className="absolute -top-12 -right-12 w-40 h-40 rounded-full blur-3xl pointer-events-none"
-                      style={{ background: 'radial-gradient(circle, hsl(var(--primary) / 0.35), transparent 70%)' }}
-                    />
-                    <div className="relative flex items-center justify-between mb-2">
-                      <span className="text-xs font-bold uppercase tracking-widest text-accent-green">
-                        RYZN Physics
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-semibold text-accent-green">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent-green animate-pulse" />
-                        PHYSICS-BASED
-                      </span>
-                    </div>
-                    <div className="relative flex items-baseline gap-2">
-                      <span
-                        className="leading-none font-extrabold text-accent-green tabular-nums tracking-tight"
-                        style={{ fontSize: 'clamp(3.5rem, 9vw, 6rem)' }}
-                      >
-                        <AnimatedNumber value={active.ryzn} />
-                      </span>
-                      <span className="text-xl text-accent-green/70 font-medium">kcal</span>
-                    </div>
-                    <p className="relative text-sm text-muted-foreground mt-4 leading-relaxed">
-                      Computed from mechanical work, muscular efficiency (η = 0.22), HR strain, and
-                      EPOC afterburn.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-rows-3 gap-3">
-                    {competitors.map((c) => {
-                      const mult = c.value / active.ryzn;
-                      return (
-                        <div
-                          key={c.name}
-                          className="dmd-convex rounded-[18px] px-4 sm:px-5 py-4 flex items-center justify-between gap-3"
-                        >
-                          <div className="min-w-0">
-                            <div className="text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground">
-                              {c.name}
-                            </div>
-                            <div className="mt-1 flex items-baseline gap-1.5">
-                              <span className="text-3xl md:text-4xl font-extrabold text-foreground/55 tabular-nums tracking-tight">
-                                <AnimatedNumber value={c.value} />
-                              </span>
-                              <span className="text-xs text-muted-foreground/50 font-medium">kcal</span>
-                            </div>
-                          </div>
-                          <div className="flex flex-col items-end flex-shrink-0">
-                            <div className="text-sm font-extrabold text-accent tabular-nums">
-                              {mult.toFixed(1)}×
-                            </div>
-                            <div className="text-[0.625rem] text-accent/70 uppercase tracking-wider font-semibold">
-                              HR-derived
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Formula reveal */}
-                <div className="relative mt-8 p-5 md:p-6 rounded-2xl bg-white/[0.02] border border-primary/[0.08]">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Gauge size={14} className="text-accent-green" />
-                    <span className="text-[0.6875rem] font-semibold uppercase tracking-widest text-accent-green">
-                      RYZN's master formula
-                    </span>
-                  </div>
-                  <div className="font-mono text-base md:text-lg text-foreground/90 overflow-x-auto whitespace-nowrap pb-1">
-                    E ={' '}
-                    <span className="text-accent-green">[</span>
-                    (1/η) × Σ(V<sub>i</sub> × g × D<sub>i</sub>) / 4184 × f(HR)
-                    <span className="text-accent-green">]</span> × (1 + EPOC)
-                  </div>
-                  <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-                    <div className="text-muted-foreground">
-                      <code className="text-accent-green font-mono">η = 0.22</code> efficiency
-                    </div>
-                    <div className="text-muted-foreground">
-                      <code className="text-accent-green font-mono">V × D</code> weight × ROM
-                    </div>
-                    <div className="text-muted-foreground">
-                      <code className="text-accent-green font-mono">f(HR)</code> strain factor
-                    </div>
-                    <div className="text-muted-foreground">
-                      <code className="text-accent-green font-mono">EPOC</code> afterburn
-                    </div>
-                  </div>
-                </div>
-
-                {/* Validation link */}
-                <div className="mt-7 flex justify-center">
-                  <Link
-                    to="/validation"
-                    className="cta-validation inline-flex items-center gap-2 px-7 py-3.5 rounded-pill text-foreground font-bold text-[1rem]"
-                    style={{ background: 'hsl(var(--primary))' }}
-                  >
-                    <FlaskConical size={18} />
-                    See the full validation study
-                    <ArrowRight size={18} />
-                  </Link>
-                </div>
-              </div>
-        </motion.div>
+        <div>
+          <div role="group" aria-label="Pick a workout" className="flex rounded-full bg-secondary p-1">
+            {EXAMPLES.map((e) => (
+              <button
+                key={e.id}
+                type="button"
+                aria-pressed={e.id === id}
+                onClick={() => setId(e.id)}
+                className={`min-h-[44px] flex-1 rounded-full px-2 text-sm font-medium transition-colors sm:text-[0.9375rem] ${
+                  e.id === id ? 'bg-[#56565B] text-foreground' : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {e.label}
+              </button>
+            ))}
+          </div>
+          <p className="mt-6 text-muted-foreground">
+            {w.who}. {w.minutes} minutes, {w.volumeKg.toLocaleString('en-US')} kg lifted in total,
+            average heart rate {w.avgHR}.
+          </p>
+          <div className="mt-8 space-y-8">
+            <Bar label="Heart rate formula" value={heart} max={max} />
+            <Bar label="RYZN" value={ryzn.total} max={max} blue />
+          </div>
+          <p className="mt-8 text-[0.9375rem] leading-relaxed text-muted-foreground">
+            An example, worked out with both formulas. Both are estimates, and RYZN has not been
+            tested against a lab yet.
+          </p>
+        </div>
       </div>
     </section>
   );

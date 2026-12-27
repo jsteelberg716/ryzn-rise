@@ -1,23 +1,25 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from 'react-router-dom';
+import Navbar from '@/components/landing/Navbar';
+import { usePageTitle } from '@/lib/usePageTitle';
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+  usePageTitle('Page not found');
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
-      </div>
-    </div>
+    <>
+      <Navbar />
+      <main id="main" className="mx-auto flex min-h-[90vh] max-w-[1200px] flex-col justify-center px-6">
+        <h1 className="h-section">This page does not exist.</h1>
+        <p className="lede mt-4">It may have moved, or the link has a typo.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to="/" className="btn btn-blue">
+            Go to the home page
+          </Link>
+          <Link to="/exercises" className="btn btn-grey">
+            Browse exercises
+          </Link>
+        </div>
+      </main>
+    </>
   );
 };
 

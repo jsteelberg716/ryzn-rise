@@ -1,342 +1,358 @@
-import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import {
-  ArrowLeft,
-  Shield,
-  Smartphone,
-  Heart,
-  CreditCard,
-  Ban,
-  Baby,
-  User,
-  Dumbbell,
-  Apple,
-  Utensils,
-  Sparkles,
-  Image as ImageIcon,
-  MessageSquare,
-  Globe,
-  Database,
-  UserCheck,
-  Clock,
-  Lock,
-  RefreshCw,
-  Mail,
-  MapPin,
-  Nfc,
-} from 'lucide-react';
-import { fadeUpVariant, staggerContainer } from '@/lib/animations';
-import RyznWordLogo from '@/components/RyznWordLogo';
+import Navbar from '@/components/landing/Navbar';
+import Footer from '@/components/landing/Footer';
+import { SUPPORT_EMAIL } from '@/lib/site';
+import { usePageTitle } from '@/lib/usePageTitle';
 
-const sections = [
+/* Every line here was checked against the app's code (1.7 and the version after
+   it) and against this site. If the app starts to collect, send or keep
+   something else, change this page first. */
+
+const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className="text-link">
+    {children}
+  </a>
+);
+
+const sections: { id: string; title: string; body: React.ReactNode }[] = [
   {
-    icon: User,
-    title: '1. Account Info',
+    id: 'account',
+    title: 'Your account',
     body: (
       <p>
-        We collect your email, password, name, and Apple Sign-In token (if used). Passwords are <strong className="text-foreground">hashed by Supabase</strong> and are never stored in a readable form. Your session token is stored securely in the iOS Keychain on your device.
+        We keep your email address, your name and, if you use it, your Sign in with Apple ID.
+        Passwords are hashed by our database provider, Supabase, so nobody can read them. The key
+        that keeps you signed in is stored in the iPhone Keychain.
       </p>
     ),
   },
   {
-    icon: Heart,
-    title: '2. Health & Fitness Profile',
+    id: 'body',
+    title: 'Your body and goals',
     body: (
       <p>
-        We store your date of birth, gender, height, weight, lifter level, fitness goal, and activity level in Supabase. This profile powers RYZN's calorie engine and personalized recommendations.
+        Date of birth, gender, height, weight, training level, goal and activity level. The app
+        uses them to work out calories and targets.
       </p>
     ),
   },
   {
-    icon: Dumbbell,
-    title: '3. Workouts & Routines',
+    id: 'training',
+    title: 'Your training',
     body: (
-      <>
-        <p>We store everything related to your training:</p>
-        <ul className="mt-3 space-y-1.5 list-disc list-inside text-muted-foreground">
-          <li>Exercises, sets, weight, reps, completion times</li>
-          <li>Cardio data, duration, volume, calories burned (patent-pending engine)</li>
-          <li>Custom routines, weekly splits, PRs, progression history</li>
-        </ul>
-        <p className="mt-3">If you grant HealthKit permission, completed workouts are written to Apple Health as <strong className="text-foreground">HKWorkout</strong> records.</p>
-      </>
+      <p>
+        Exercises, sets, weights, reps, times, cardio, calories burned, routines, weekly splits and
+        records. If you allow it, finished workouts are also written to Apple Health.
+      </p>
     ),
   },
   {
-    icon: Apple,
-    title: '4. Apple HealthKit',
-    body: (
-      <>
-        <p>With your explicit permission, RYZN <strong className="text-foreground">reads</strong>: heart rate, resting HR, HRV, active energy, steps, body fat %, and sleep analysis.</p>
-        <p className="mt-2">RYZN <strong className="text-foreground">writes only</strong>: workout records.</p>
-        <p className="mt-2">HealthKit data <strong className="text-foreground">never leaves your device</strong>, is never uploaded to our servers, and is never shared with anyone.</p>
-      </>
-    ),
-  },
-  {
-    icon: Utensils,
-    title: '5. Nutrition & Food Logging',
-    body: (
-      <>
-        <p>We store food photos, voice descriptions, typed meals, estimated macros, water and alcohol counts, weight logs, and "food memories" (AI-inferred preferences such as "prefers oat milk").</p>
-        <p className="mt-2">Voice input is <strong className="text-foreground">transcribed on-device using Apple Speech</strong> before being sent anywhere.</p>
-        <p className="mt-2"><strong className="text-foreground">Voice and text refinements.</strong> When you correct a meal during logging (e.g. "actually I only ate half"), the text of each refinement is saved alongside the meal so it reappears when you re-open the meal to modify it. Only the corrected text is stored, never the raw audio.</p>
-      </>
-    ),
-  },
-  {
-    icon: Sparkles,
-    title: '6. AI Processing',
-    body: (
-      <>
-        <p>AI inputs are routed through our server-side proxy (<code className="text-xs bg-primary/10 px-1.5 py-0.5 rounded">functions/v1/ai-proxy</code>) to OpenAI (GPT-4.1, primary) or Anthropic (Claude Haiku 4.5, fallback).</p>
-        <p className="mt-2">The <strong className="text-foreground">first time you use any AI feature</strong>, the app will explicitly ask for your permission before sending anything. You can revoke that consent at any time in <strong className="text-foreground">Settings → Account → Reset AI Consent</strong>. Declining disables AI features; you can still type meals, log macros manually, and use the rest of the app.</p>
-        <p className="mt-2"><strong className="text-foreground">What is sent:</strong> the photo / transcript / message, the last 24 hours of conversation history, a condensed profile summary (calorie target, fitness goal), and food memories. A photo may be a meal you are logging, or a picture of a gym machine or exercise you point the camera at so RYZN can identify it and load the right workout.</p>
-        <p className="mt-2"><strong className="text-foreground">RYZN Coach.</strong> RYZN Coach is a conversational AI feature that designs your weekly workout split and recommends exercises. When you chat with it, the app sends your messages and the training details you share, such as how many days you train, your experience level, and your goal, along with a summary of your current routine, to the providers above. The plan it generates is written into your own account so it appears in your weekly schedule. The Coach also remembers training preferences you tell it (for example, "no barbell exercises") so future plans fit you better; these coach memories are stored privately in your account, are never used to train any model, and are never sold or shared.</p>
-        <p className="mt-2"><strong className="text-foreground">Third-party protections.</strong> OpenAI and Anthropic are <strong className="text-foreground">SOC 2 Type II compliant</strong>. Both providers are bound by their commercial API terms not to train models on data submitted through their API and not to retain inputs beyond the immediate response window. They provide privacy and security protections equivalent to or stronger than ours. Their respective data-use policies:</p>
-        <ul className="mt-2 space-y-1.5 list-disc list-inside text-muted-foreground">
-          <li><a href="https://openai.com/policies/api-data-usage-policies/" target="_blank" rel="noopener noreferrer" className="text-accent-green hover:underline">OpenAI API data usage policy</a></li>
-          <li><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer" className="text-accent-green hover:underline">Anthropic privacy policy</a></li>
-        </ul>
-        <p className="mt-2"><strong className="text-foreground">API keys live server-side only</strong>, never embedded in the app binary. AI request metadata (model name, latency, token count, success/failure) is logged for reliability and cost monitoring, but the content of photos, transcripts, and replies is not logged. AI data is never sold or shared with anyone other than the named providers above.</p>
-        <p className="mt-2"><strong className="text-foreground">Usage limits.</strong> AI features (food photo scans, voice and text meal logging, Precision Mode, exercise or equipment identification, and RYZN Coach workout planning) carry daily usage limits so the service stays fast and sustainable to run. Limits are more generous on a paid subscription than during the introductory free trial. Reaching a limit only pauses that AI feature until the next day. The rest of the app, including manual logging, keeps working normally.</p>
-      </>
-    ),
-  },
-  {
-    icon: MapPin,
-    title: '7. Location',
-    body: (
-      <>
-        <p>RYZN uses your device's location for two related purposes:</p>
-        <ul className="mt-3 space-y-1.5 list-disc list-inside text-muted-foreground">
-          <li><strong className="text-foreground">Outdoor cardio tracking.</strong> When you start an outdoor cardio session (run, walk, hike, bike, or any cardio activity logged with "Outdoor" mode), RYZN reads continuous GPS samples to compute distance, pace, and the route shown on your in-session map. Sampling stops the moment you tap End.</li>
-          <li><strong className="text-foreground">Workout auto-finish.</strong> When you start a strength workout, RYZN captures a single location fix and creates a 250 m geofence around it. If you leave that area without tapping Finish, the workout is auto-finished and you receive a "Workout finished" notification, so you never lose progress because you forgot to wrap up. The geofence is dropped as soon as the workout is finished or cancelled.</li>
-        </ul>
-        <p className="mt-3"><strong className="text-foreground">Permissions.</strong> "While Using the App" is sufficient for both features. "Always" is optional, when granted, RYZN continues recording cardio routes if your screen locks mid-session and reliably detects gym departure even after the app is fully backgrounded. You can downgrade to "While Using" anytime in <strong className="text-foreground">Settings → Privacy &amp; Security → Location Services → RYZN</strong>.</p>
-        <p className="mt-2"><strong className="text-foreground">Only when relevant.</strong> Continuous GPS is read <strong className="text-foreground">only while a cardio session is active</strong>. The workout geofence reads a single fix at session start and then only fires when you cross the radius, no continuous tracking, no idle location pings.</p>
-        <p className="mt-2"><strong className="text-foreground">Storage and sharing.</strong> Cardio routes and the single fix captured for the workout geofence are stored encrypted in transit (TLS) and at rest in our Supabase Postgres database, scoped to your account by row-level security policies. Other users cannot read your location data. We <strong className="text-foreground">never</strong> sell, share, or transmit your location data to advertisers, data brokers, or any third party. Locations are <strong className="text-foreground">not</strong> sent to OpenAI, Anthropic, or any AI service, cardio summaries that the AI assistant references contain only aggregate metrics (distance, duration, kcal), not coordinates. We don't fingerprint, track, or correlate your location across apps, sessions, or devices.</p>
-        <p className="mt-2">You can delete any cardio session from your history (with its associated route) at any time by swiping left on the session card and tapping Delete. The single workout-start fix is deleted with the workout itself.</p>
-      </>
-    ),
-  },
-  {
-    icon: Nfc,
-    title: '8. NFC Tags',
-    body: (
-      <>
-        <p>RYZN supports optional NFC stickers ("Ryzn Tags") you can place on gym equipment. Tapping a tag with your phone launches the workout for that machine, skipping the exercise picker.</p>
-        <p className="mt-2"><strong className="text-foreground">What we read.</strong> When you tap a tag, iOS hands the app the tag's UID (a short identifier) and a Universal Link that we encoded onto the tag. No other data is read from the tag, and RYZN never writes anything to tags it didn't program itself.</p>
-        <p className="mt-2"><strong className="text-foreground">What we store.</strong> Tag UIDs and the exercise you paired each tag with are stored locally on your device and (for syncing across devices) in your private Supabase account. UIDs are <strong className="text-foreground">never</strong> sold, shared with advertisers or data brokers, or sent to any AI service.</p>
-        <p className="mt-2"><strong className="text-foreground">Permissions.</strong> The first time you tap a tag, iOS may show a system prompt asking permission to read NFC. You can revoke at any time in <strong className="text-foreground">Settings → Privacy &amp; Security</strong>.</p>
-        <p className="mt-2">Without granting NFC, every other feature of RYZN continues to work, tags are purely a convenience.</p>
-      </>
-    ),
-  },
-  {
-    icon: ImageIcon,
-    title: '9. Photos & Media',
+    id: 'food',
+    title: 'Your food',
     body: (
       <>
         <p>
-          Food photos are uploaded to a private Supabase storage bucket. Progress photos and avatars live in private buckets readable <strong className="text-foreground">only by your account</strong>. RYZN does not access your full photo library and does not perform facial recognition.
+          Meals, food photos, calories and macros, water, alcohol, weight, and small notes about
+          what you usually eat, such as "prefers oat milk". If you correct a meal, the text of the
+          correction is saved with it.
         </p>
-        <p className="mt-2"><strong className="text-foreground">Exercise &amp; equipment photos.</strong> When you point the camera at a gym machine or exercise so RYZN can identify it, that photo is sent to the AI vision provider (see Section 6) <strong className="text-foreground">only to recognize the equipment</strong>. It is not uploaded to our storage buckets and is not retained after the identification completes.</p>
+        <p>
+          When you speak a meal, Apple's speech recognition turns it into text. We keep the text,
+          not the recording.
+        </p>
       </>
     ),
   },
   {
-    icon: CreditCard,
-    title: '10. Subscription & Billing',
+    id: 'health',
+    title: 'Apple Health',
     body: (
       <>
         <p>
-          Apple handles all payments via StoreKit. We never see your credit card number. We store your subscription status, transaction ID, and an anonymous account token in a <code className="text-xs bg-primary/10 px-1.5 py-0.5 rounded">subscriptions</code> table.
+          With your permission, RYZN reads heart rate, resting heart rate, heart rate variability,
+          active energy, steps, body fat and sleep. It writes workouts, the calories you burned and
+          heart rate from a workout.
         </p>
-        <p className="mt-2">New subscriptions may start with a <strong className="text-foreground">3-day free trial</strong>. You will not be charged until the trial ends, and you can cancel anytime before then in your Apple ID subscription settings. During the free trial, some AI features run on tighter daily usage limits (see Section 6).</p>
+        <p>
+          Some of this is saved to your RYZN account so it is there on your other devices: sleep
+          times, sleep stages and sleep score, and the heart rate and calories of your workouts. It
+          is never used for advertising and never sold.
+        </p>
+        <p>You can turn this off at any time in the Health app or in iPhone Settings.</p>
       </>
     ),
   },
   {
-    icon: MessageSquare,
-    title: '11. Feedback & Bug Reports',
-    body: (
-      <p>
-        When you submit feedback or a bug report, we receive the text you wrote plus auto-attached app version, iOS version, and device model. No account data is attached unless you include it yourself.
-      </p>
-    ),
-  },
-  {
-    icon: Globe,
-    title: '12. Third-Party Services',
-    body: (
-      <ul className="space-y-1.5 list-disc list-inside text-muted-foreground">
-        <li><strong className="text-foreground">Open Food Facts</strong>, barcode lookups (no personal info sent)</li>
-        <li><strong className="text-foreground">USDA FoodData Central</strong>, food name queries (no personal info)</li>
-        <li><strong className="text-foreground">Unsplash</strong>, recipe imagery</li>
-        <li><strong className="text-foreground">Apple servers</strong>, HealthKit, StoreKit, Sign in with Apple</li>
-      </ul>
-    ),
-  },
-  {
-    icon: Smartphone,
-    title: '13. Local Device Storage',
+    id: 'teams',
+    title: 'Teams and coaches, version 1.7 and older',
     body: (
       <>
-        <p>The following lives on your device:</p>
-        <ul className="mt-3 space-y-1.5 list-disc list-inside text-muted-foreground">
-          <li>Keychain auth token</li>
-          <li>App preferences</li>
-          <li>Cached meal photos</li>
-          <li>Offline sync queue</li>
-          <li>Cached AI personality responses</li>
-          <li>Home-screen widget data, a small summary (calories, macros, muscle map, recent workout, streak) shared with the RYZN widget through an on-device App Group. It stays on your device and is never sent off your phone.</li>
-        </ul>
-        <p className="mt-3">All local storage is wiped on sign-out or account deletion.</p>
+        <p>
+          Older versions let you join a team. If you joined one, the staff of that team can see your
+          workouts, your weight, height, age and gender, and daily totals: calories and macros,
+          heart rate, steps, active energy, water, how often you opened the app, and sleep unless
+          you hid it.
+        </p>
+        <p>
+          Teams are gone from newer versions. Team information that was already saved stays on our
+          server while version 1.7 is still in use. Leave the team in the app to stop sharing, or
+          delete your account to remove your information.
+        </p>
       </>
     ),
   },
   {
-    icon: Database,
-    title: '14. Data Storage',
+    id: 'ai',
+    title: 'Artificial intelligence',
+    body: (
+      <>
+        <p>
+          The app asks before it sends anything to an AI company for the first time. If you say no,
+          AI features stay off and you can still log everything by hand. To change your mind, open
+          Settings in the app. In version 1.7 it is under Account, Reset AI Consent. In newer
+          versions it is under Food and AI.
+        </p>
+        <p>
+          <strong>What is sent:</strong> the photo, the text of what you said or the message you
+          typed, up to 24 hours of the same conversation, a short profile with your goal and calorie
+          target, and the notes about what you usually eat. A photo can be a meal, or a machine you
+          want the app to recognize. The Coach in version 1.7 also uses your routine, training,
+          heart rate and sleep to answer you.
+        </p>
+        <p>
+          <strong>Who receives it:</strong> version 1.7 uses{' '}
+          <A href="https://openai.com/policies/row-privacy-policy/">OpenAI</A> and, as a backup,{' '}
+          <A href="https://www.anthropic.com/legal/privacy">Anthropic</A>. Newer versions use{' '}
+          <A href="https://policies.google.com/privacy">Google</A> (Gemini) for meal photos and
+          voice logs, OpenAI for workout help, and Anthropic for evening summaries. Each can stand
+          in for another when one is down.
+        </p>
+        <p>
+          Requests go through our own server. It records which model was used, how long it took, what
+          it cost and whether it worked. It does not record the photo, the text or the answer.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'location',
+    title: 'Location',
+    body: (
+      <>
+        <p>RYZN uses your location only for these things, and only if you allow it:</p>
+        <ul>
+          <li>
+            Outdoor cardio: distance, pace and the route on your map. It stops when you end the
+            session. The route is saved with that session in your account.
+          </li>
+          <li>
+            Finishing a workout you forgot to end: the app notes where a workout began and finishes
+            it when you leave the area.
+          </li>
+          <li>
+            Saved gyms: a welcome message when you arrive. Your saved gyms stay on your iPhone.
+          </li>
+          <li>
+            Restaurant meals, in newer versions: the app looks up nearby places with Apple Maps and
+            sends the names of up to four of them, never your coordinates, along with the meal photo
+            to find the right dish.
+          </li>
+        </ul>
+        <p>
+          Location is never sold and never used for advertising. You can delete a cardio session
+          with its route from your history.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'tags',
+    title: 'RYZN Tags',
     body: (
       <p>
-        All cloud data lives in <strong className="text-foreground">Supabase</strong> (US data centers) protected by row-level security, your data is only accessible by your authenticated account. See Supabase's privacy policy for details on their infrastructure.
+        A tag on a machine holds a link and a short code, nothing about you. If you set up your own
+        tags, the code and the exercise you chose are saved in your account. If a gym set up the
+        tag, tapping it opens a page on this site, and we count how often each tag is tapped.
       </p>
     ),
   },
   {
-    icon: Ban,
-    title: '15. Sharing & Selling',
+    id: 'photos',
+    title: 'Photos',
     body: (
       <p>
-        We do not sell your data. <strong className="text-foreground">Ever.</strong> No advertisers, no data brokers, no marketing networks. No ad SDKs. No cross-app tracking.
+        Food photos, progress photos and your profile picture are stored in private folders. RYZN
+        only sees the photos you take in the app or pick yourself. It does not recognize faces. A
+        photo of a machine is used to recognize it and is not saved to your account.
       </p>
     ),
   },
   {
-    icon: UserCheck,
-    title: '16. Your Rights',
+    id: 'payments',
+    title: 'Payments',
     body: (
-      <ul className="space-y-1.5 list-disc list-inside text-muted-foreground">
-        <li>Edit your profile at any time</li>
-        <li>Delete individual items</li>
-        <li>Sign out (clears local cache)</li>
-        <li>Delete your entire account: permanent, wipes everything in one transaction</li>
-        <li>Revoke HealthKit / camera / mic / photo / speech access via iOS Settings</li>
-        <li><strong className="text-foreground">CCPA and GDPR</strong> rights are honored via the same delete flow</li>
+      <p>
+        Apple handles every payment. We never see your card. We store whether you have a
+        subscription, which one, and Apple's transaction number.
+      </p>
+    ),
+  },
+  {
+    id: 'messages',
+    title: 'Messages, ratings and bug reports',
+    body: (
+      <p>
+        When you write to us from the app we receive your text, any picture you add, your app
+        version, iOS version and iPhone model. Ratings you leave in the app are saved with your
+        account. A rating can be shown on this site without your name.
+      </p>
+    ),
+  },
+  {
+    id: 'website',
+    title: 'This website',
+    body: (
+      <>
+        <p>
+          We count visits. For each page we record its address, the site you came from, your country,
+          the kind of device, the screen size and the time zone. A random number is kept in your
+          browser so we can tell a new visit from a repeat one. It is not linked to your name or to
+          your RYZN account. There are no advertising cookies.
+        </p>
+        <p>
+          The feedback form saves your answers and the name of your browser. If you use its
+          microphone, your browser turns speech into text, and Anthropic tidies up the
+          punctuation. The help chat answers inside your browser. What you type there is not sent
+          to us.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'services',
+    title: 'Other services the app uses',
+    body: (
+      <ul>
+        <li>Supabase stores accounts and data in the United States.</li>
+        <li>Open Food Facts looks up barcodes. It receives the barcode only.</li>
+        <li>USDA FoodData Central looks up foods. It receives the food name only.</li>
+        <li>Unsplash supplies recipe pictures.</li>
+        <li>Apple provides Health, payments, maps and Sign in with Apple.</li>
+        <li>Vercel hosts this website.</li>
       </ul>
     ),
   },
   {
-    icon: Clock,
-    title: '17. Data Retention',
-    body: (
-      <ul className="space-y-1.5 list-disc list-inside text-muted-foreground">
-        <li><strong className="text-foreground">Active accounts:</strong> retained while the account exists</li>
-        <li><strong className="text-foreground">Deleted accounts:</strong> immediate full deletion, no soft-delete</li>
-        <li><strong className="text-foreground">AI prompt logs:</strong> 90 days, then purged</li>
-      </ul>
-    ),
-  },
-  {
-    icon: Baby,
-    title: "18. Children's Privacy",
+    id: 'phone',
+    title: 'On your iPhone',
     body: (
       <p>
-        RYZN is rated <strong className="text-foreground">12+</strong>. We do not knowingly collect data from anyone under the age of 13.
+        Settings, saved gyms, cached meal photos, anything waiting to be uploaded, and the numbers
+        shown in widgets are kept on your phone.
       </p>
     ),
   },
   {
-    icon: Lock,
-    title: '19. Security',
+    id: 'selling',
+    title: 'We do not sell your data',
     body: (
       <p>
-        All traffic is encrypted with HTTPS / TLS. Supabase storage is encrypted at rest. The iOS Keychain uses hardware-backed encryption. Defense-in-depth: row-level security plus signed JWTs.
+        No advertisers, no data brokers, no advertising code in the app, and no tracking across
+        other apps.
       </p>
     ),
   },
   {
-    icon: RefreshCw,
-    title: '20. Changes',
+    id: 'rights',
+    title: 'See, change or delete it',
+    body: (
+      <>
+        <p>
+          You can edit your profile, delete single entries, or delete your whole account in the
+          app's Settings. Deleting your account removes your data from our database right away and
+          cannot be undone. You can turn off Health, camera, microphone, photos, speech and
+          location in iPhone Settings.
+        </p>
+        <p>
+          We keep your data for as long as you have an account. Technical AI records are deleted
+          after 90 days. If you live in California or the European Union, you can use your rights
+          under the CCPA and GDPR the same way, or by writing to us.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'security',
+    title: 'Security',
     body: (
       <p>
-        Material changes to this policy trigger an in-app notification and an updated effective date. Minor fixes do not.
+        Everything travels over an encrypted connection and is stored encrypted. Database rules
+        limit each account to its own data, except for the team sharing described above.
       </p>
     ),
   },
   {
-    icon: Mail,
-    title: '21. Contact',
+    id: 'children',
+    title: 'Children',
     body: (
       <p>
-        Questions? Email <a href="mailto:jackwork716@gmail.com" className="text-accent-green hover:underline">jackwork716@gmail.com</a>. RYZN is operated by <strong className="text-foreground">Jack Steelberg</strong> as a sole proprietor, there is no parent company.
+        RYZN is rated 12+. We do not knowingly collect data from anyone under 13. If you think a
+        child has an account, write to us and we will delete it.
+      </p>
+    ),
+  },
+  {
+    id: 'changes',
+    title: 'Changes',
+    body: (
+      <p>
+        If something important changes, we tell you in the app and update the date at the top of
+        this page.
+      </p>
+    ),
+  },
+  {
+    id: 'contact',
+    title: 'Contact',
+    body: (
+      <p>
+        RYZN is made and run by Jack Steelberg as a sole proprietor. Questions go to{' '}
+        <a href={`mailto:${SUPPORT_EMAIL}`} className="text-link">
+          {SUPPORT_EMAIL}
+        </a>
+        .
       </p>
     ),
   },
 ];
 
 const Privacy = () => {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
-
+  usePageTitle('Privacy');
   return (
-    <div className="min-h-screen bg-bg-primary text-foreground relative overflow-hidden">
-      {/* Aurora */}
-      <div className="fixed inset-0 -z-10 pointer-events-none">
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 50% at 50% -10%, hsl(var(--primary) / 0.14) 0%, transparent 70%)' }} />
-      </div>
-
-      {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-[1000] h-16 backdrop-blur-[20px] backdrop-saturate-[180%] bg-[rgba(8,8,14,0.8)] border-b border-primary/[0.1]">
-        <div className="max-w-[1200px] mx-auto h-full flex items-center justify-between px-6">
-          <Link to="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
-            <ArrowLeft size={18} />
-            <span className="text-sm font-medium">Back</span>
-          </Link>
-          <Link to="/" className="flex items-center"><RyznWordLogo height={26} /></Link>
-          <div className="w-14" />
-        </div>
-      </nav>
-
-      <main className="pt-[120px] pb-24 max-w-[820px] mx-auto px-6">
-        {/* Header */}
-        <motion.section variants={staggerContainer} initial="hidden" animate="visible">
-          <motion.div variants={fadeUpVariant} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-pill glass-card border-l-2 border-accent-green mb-6">
-            <Shield size={14} className="text-accent-green" />
-            <span className="text-xs font-medium tracking-widest uppercase text-muted-foreground">Privacy Policy</span>
-          </motion.div>
-
-          <motion.h1 variants={fadeUpVariant} className="font-extrabold tracking-[-0.035em] leading-[1.05]" style={{ fontSize: 'clamp(2.25rem, 5.5vw, 4rem)' }}>
-            Your data. Your rules.
-          </motion.h1>
-
-          <motion.p variants={fadeUpVariant} className="mt-4 text-muted-foreground" style={{ fontSize: '1.0625rem' }}>
-            Effective June 29, 2026
-          </motion.p>
-
-          <motion.div variants={fadeUpVariant} className="mt-6 glass-card rounded-[20px] p-6 border-l-2" style={{ borderLeftColor: 'hsl(var(--accent-green))' }}>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              RYZN ("the App") is built and operated by <strong className="text-foreground">Jack Steelberg</strong> as a sole proprietor. This policy explains exactly what data the App collects, where it lives, what it's used for, and how you can delete it. Plain language, no legalese, no fine print.
-            </p>
-          </motion.div>
-        </motion.section>
-
-        {/* Sections */}
-        <motion.section className="mt-16 space-y-6" variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-80px' }}>
-          {sections.map((s, i) => (
-            <motion.div key={i} variants={fadeUpVariant} className="glass-card rounded-[20px] p-6">
-              <div className="flex items-center gap-2.5 mb-3">
-                <s.icon size={18} className="text-accent-green flex-shrink-0" />
-                <h2 className="font-semibold text-foreground text-lg">{s.title}</h2>
+    <>
+      <Navbar />
+      <main id="main" className="mx-auto max-w-[1080px] px-6 pb-16 pt-28">
+        <h1 className="h-section">Privacy</h1>
+        <p className="mt-3 text-muted-foreground">In effect from December 27, 2026</p>
+        <p className="lede mt-6">
+          What the RYZN app and this website collect, where it goes, and how to delete it.
+        </p>
+        <div className="rows mt-12">
+          {sections.map((s) => (
+            <section
+              key={s.id}
+              id={s.id}
+              className="grid scroll-mt-24 gap-x-12 gap-y-3 py-8 md:grid-cols-[17rem_1fr]"
+            >
+              <h2 className="text-xl font-semibold leading-snug">{s.title}</h2>
+              <div className="max-w-[40rem] space-y-4 text-[1.0625rem] leading-relaxed text-muted-foreground [&_li]:mt-2 [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:pl-5">
+                {s.body}
               </div>
-              <div className="text-sm text-muted-foreground leading-relaxed">{s.body}</div>
-            </motion.div>
+            </section>
           ))}
-        </motion.section>
+        </div>
       </main>
-    </div>
+      <Footer />
+    </>
   );
 };
 
