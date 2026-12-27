@@ -8,7 +8,7 @@ const SectionDots = ({
   current: number;
   go: (i: number) => void;
 }) => (
-  <nav aria-label="Sections" className="fixed right-5 top-1/2 z-50 hidden -translate-y-1/2 lg:block">
+  <nav aria-label="Sections" className="fixed right-5 top-1/2 z-50 hidden -translate-y-1/2 xl:block">
     <ul>
       {labels.map((label, i) => (
         <li key={label}>

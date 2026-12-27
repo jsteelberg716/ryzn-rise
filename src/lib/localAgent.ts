@@ -99,7 +99,7 @@ const ENTRIES: Entry[] = [
   {
     keywords: ['myfitnesspal', 'different', 'better', 'compare', 'versus', 'vs', 'other apps', 'why ryzn'],
     reply:
-      'RYZN keeps lifting and food in one app, remembers your weights, and counts calories from the weight you moved.',
+      'RYZN keeps lifting and food in one app and remembers your weights.',
     navigate: 'features',
   },
   {

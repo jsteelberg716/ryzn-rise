@@ -4,7 +4,6 @@ import Hero from '@/components/landing/Hero';
 import ExerciseDemo from '@/components/landing/ExerciseDemo';
 import MealsSection from '@/components/landing/MealsSection';
 import RyznTagSection from '@/components/landing/RyznTagSection';
-import CalorieEngine from '@/components/landing/CalorieEngine';
 import Pricing from '@/components/landing/Pricing';
 import FAQ from '@/components/landing/FAQ';
 import FinalCTA from '@/components/landing/FinalCTA';
@@ -13,7 +12,7 @@ import { scrollToId } from '@/lib/site';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { useSections } from '@/lib/useSections';
 
-const LABELS = ['Start', 'Lifts', 'Meals', 'Tags', 'Calories', 'Price', 'Questions', 'Download'];
+const LABELS = ['Start', 'Lifts', 'Meals', 'Tags', 'Price', 'Questions', 'Download'];
 
 const Index = () => {
   usePageTitle(null);
@@ -50,7 +49,6 @@ const Index = () => {
         <ExerciseDemo />
         <MealsSection />
         <RyznTagSection />
-        <CalorieEngine />
         <Pricing />
         <FAQ />
         <FinalCTA />
