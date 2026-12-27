@@ -3,7 +3,8 @@
     { "source": "/exercise/pec_deck", "destination": "/exercise/machine_fly", "permanent": true },
     { "source": "/wildcats", "destination": "/#pricing", "permanent": false },
     { "source": "/:page(coaches|mobile|video-lab|team|leaderboard|team-map\\.html|team-map)", "destination": "/", "permanent": false },
-    { "source": "/scan/:old(v2|v3|v4|v5|v6|v7|v8|v1-saved|options)/:rest*", "destination": "/", "permanent": false }
+    { "source": "/scan/:old(v2|v3|v4|v5|v6|v7|v8|v1-saved|options)", "destination": "/", "permanent": false },
+    { "source": "/scan/:old(v2|v3|v4|v5|v6|v7|v8|v1-saved|options)/(.*)", "destination": "/", "permanent": false }
   ],
   "rewrites": [
     { "source": "/t/:code", "destination": "/api/tag?code=:code" },

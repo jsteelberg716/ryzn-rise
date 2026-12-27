@@ -5,7 +5,7 @@ import { Redis } from '@upstash/redis';
  * /api/stats  — password-protected stats reader
  *
  * GET /api/stats?key=YOUR_KEY
- * Env: ANALYTICS_PASSWORD (defaults to "ryzn" if unset — CHANGE IN PROD)
+ * Env: ANALYTICS_PASSWORD (nobody gets in until it is set)
  */
 
 const redis = Redis.fromEnv();
@@ -26,8 +26,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Cache-Control', 'no-store');
 
   const key = (req.query.key as string) || '';
-  const expected = process.env.ANALYTICS_PASSWORD || 'ryzn';
-  if (key !== expected) {
+  const expected = process.env.ANALYTICS_PASSWORD;
+  if (!expected || key !== expected) {
     return res.status(401).json({ error: 'unauthorized' });
   }
 

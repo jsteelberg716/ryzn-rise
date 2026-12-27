@@ -16,7 +16,9 @@ const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"; // Crockford base32
 const mintCode = () =>
   Array.from({ length: 6 }, () => ALPHABET[randomInt(ALPHABET.length)]).join("");
 
-const authorized = (key: unknown) => key === (process.env.ANALYTICS_PASSWORD || "ryzn");
+// This repo is public, so there is no fallback: nobody gets in until it is set.
+const authorized = (key: unknown) =>
+  !!process.env.ANALYTICS_PASSWORD && key === process.env.ANALYTICS_PASSWORD;
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Cache-Control", "no-store");

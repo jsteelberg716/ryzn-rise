@@ -24,6 +24,10 @@ free plan Vercel does not reliably build from private ones).
 The database key in the code is the public one. What it can read is decided by
 the database's own rules.
 
+None of these is set right now (checked December 27, 2026). Until they are, the
+site works, but visits are not counted, tag codes (`/t/...`) all open the "not
+set up" page, and nobody can open `/analytics` or `/tag-admin`.
+
 ## Before publishing
 
 ```bash
