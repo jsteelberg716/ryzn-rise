@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Man from './Man';
+import Clip from '@/components/Clip';
 import Say from './Say';
 import { HOME_EXERCISES } from '@/data/homeExercises';
 import { EXERCISE_COUNT } from '@/lib/site';
 
-/** Pick a lift, watch it. The working muscles are blue in the film itself, and
- *  its background is cut away so the light behind it shows. */
+/** Pick a lift, watch it. The working muscles are blue in the clip itself. */
 const ExerciseDemo = () => {
   const [slug, setSlug] = useState(HOME_EXERCISES[0].slug);
   const ex = HOME_EXERCISES.find((e) => e.slug === slug)!;
@@ -17,16 +16,11 @@ const ExerciseDemo = () => {
         <h2 className="h-section">
           <Say lines={['See what every lift works.']} />
         </h2>
-        <div className="show mx-auto my-5 w-full max-w-[calc(57svh*16/9)]">
-          <Man
-            key={ex.slug}
-            film={`lifts/${ex.slug}`}
-            alt={`${ex.name}, with the working muscles in blue`}
-            width={960}
-            height={532}
-            className="h-auto w-full"
-          />
-        </div>
+        <Clip
+          slug={ex.slug}
+          alt={`${ex.name}, with the working muscles in blue`}
+          className="show lift mx-auto my-5 w-full max-w-[calc(57svh*16/9)]"
+        />
         <div
           role="group"
           aria-label="Pick an exercise"

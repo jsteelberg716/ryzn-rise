@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
-/* Films with a see-through background, so light and letters can sit behind him.
-   Safari needs its own format for that. */
+/* Two films with a see-through background, so light and letters can sit behind
+   him. Safari needs its own format for that. */
 const APPLE = /apple/i.test(navigator.vendor);
 
-/** The app's 3D man, turning or lifting. He only plays while he is on screen; people who ask for
+/** The app's 3D man. He only plays while he is on screen; people who ask for
  *  less motion get him still. */
 const Man = ({
   film,
@@ -13,7 +13,7 @@ const Man = ({
   height,
   className = '',
 }: {
-  film: 'man' | 'back' | `lifts/${string}`;
+  film: 'man' | 'back';
   alt: string;
   width: number;
   height: number;
