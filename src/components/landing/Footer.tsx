@@ -13,6 +13,11 @@ const Footer = () => (
           For iPhone and Apple Watch. Needs {MIN_IOS} or later.
         </p>
         <p className="mt-1 text-[0.9375rem] text-muted-foreground">© 2026 RYZN</p>
+        <p className="mt-1 text-[0.8125rem] text-muted-foreground">
+          iPhone 3D model by{' '}
+          <a href="https://sketchfab.com/Polyman_3D" className="hover:text-foreground">polyman</a>,{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" className="hover:text-foreground">CC BY 4.0</a>, simplified
+        </p>
       </div>
       <nav aria-label="Footer" className="grid grid-cols-2 gap-x-14 text-[0.9375rem]">
         <ul>
