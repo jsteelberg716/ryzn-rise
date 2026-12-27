@@ -506,7 +506,11 @@
 .fuel::before { content: ''; position: absolute; z-index: 3; inset: 0 0 auto; height: 130px; background: linear-gradient(rgb(0 0 0 / 0.6), transparent); }
 
 /* Tapping a tag */
-.today { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.blank-page { position: absolute; inset: 0; padding: 262px 20px 0; background: #1c1c1e; text-align: center; }
+.blank-title { font-size: 28px; font-weight: 700; line-height: 34px; }
+.blank-page .blank-note { margin: 6px 0 28px; font-size: 17px; line-height: 22px; color: #98989f; }
+.blank-page .blank-button { margin-bottom: 12px; height: 52px; border-radius: 26px; border: 0.5px solid rgb(255 255 255 / 0.18); background: #323234; font-size: 17px; font-weight: 600; line-height: 51px; }
+.blank-note + .blank-button { background: #2b7cc4; }
 .lift-page { position: absolute; inset: 0; opacity: 0; background: #1c1c1e; }
 .lift-page > * { position: absolute; }
 .lift-page > p, .lift-bar, .lift-row, .lift-next { left: 20px; right: 20px; }

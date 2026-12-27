@@ -23,6 +23,8 @@ const script: Script = (root) => {
   const check = root.querySelector<SVGPathElement>('.nfc-check')!;
   const ring = root.querySelector<SVGCircleElement>('.nfc-ring')!;
   const says = one('.nfc-says');
+  const blank = one('.blank-page');
+  const scan = one('.blank-scan');
   const lift = one('.lift-page');
   const bar = one('.lift-bar i');
   const button = one('.lift-done');
@@ -38,6 +40,9 @@ const script: Script = (root) => {
     const t = first ? time : ((time - LOOP) % (LOOP - 700)) + 700;
     const come = first ? out(span(t, 0, 1300)) : 1;
 
+    const tap = Math.sin(Math.PI * span(t, SHEET - 260, SHEET + 60));
+    scan.style.transform = `scale(${1 - tap * 0.05})`;
+    scan.style.filter = `brightness(${1 + tap * 0.7})`;
     const up = spring(span(t, SHEET, SHEET + 550));
     const down = both(span(t, OPEN, OPEN + 380));
     const y = t < SHEET ? 1 : 1 - up + down;
@@ -55,7 +60,8 @@ const script: Script = (root) => {
     write(says, t < TOUCH ? 'Tap the next RYZN logo' : 'Tag detected');
 
     const page = out(span(t, OPEN + 120, OPEN + 700));
-    const leave = span(t, AGAIN, AGAIN + 450);
+    const leave = span(t, AGAIN, AGAIN + 220);
+    blank.style.opacity = String(1 - span(t, OPEN + 60, OPEN + 180) * (1 - span(t, AGAIN + 220, AGAIN + 480)));
     lift.style.opacity = String(Math.min(1, page * 2) * (1 - leave));
     lift.style.transform = `translateY(${mix(60, 0, page)}px)`;
 
@@ -135,9 +141,15 @@ const RyznTagSection = () => (
         className="mx-auto h-[60svh] w-full lg:h-[min(calc(100svh-5rem),940px)]"
       >
         <div className="app">
-          <img className="today" src="/phone/today.webp" alt="" draggable={false} />
+          {/* Nothing is loaded yet: the app's empty workout. The tag brings the lift. */}
+          <div className="blank-page">
+            <p className="blank-title">Empty workout</p>
+            <p className="blank-note">Add exercises as you go.</p>
+            <p className="blank-button">Add an exercise</p>
+            <p className="blank-button">Take a picture of a machine</p>
+            <p className="blank-button blank-scan">Scan a RyznScan tag</p>
+          </div>
           <div className="lift-page">
-            <StatusBar />
             <p className="lift-clock">0:12</p>
             <img className="lift-man" src="/phone/bench-press.webp" alt="" draggable={false} />
             <p className="lift-name">Barbell Bench Press</p>
@@ -147,9 +159,10 @@ const RyznTagSection = () => (
             <div className="lift-row"><b className="lift-set">Set 1 of 4</b><span>Last time 130 lb</span></div>
             <p className="lift-weight"><b>130</b>lb<b>8</b>reps</p>
             <p className="lift-done">Done</p>
-            <div className="lift-next"><span>1 of 5</span><span>Next</span></div>
-            <TabBar on="Workout" />
+            <div className="lift-next"><span>1 of 1</span><span>Next</span></div>
           </div>
+          <StatusBar />
+          <TabBar on="Workout" />
           <ScanSheet />
         </div>
       </PhoneStage>
