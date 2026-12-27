@@ -469,8 +469,9 @@
 
 /* Fuel */
 .plate { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform; }
-.plate i { position: absolute; inset: -4%; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.75) 80%, transparent); }
+.plate i { position: absolute; inset: -4%; transform: translate(4px, 12px); border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.75) 80%, transparent); }
 .plate img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+.plate-empty, .plate-food { position: absolute; opacity: 0; will-change: transform; }
 .fuel-table { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .fuel-card { position: absolute; z-index: 5; left: 17px; right: 17px; top: 70px; height: 122px; border-radius: 40px; background: rgb(26 26 28 / 0.9); border: 0.5px solid rgb(255 255 255 / 0.24); }
 .fuel-water { position: absolute; left: 17px; top: 28px; display: flex; align-items: center; gap: 4px; color: #3b8ddb; font-size: 13px; font-weight: 600; line-height: 16px; }

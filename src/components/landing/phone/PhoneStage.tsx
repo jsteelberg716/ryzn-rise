@@ -14,15 +14,15 @@ export type Script = (root: HTMLElement) => (t: number, edge: number) => Frame;
 const SPILL = 1.4;
 
 /** The real 3D iPhone with a living page on its display. The page is normal
- *  HTML laid onto the glass, so its text stays sharp. `front` lies in the same
- *  plane, on top of the phone and not cut off by the display: things can slide
- *  in from the page. */
+ *  HTML laid onto the glass, so its text stays sharp. `behind` lies in the same
+ *  plane but under the phone and not cut off by the display. With a copy of it
+ *  inside the page, something can slide in under the frame and show on the glass. */
 const PhoneStage = ({
   label,
   tall,
   script,
   still,
-  front,
+  behind,
   className = '',
   children,
 }: {
@@ -31,7 +31,7 @@ const PhoneStage = ({
   script: Script;
   /** The moment shown to people who ask for less motion. */
   still: number;
-  front?: ReactNode;
+  behind?: ReactNode;
   className?: string;
   children: ReactNode;
 }) => {
@@ -140,9 +140,9 @@ const PhoneStage = ({
   return (
     <div ref={root} role="img" aria-label={label} data-state={state} className={`phone ${className}`}>
       <div aria-hidden="true" className="absolute inset-x-0" style={{ top: `${(1 - SPILL) * 50}%`, height: `${SPILL * 100}%` }}>
+        {behind && <div className="phone-plane">{behind}</div>}
         <canvas ref={canvas} className="phone-body" />
         <div className="phone-plane phone-screen">{children}</div>
-        {front && <div className="phone-plane">{front}</div>}
       </div>
     </div>
   );
