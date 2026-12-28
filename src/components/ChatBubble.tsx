@@ -28,7 +28,6 @@ const PLACES: Record<string, string> = {
   pricing: 'See the prices',
   'ryzn-tag': 'See how tags work',
   exercises: 'See the exercises',
-  validation: 'Read how it works',
   privacy: 'Open the privacy page',
   feedback: 'Open the feedback page',
 };

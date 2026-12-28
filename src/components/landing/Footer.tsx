@@ -23,7 +23,6 @@ const Footer = () => (
         <ul>
           <li><a href={APP_STORE_URL} className={link}>App Store</a></li>
           <li><Link to="/exercises" className={link}>Exercises</Link></li>
-          <li><Link to="/validation" className={link}>How calories work</Link></li>
         </ul>
         <ul>
           <li><Link to="/privacy" className={link}>Privacy</Link></li>

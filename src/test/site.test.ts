@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { APP_EXERCISES, EXERCISE_REDIRECTS, LIMB_TOGGLES, getAppExercise } from '@/data/appExercises';
 import { EQUIPMENT } from '@/data/equipment';
 import { HOME_EXERCISES } from '@/data/homeExercises';
-import { EXAMPLES, heartRateCalories, ryznCalories } from '@/lib/calories';
 import { respondLocally } from '@/lib/localAgent';
 import { EXERCISE_COUNT } from '@/lib/site';
 
@@ -73,13 +72,6 @@ describe('exercises', () => {
       expect(list.length, m.slug).toBeGreaterThan(0);
       for (const e of list) expect(e, m.slug).toBeTruthy();
     }
-  });
-});
-
-describe('calorie examples', () => {
-  it('match the app', () => {
-    expect(EXAMPLES.map((w) => ryznCalories(w).total)).toEqual([504, 162, 243]);
-    expect(EXAMPLES.map(heartRateCalories)).toEqual([715, 371, 531]);
   });
 });
 

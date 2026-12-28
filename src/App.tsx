@@ -6,7 +6,6 @@ import { useLenis } from '@/lib/useLenis';
 // Every page is its own chunk: a tag tap at the gym never downloads the
 // home page, and the home page never downloads the 238-exercise list.
 const Index = lazy(() => import('./pages/Index'));
-const Validation = lazy(() => import('./pages/Validation'));
 const Analytics = lazy(() => import('./pages/Analytics'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Reviews = lazy(() => import('./pages/Reviews'));
@@ -22,7 +21,7 @@ const ChatBubble = lazy(() => import('./components/ChatBubble'));
 
 /** Pages that are gone. vercel.json sends these home at the edge; this covers
  *  local development and links clicked inside the site. */
-const RETIRED = ['/coaches', '/wildcats', '/mobile', '/video-lab', '/team', '/leaderboard', '/muscle-mapper'];
+const RETIRED = ['/coaches', '/wildcats', '/mobile', '/video-lab', '/team', '/leaderboard', '/muscle-mapper', '/validation'];
 
 /** The question button waits until the page itself is done. It stays off the
  *  exercise and tag pages, where someone is standing at a machine. */
@@ -33,7 +32,7 @@ const LateChat = () => {
     const t = setTimeout(() => setReady(true), 2500);
     return () => clearTimeout(t);
   }, []);
-  if (!ready || !['/', '/validation', '/reviews', '/privacy'].includes(pathname)) return null;
+  if (!ready || !['/', '/reviews', '/privacy'].includes(pathname)) return null;
   return (
     <Suspense fallback={null}>
       <ChatBubble />
@@ -49,7 +48,6 @@ const App = () => {
       <Suspense fallback={<div className="min-h-screen bg-background" />}>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/validation" element={<Validation />} />
           <Route path="/analytics" element={<Analytics />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/reviews" element={<Reviews />} />

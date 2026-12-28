@@ -72,8 +72,7 @@ const ENTRIES: Entry[] = [
   {
     keywords: ['calorie', 'calories', 'burn', 'burned', 'accurate', 'accuracy', 'engine', 'lab', 'science'],
     reply:
-      'For lifting, RYZN starts with the weight you moved, then looks at your heart rate and the time between sets. It is an estimate and has not been tested in a lab. The full explanation is on its own page.',
-    navigate: 'validation',
+      'For lifting, RYZN starts with the weight you moved, then looks at your heart rate and the time between sets. It is an estimate and has not been tested in a lab.',
   },
   {
     keywords: ['muscle', 'muscles', 'muscle map', 'recovery'],
