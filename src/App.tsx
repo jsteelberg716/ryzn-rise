@@ -17,7 +17,10 @@ const ExercisePage = lazy(() => import('./pages/ExercisePage'));
 const TagSetup = lazy(() => import('./pages/TagSetup'));
 const TagAdmin = lazy(() => import('./pages/TagAdmin'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-const ChatBubble = lazy(() => import('./components/ChatBubble'));
+// If the chat button cannot load, the page stays as it is without it.
+const ChatBubble = lazy(() =>
+  import('./components/ChatBubble').catch(() => ({ default: () => null })),
+);
 
 /** Pages that are gone. vercel.json sends these home at the edge; this covers
  *  local development and links clicked inside the site. */

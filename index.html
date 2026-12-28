@@ -5,6 +5,75 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#1C1C1E" />
     <meta name="color-scheme" content="dark" />
+    <script>
+      // While a new version goes up, a visitor can hold the old page after its
+      // files are gone, and nothing draws. If a file of ours fails and the page
+      // is empty, wait until every part of the current version answers, then
+      // load it again. At most four times a minute, each a little later.
+      (function () {
+        var busy = false;
+        // A browser remembers a failed file and does not ask again, not even on
+        // a reload, so each part is asked for here with cache: 'reload'.
+        function fresh(url) {
+          return fetch(url, { cache: 'reload' }).then(function (r) {
+            var html = /html/.test(r.headers.get('content-type') || '');
+            if (!r.ok || (html && url.indexOf('/assets/') === 0)) throw url;
+            return r.text();
+          });
+        }
+        function all(text, pattern, prefix) {
+          return Promise.all(Array.from(new Set(text.match(pattern) || [])).map(function (f) {
+            return fresh(prefix + f);
+          }));
+        }
+        function heal() {
+          if (busy) return;
+          var past;
+          try {
+            past = JSON.parse(sessionStorage.getItem('ryzn_heal') || '[]').filter(function (t) {
+              return Date.now() - t < 60000;
+            });
+          } catch (e) {
+            return;
+          }
+          if (past.length > 3) return;
+          busy = true;
+          var tries = 0;
+          function go() {
+            fresh(location.pathname + location.search)
+              .then(function (html) {
+                return all(html, /\/assets\/[\w.-]+\.(?:js|css)/g, '');
+              })
+              .then(function (texts) {
+                return all(texts.join(' '), /[\w.-]+-[\w-]{8}\.(?:js|css)/g, '/assets/');
+              })
+              .then(function () {
+                sessionStorage.setItem('ryzn_heal', JSON.stringify(past.concat(Date.now())));
+                location.reload();
+              })
+              .catch(function () {
+                if (++tries < 12) setTimeout(go, 500 + tries * 500);
+                else busy = false;
+              });
+          }
+          setTimeout(go, past.length * 2000);
+        }
+        // A missing extra (the 3D man, the chat button) leaves the page readable.
+        function healIfEmpty() {
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (!root || !root.textContent.trim()) heal();
+          }, 300);
+        }
+        addEventListener('error', function (e) {
+          var t = e.target;
+          if (!t || t === window || !/\/assets\//.test(t.src || t.href || '')) return;
+          if (t.rel === 'stylesheet') heal();
+          else healIfEmpty();
+        }, true);
+        addEventListener('vite:preloadError', healIfEmpty);
+      })();
+    </script>
     <!-- Google's icon crawler wants a PNG in a multiple of 48px, declared here. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
